@@ -27,7 +27,7 @@ A **static design system** for Kluvs — a dark-themed book-club mobile app. No 
 | `docs/members.md` | Member rows and Role Eyebrow identification. |
 | `docs/modal.md` | Modal anatomy spec — three-zone layout and platform notes. |
 | `docs/navigation.md` | App shell navigation — TopBar, Tabs, and BottomNav. |
-| `docs/states.md` | Functional states — Loading, Error, Empty Shelf, and Progress. |
+| `docs/states.md` | Functional states — Loading, Error, Empty State, and Progress. |
 | `docs/spinner-kluvs.md` | Spinner integration guide — web, Android, and iOS with snippets. |
 | `preview/` | Standalone HTML cards, one per token group. Browser-viewable; useful as visual reference. |
 | `store/` | Store listing graphics (Play + App Store). HTML templates + `render.sh` → upload-ready PNGs in `store/export/`; raw captures in `store/raw/`. Also store copy (`store/listing/`) and Top.gg pages (`store/topgg/`). This repo is the home for **all** public-facing design and copy; commit rendered exports alongside their sources (they are deliverables, not build artifacts — don't gitignore them). See `store/README.md`. |

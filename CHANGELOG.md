@@ -18,7 +18,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 ### Added — illustrations
 
 - `docs/illustrations.md`: a woodcut-print system for spot illustrations (empty states, errors, force update). One text-free, transparent square PNG per screen in five fixed token colors, used as-is on both surfaces (cream wood with dark carved lines reads as a print on either page); illustrations sit on the screen background only. Copper and blue-teal are never used. Includes hidden hexagons as the brand motif, a catalog, and the locked generation prompt.
-- `component.illustration` tokens in `tokens.json`: size (240 mobile, 280 web), export size (720), safe zone (80%) and gap to the heading (24).
+- `component.illustration` tokens in `tokens.json`: size (240 mobile, 280 web), export size (720), safe zone (80%) and gap to the heading (8).
 - `assets/illustrations/force-update.png` and `error.png` (shared by "Something went wrong" and 404), with their generated sources in `assets/illustrations/source/`.
 - `scripts/export-illustration.py`: turns a generated image into the committed PNG; `--loose-strokes` handles scenes with a hatched floor.
 - `scripts/export-illustration.py` also writes a preview page showing the PNG on both surfaces with a heading, body and button, outside the repo in `temp/illustrations/<name>/`.
@@ -35,8 +35,16 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 ### Changed
 
 - The "no imagery / no decorative illustration" rules in `README.md`, `SKILL.md` and `CLAUDE.md` now allow spot illustrations as defined in `docs/illustrations.md`. Backgrounds stay flat, and photography is still out.
-- `docs/states.md`: the Fragmented Hex Grid is being phased out. Screens switch to their own illustration as it's created; the hex grid stays the layout for the rest until then.
-- `docs/states.md`: search with no results is a text-only empty state (heading and body, no illustration, no hex grid).
+- `docs/states.md`: Empty State and Error use the illustration layout (illustration on top, then heading, body and action). Each screen takes its illustration from the catalog by what it lists, not by why it's empty; Error uses `error`, or `connection-error` when there's no connection, with a Retry primary button.
+- `docs/states.md`: search with no results is a text-only empty state (heading and body, no illustration).
+- `component.illustration.gap`: 24px → 8px (`spacing.2`), and `component.empty-state.layout` now names it as the illustration-to-heading gap.
+- `component.empty-state.illustration` points at the illustration catalog instead of stacked covers.
+- `preview/components-states.html`: the error card is redrawn with `error.png` and Retry (it still showed the old red-circle icon), and the empty-state card uses `empty-shelf.png`.
+
+### Removed
+
+- The Fragmented Hex Grid: its section in `docs/states.md`, `assets/illustration-empty-hexagons.svg`, the `.kluvs-empty__hexes` / `.kluvs-empty__text` CSS and the hex card in `preview/components-states.html`. `.kluvs-empty` is now the illustration layout.
+- The stacked-covers placeholder: `component.empty-state.stacked-covers`, its light-surface CSS and its card in `preview/components-composite.html`.
 
 ## [2.12.0] — 2026-11-20
 

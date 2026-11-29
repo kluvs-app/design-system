@@ -14,28 +14,21 @@ Full-screen or section-level loading uses the **Breathe·Tidal** spinner.
 Full-screen "couldn't load this" state — a load failure, not an empty-but-healthy screen.
 Communicates the failure and provides a recovery path.
 
-- **Anatomy:** Reuses the **Fragmented Hex Grid** shell from § Empty State below — same
-  illustration, heading, and body layout — with two differences: the hex grid strokes render
-  in `--kluvs-danger` instead of the quiet `--kluvs-warm-fg-disabled` tone, and the action is
-  always present (never optional, since "try again" is the only real next step on a load
-  failure). Superseded the earlier icon-based anatomy (red circle + exclamation mark) so a
-  failure and an empty collection read as variations of one visual language rather than two
-  unrelated components.
+- **Anatomy:** The § Empty State layout below — illustration on top, then heading, body and
+  action — so a failure and an empty collection read as variations of one visual language.
+  The action is always present, since "try again" is the only real next step on a load
+  failure.
+- **Illustration:** `error`, or `connection-error` when the failure is no connection (see
+  `docs/illustrations.md`).
 - **Heading:** Short, generic, and constant across screens (e.g. "Something went wrong.") —
   it does not vary per failure the way the body does.
-- **Body:** The failure detail, drawn from a closed error vocabulary (`AppError` on mobile) —
-  never the raw exception or HTTP diagnostic text. Failures the backend can describe cleanly
-  (not found, validation, conflict) may show that detail directly; server/unknown failures
-  always fall back to generic copy, since 5xx bodies can leak raw database error text.
-- **Action:** `PrimaryButton` labeled "Retry", centered beneath the body — heavier weight than
-  Empty State's optional `SecondaryButton`, since retrying is the single, always-available path
-  forward here.
-- **Tokens:** `--kluvs-danger` for the hex grid stroke; see § Fragmented Hex Grid for the base
-  illustration spec (algorithm, stroke width, safe zone) shared with Empty State.
-- **Components:** `ErrorScreen` (`kluvs-mobile/designsystem/.../components/ErrorScreen.kt`,
-  Android — delegates to `EmptyState` with `lineColor = KluvsTheme.colors.danger`), `ErrorView`
-  (`kluvs-mobile/iosApp/iosApp/Components/ErrorView.swift`, iOS — same delegation to
-  `DesignSystem`'s `EmptyState`).
+- **Body:** The failure detail, drawn from a closed error vocabulary — never the raw exception
+  or HTTP diagnostic text. Failures the backend can describe cleanly (not found, validation,
+  conflict) may show that detail directly; server/unknown failures always fall back to
+  generic copy, since 5xx bodies can leak raw database error text.
+- **Action:** Primary button labeled "Retry", centered beneath the body — heavier weight than
+  Empty State's optional secondary button, since retrying is the single, always-available
+  path forward here.
 - **Scope:** For full-screen load failures only (a screen's primary data couldn't be fetched at
   all). Secondary/action failures (a mutation fails while the screen already has content — e.g.
   a failed login attempt, a failed save) use § Snackbar below instead, so one bad request
@@ -45,70 +38,25 @@ Communicates the failure and provides a recovery path.
 
 Page-level "nothing here" state, used whenever a collection or section has no content —
 an empty club list, a shelf with nothing on it, a club with no other members yet, and so on.
-One reusable illustration; only the heading, body, and optional action change per screen.
-
-> **Being phased out.** A screen that has its own illustration in `docs/illustrations.md`
-> uses that layout instead (illustration on top, text below). The Fragmented Hex Grid below
-> remains the layout for every empty and error screen that doesn't have one yet.
->
-> **Exception: search with no results** is text only, with no illustration and no hex grid:
-> the heading and body, centered in the content area. It can appear and
-> disappear as the user types, so it stays quiet. This applies only to a search that returned
-> nothing, not to the search screen before typing, which has its own illustration.
+Each screen has its own illustration from the catalog in `docs/illustrations.md`, chosen by
+what the screen or section lists, not by why it's empty.
 
 | Property | Value |
 |---|---|
+| Illustration | The screen's illustration (`docs/illustrations.md`), `component.illustration.size`, drawn directly on the screen background |
 | Heading | Title L + `feature` (italic EB Garamond, 24/30). On web: Headline S, Headline M from `lg` |
 | Body | Body M (14/20), max-width ~240px on mobile, 340px on web |
-| Illustration | **Fragmented Hex Grid** — see below |
-| Action (optional) | `SecondaryButton` (see `docs/buttons.md`), centered, only when there's a real next step |
+| Action (optional) | Secondary button (see `docs/buttons.md`), centered, only when there's a real next step |
 
-Heading and body sit centered in the middle of the illustration area — not below it — so
-there's no extra eye travel between the graphic and the text. The heading reads in full
-foreground contrast (`content`/`warm-fg-primary`); the illustration stays quiet, one step
-above the surface it sits on (`warm-fg-disabled` / `divider`). Reserve a blank row beneath
-the body for the optional action button; states with no real destination (e.g. a "no search
-results yet" state) simply leave that row empty rather than adding a button with nowhere
-useful to go.
+The illustration sits on top, with heading, body and action centered below it; the
+illustration-to-heading gap is `component.illustration.gap`. Text never overlaps the
+illustration. States with no real destination simply leave out the action rather than adding
+a button with nowhere useful to go.
 
-### Fragmented Hex Grid
-
-Not a static image — a deterministic pattern generated from a real tessellating hexagon
-grid, so it can be regenerated at any container size (phone, tablet, web) without
-re-drawing it by hand, and always stays aligned to the same underlying grid.
-
-Shared verbatim between Empty State and § Error above — same algorithm, same seed, same
-safe zone. Error is the one variant that overrides the stroke color (`--kluvs-danger`
-instead of `--kluvs-warm-fg-disabled`); every other property below applies to both.
-
-**Algorithm:**
-1. Tile the container with pointy-top hexagons of a fixed size (**hex radius 34px** at
-   phone scale — center to vertex), covering the full area plus a margin so edge hexagons
-   bleed off all four sides.
-2. Carve out a **safe zone** in the center of the container (reserved for the heading/body/
-   action) and drop any hexagon or edge that falls inside it, padded by one hex radius.
-3. Of the remaining hexagon cells, randomly activate **26%** of them.
-4. For each active cell, keep **60%** of its 6 edges (chosen independently per edge) — this
-   is what makes the result read as fragments of real hexagons (shared, connected corners)
-   rather than disconnected floating lines, which is what independently sampling every edge
-   in the grid produces.
-5. Render the kept edges only — no fills, no complete hexagon outlines by design; the
-   pattern should look like a hive with most of it missing, not a grid with a filter on it.
-6. Fixed seed (**44** is the canonical reference, used in `assets/illustration-empty-hexagons.svg`
-   and the preview card) — the layout is baked once per platform port, not regenerated at
-   runtime or on every app launch.
-
-**Style:**
-| Property | Value |
-|---|---|
-| Stroke | `--kluvs-warm-fg-disabled` (`#4D4033`) — muted content token, not a surface/divider token |
-| Stroke width | 1.75px at phone scale |
-| Fill | none |
-| Line caps | round |
-
-Reference asset: `assets/illustration-empty-hexagons.svg` (360×620 viewBox, phone content-area scale).
-Non-phone containers should regenerate the pattern at the same hex size and density rather
-than stretching the reference SVG.
+**Exception: search with no results** is text only, with no illustration: the heading and
+body, centered in the content area. It can appear and disappear as the user types, so it stays
+quiet. This applies only to a search that returned nothing, not to the search screen before
+typing, which has its own illustration.
 
 ---
 
