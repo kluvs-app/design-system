@@ -19,6 +19,14 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 - `docs/switch.md`: an on/off switch for settings, drawn to the same spec on Android, iOS and web instead of each system switch. 48 × 28 track, 22 thumb in both states, no outline. On swaps the surface colors (cream track on dark, dark-chocolate track on light) and never uses copper. Disabled applies to both states.
 - `component.switch` tokens in `tokens.json`; `.kluvs-switch` / `.kluvs-switch-row` in `colors_and_type.css`; `preview/components-switch.html`, listed on the site.
+
+### Added — Posts
+
+- `docs/posts.md`: the Board's feed parts. **Post** (avatar lg, name, handle · time · "edited", Body M body clamped at 6 lines with "Read more", overflow menu for your own posts and for owners/admins), **Spoiler cover** (a solid dashed-border block until the reader reveals it, then a "Spoilers" label, "Hide" and a left rule; no blur), and **Ready entry** (a one-line italic notice, past tense after the discussion). Also one timestamp rule: "Just now", "5m", "3h", "Yesterday", then the date.
+- `component.post`, `component.spoiler-cover` and `component.ready-entry` tokens in `tokens.json`; `preview/components-posts.html`, listed on the site.
+
+### Added — Discussion screen
+
 - Discussion screen mocks in `preview/`: `screens-discussion.html` (mobile), `screens-discussion-web.html` (web) and `screens-discussion-states.html` (states).
 
 ### Added — illustrations

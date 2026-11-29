@@ -1,0 +1,148 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; padding: 0; background: transparent; font-family: var(--kluvs-font-sans); -webkit-font-smoothing: antialiased; }
+.canvas { display: flex; gap: 24px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
+
+/* Surface roles (docs/colors.md) */
+.card { --bg: var(--kluvs-warm-dark-base); --card: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2);
+        --fg: var(--kluvs-content-dark-primary); --muted: var(--kluvs-warm-fg-tertiary); --ph: var(--kluvs-warm-fg-placeholder); --lv: var(--kluvs-warm-fg-primary);
+        width: 400px; box-sizing: border-box; padding: 20px 20px 8px; border-radius: 12px; background: var(--bg); color: var(--fg); border: 1px solid var(--kluvs-warm-dark-card-2); }
+[data-surface="light"].card { --bg: var(--kluvs-surface-light); --card: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light);
+        --fg: var(--kluvs-content-light-primary); --muted: var(--kluvs-content-light-tertiary); --ph: var(--kluvs-content-light-placeholder); --lv: var(--kluvs-warm-dark-base);
+        border-color: var(--kluvs-divider-light); }
+.title { font: 600 10px/1 var(--kluvs-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.cap { font: 600 10px/1 var(--kluvs-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ph); padding: 14px 0 0; }
+
+.ic { display: inline-block; flex-shrink: 0; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.ic.s16 { width: 16px; height: 16px; } .ic.s20 { width: 20px; height: 20px; }
+svg.ic-svg { flex-shrink: 0; fill: currentColor; }
+
+/* ── Post ── */
+.post { display: flex; gap: 12px; padding: 12px 0 16px; }
+.cap + .post, .cap + .ready-post { border-top: none; }
+.post-main { flex: 1; min-width: 0; }
+.post-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.post-who { flex: 1; }
+.post-name { font: 500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-label-tracking); }
+.post-sub { font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-caption-tracking); color: var(--muted); }
+.post-kebab { color: var(--muted); margin: -2px -4px 0 0; }
+.post-body { font: 400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-body-m-tracking); margin: 0; }
+.post-body.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.more { display: inline-block; margin-top: 6px; font: 500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans); color: var(--lv); }
+
+/* ── Spoiler cover / revealed ── */
+.spoiler { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--kluvs-radius-input); background: var(--card); border: 1px dashed var(--div); }
+.spoiler .ic { color: var(--muted); }
+.spoiler-t { font: 500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans); color: var(--lv); }
+.spoiler-s { font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); color: var(--muted); }
+.revealed { padding-left: 12px; border-left: 2px solid var(--div); }
+.revealed-tag { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.revealed-tag .kluvs-eyebrow { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.revealed-tag .hide { font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); color: var(--lv); }
+
+/* ── Ready entry ── */
+.ready-post { display: flex; align-items: center; gap: 10px; padding: 12px 0 14px; }
+.ready-post .txt { flex: 1; font: italic 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); color: var(--muted); }
+.ready-post .txt b { font-style: normal; font-weight: 500; color: var(--lv); }
+.ready-post .when { font: 400 var(--kluvs-fine-print-size)/1 var(--kluvs-font-sans); color: var(--ph); }
+.ready-post .ok { color: var(--kluvs-success); }
+
+.sep { border-top: 1px solid var(--div); }
+
+.spec { width: 100%; max-width: 824px; font: 400 11px/1.6 var(--kluvs-font-sans); color: #666; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.spec b { display: block; color: #1A1A1A; font-weight: 600; }
+</style></head>
+<body><div class="canvas">
+
+<!-- one feed, rendered twice (dark, light) -->
+<template id="feed">
+  <div class="cap">Post</div>
+  <div class="post">
+    <div class="kluvs-avatar kluvs-avatar--hue-6" style="width:40px;height:40px;font-size:16px">DO</div>
+    <div class="post-main">
+      <div class="post-head"><div class="post-who"><div class="post-name">Daniel Ortiz</div><div class="post-sub">@dani · 3h</div></div></div>
+      <p class="post-body">Does anyone else read the car trip as Stevens finally being off the clock? He narrates like he's still on duty, even alone on a country road.</p>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <div class="cap">Own post · edited · overflow</div>
+  <div class="post">
+    <div class="kluvs-avatar kluvs-avatar--primary" style="width:40px;height:40px;font-size:16px">IG</div>
+    <div class="post-main">
+      <div class="post-head">
+        <div class="post-who"><div class="post-name">Ivan Garza</div><div class="post-sub">@ivan · 6h · edited</div></div>
+        <span class="post-kebab"><svg class="ic-svg" width="24" height="24" viewBox="0 -960 960 960"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></span>
+      </div>
+      <p class="post-body">Bringing pastries. Someone please bring something that isn't pastries.</p>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <div class="cap">Long post · collapsed after 6 lines</div>
+  <div class="post">
+    <div class="kluvs-avatar kluvs-avatar--hue-5" style="width:40px;height:40px;font-size:16px">SK</div>
+    <div class="post-main">
+      <div class="post-head"><div class="post-who"><div class="post-name">Sam Kim</div><div class="post-sub">@sam · Yesterday</div></div></div>
+      <p class="post-body clamp">Three questions I want to bring on Thursday. First, how much of what Stevens tells us should we trust? He keeps correcting himself mid-sentence, and the corrections always make him look a little better. Second, the dignity speech. Is "dignity" something he actually believes in, or something he uses so he never has to say what he feels? Third, Miss Kenton's letter. We only get his reading of it, and I think he's hearing what he wants to hear. I'd love to hear where everyone landed on the bantering scenes too, because I found them funnier than I expected and then quietly sad.</p>
+      <span class="more">Read more</span>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <div class="cap">Spoiler · hidden</div>
+  <div class="post">
+    <div class="kluvs-avatar kluvs-avatar--hue-9" style="width:40px;height:40px;font-size:16px">PS</div>
+    <div class="post-main">
+      <div class="post-head"><div class="post-who"><div class="post-name">Priya Shah</div><div class="post-sub">@priya · 5h</div></div></div>
+      <div class="spoiler"><span class="ic s20" style="--i:url(../assets/icon-visibility-off.svg)"></span><div><div class="spoiler-t">Contains spoilers</div><div class="spoiler-s">Tap to reveal</div></div></div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <div class="cap">Spoiler · revealed</div>
+  <div class="post">
+    <div class="kluvs-avatar kluvs-avatar--hue-9" style="width:40px;height:40px;font-size:16px">PS</div>
+    <div class="post-main">
+      <div class="post-head"><div class="post-who"><div class="post-name">Priya Shah</div><div class="post-sub">@priya · 5h</div></div></div>
+      <div class="revealed">
+        <div class="revealed-tag"><span class="kluvs-eyebrow"><span class="ic s16" style="--i:url(../assets/icon-visibility.svg)"></span>Spoilers</span><span class="hide">Hide</span></div>
+        <p class="post-body">Stevens denying he ever worked for Lord Darlington, twice, is the moment the whole book turns for me.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <div class="cap">Ready entry · upcoming / past</div>
+  <div class="ready-post">
+    <div class="kluvs-avatar kluvs-avatar--hue-3" style="width:24px;height:24px;font-size:10px">MR</div>
+    <span class="txt"><b>Maya</b> is ready for this discussion</span>
+    <span class="ic s16 ok" style="--i:url(../assets/icon-check.svg)"></span>
+    <span class="when">Yesterday</span>
+  </div>
+  <div class="sep"></div>
+  <div class="ready-post">
+    <div class="kluvs-avatar kluvs-avatar--hue-3" style="width:24px;height:24px;font-size:10px">MR</div>
+    <span class="txt"><b>Maya</b> was ready for this discussion</span>
+    <span class="ic s16 ok" style="--i:url(../assets/icon-check.svg)"></span>
+    <span class="when">Dec 3</span>
+  </div>
+</template>
+
+<div class="card" id="dark"><div class="title">Board · dark</div></div>
+<div class="card" id="light" data-surface="light"><div class="title">Board · light</div></div>
+
+<div class="spec">
+  <div><b>Post</b>Avatar lg, name (Label), handle · time · "edited" (Caption), body Body M. Overflow only on your own posts; admins see it on every post.</div>
+  <div><b>Long post</b>Clamps at 6 lines. "Read more" in Label, <code>labelVariant</code>, not copper. It expands in place.</div>
+  <div><b>Spoiler</b>Hidden: solid <code>card</code> cover with a dashed <code>divider</code> border, eye-off icon, "Tap to reveal". Revealed: "Spoilers" eyebrow, "Hide", 2px left rule. No blur.</div>
+  <div><b>Ready entry</b>One line: avatar md, italic Caption, success check, time in Fine print. Past tense once the discussion is over.</div>
+</div>
+
+<script>
+  const t = document.getElementById('feed');
+  for (const id of ['dark', 'light']) document.getElementById(id).appendChild(t.content.cloneNode(true));
+</script>
+</div></body></html>
