@@ -79,31 +79,25 @@ hexagon-shaped frame.
 - **Safe zone:** the subject stays within the centered square defined by
   `component.illustration.safe-zone`, so clients can scale it down or crop slightly without
   cutting into the drawing.
-- **Size on screen:** `component.illustration.size`. See the open item below for states shown
-  inside a section.
+- **Size on screen:** picked by placement, not by screen (see below).
 - **Layout:** illustration on top; heading, body and action **below** it, centered, separated
   by `component.illustration.gap`. Text never overlaps the illustration.
 - **Location:** `assets/illustrations/<name>.png`. The generated image it was exported from
   is kept, as downloaded, in `assets/illustrations/source/<name>.<png|jpg>`, so it can be
   re-exported.
 
-### Inline size — Open
+### Sizes: full and inline
 
-Today every illustration uses one size (`component.illustration.size`, 240 on mobile), which suits
-a state that fills the screen. A state shown **inside a section** with other content above it
-(the empty Board under the composer; the club's members list with only the owner) feels cramped
-at 240.
+| Size | Token | Use when |
+|---|---|---|
+| **Full** | `component.illustration.size` | The state fills the screen or its main content area (no clubs yet, force update, a full-screen error) |
+| **Inline** | `component.illustration.inline-size` | The state sits inside one section, with other content above it (an empty Board under its composer, the members list with only the owner, a section-level error) |
 
-- **Proposal:** name sizes by placement: **full** (today's 240 mobile / 280 web) and **inline**
-  (proposed 160 on mobile; web to decide). A later **hero** size is out of scope.
-- **To check before deciding:** that the woodcut stays clear at 160, since fine lines get muddy
-  as they shrink. If it doesn't, an inline drawing may need coarser cuts (a prompt change), not
-  just a smaller token.
-- **Evidence:** `preview/screens-discussion-states.html`: frame 1 (empty Board at 160 fits above
-  the fold), frame 3 (the existing `error` at 160), frame 6 (`empty-members` at 240 and 160 side
-  by side).
-- **When decided:** add the sizes to `component.illustration.size`, update this section and
-  `docs/states.md`, and add the empty-members change to "Pending propagation" in `CLAUDE.md`.
+- **One drawing, one prompt.** Inline is the same PNG shown smaller; there is no separate inline
+  style or prompt. The catalog's drawings were checked at the inline size and stay clear.
+- **Pick by placement, not by illustration.** The same illustration can be full on one screen and
+  inline on another (e.g. `error`).
+- A larger **hero** size for marketing is not defined.
 
 ## Catalog
 

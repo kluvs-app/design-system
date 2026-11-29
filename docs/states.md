@@ -49,7 +49,7 @@ what the screen or section lists, not by why it's empty.
 
 | Property | Value |
 |---|---|
-| Illustration | The screen's illustration (`docs/illustrations.md`), `component.illustration.size`, drawn directly on the screen background |
+| Illustration | The screen's illustration (`docs/illustrations.md`), drawn directly on the screen background. Full size (`component.illustration.size`) when the state fills the screen; inline size (`component.illustration.inline-size`) when it sits inside one section |
 | Heading | Title L + `feature` (italic EB Garamond, 24/30). On web: Headline S, Headline M from `lg` |
 | Body | Body M (14/20), max-width ~240px on mobile, 340px on web |
 | Action (optional) | Secondary button (see `docs/buttons.md`), centered, only when there's a real next step |

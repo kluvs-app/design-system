@@ -108,7 +108,7 @@
 
 <div class="page-head">
   <h1>Discussion screen · states · mock v1</h1>
-  <p>Mobile states for the Board, plus a past discussion and the light theme. The fixed-height phones (1–3) show the real 844px screen, so you can see what's above the fold. The rest show the whole scroll length. Illustrations in sections use the proposed <b>inline</b> size, 160 (the full-screen size stays 240). The empty Board uses a placeholder box until its illustration exists.</p>
+  <p>Mobile states for the Board, plus a past discussion and the light theme. The fixed-height phones (1–3) show the real 844px screen, so you can see what's above the fold. The rest show the whole scroll length. Illustrations in sections use the proposed <b>inline</b> size, 160 (the full-screen size stays 240). The empty Board uses `empty-board`.</p>
 </div>
 
 <div class="row">
@@ -141,7 +141,7 @@
       <div class="composer"><div class="kluvs-avatar kluvs-avatar--primary" style="width:24px;height:24px;font-size:10px">IG</div><span>Share a thought about this discussion…</span></div>
       <div class="ready-row"><span class="hint">Done the reading? Let the club know.</span><span class="ready-pill">I'm ready</span></div>
       <div class="state" style="padding-top:10px">
-        <div class="illo-ph">empty-board<br/>160 · inline</div>
+        <img class="illo" src="../assets/illustrations/empty-board.png" alt=""/>
         <h3>Start the conversation.</h3>
         <p>Nobody has posted yet.</p>
       </div>
@@ -151,7 +151,7 @@
   <ol class="notes">
     <li><b>It fits:</b> at the inline size (160), with a 10px gap under the Ready row, the whole state sits above the fold.</li>
     <li><b>One line of body:</b> "Nobody has posted yet." The hint and composer above already say what to do, and the composer is the next step, so there's no button.</li>
-    <li><b>Heading:</b> "Start the conversation." (Title L italic). The illustration itself waits until the end of the project.</li>
+    <li><b>Heading:</b> "Start the conversation." (Title L italic). The illustration is `empty-board` at the inline size.</li>
   </ol>
 </div>
 
@@ -370,7 +370,7 @@
     </div>
   </div>
   <ol class="notes">
-    <li><b>Same drawing, two sizes,</b> for the "does the woodcut survive at 160" question we're saving for the illustration phase. This is just the evidence; nothing is decided here. The copy is placeholder, not the shipped strings.</li>
+    <li><b>Same drawing, two sizes:</b> full (240) for a state that fills the screen, inline (160) for one inside a section, like this members list (<code>docs/illustrations.md</code> § Sizes). The copy is placeholder, not the shipped strings.</li>
   </ol>
 </div>
 
