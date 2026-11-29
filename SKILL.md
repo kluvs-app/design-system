@@ -24,6 +24,7 @@ Load these files in order — stop when you have enough context for the task:
   - `docs/inputs.md` — form field anatomy and states, including PasswordField and InputField keyboard actions
   - `docs/dropdowns.md` — pill-trigger + popover option list value selector
   - `docs/switch.md` — on/off setting switch, drawn to spec on every platform (not the system switch)
+  - `docs/screens/` — screen-level composition (which parts go where, per platform and phase); read the screen's doc before building that screen. Today: `discussion.md`
   - `docs/attendance.md` — attendance card, roster (sheet/dialog), and the web attendance column
   - `docs/posts.md` — Board feed parts: Post, Spoiler cover, Ready entry, Composer (sheet on mobile, inline on web)
   - `docs/avatars.md` — Avatar and Avatar Stack sizes and the 12-hue palette rules
