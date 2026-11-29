@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; padding: 0; background: transparent; font-family: var(--kluvs-font-sans); -webkit-font-smoothing: antialiased; }
+.canvas { display: flex; gap: 24px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
+
+.card { --bg: var(--kluvs-warm-dark-base); --div: var(--kluvs-warm-dark-card-2); --idle: var(--kluvs-content-dark-secondary); --muted: var(--kluvs-warm-fg-tertiary); --ph: var(--kluvs-warm-fg-placeholder);
+        width: 400px; box-sizing: border-box; padding: 20px 24px 24px; border-radius: 12px; background: var(--bg); border: 1px solid var(--kluvs-warm-dark-card-2); }
+[data-surface="light"].card { --bg: var(--kluvs-surface-light); --div: var(--kluvs-divider-light); --idle: var(--kluvs-content-light-secondary); --muted: var(--kluvs-content-light-tertiary); --ph: var(--kluvs-content-light-placeholder);
+        border-color: var(--kluvs-divider-light); }
+.title { font: 600 10px/1 var(--kluvs-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.group { margin-bottom: 20px; }
+.group:last-child { margin-bottom: 0; }
+.gname { font: 500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans); color: var(--kluvs-content-dark-primary); }
+[data-surface="light"] .gname { color: var(--kluvs-content-light-primary); }
+.gdesc { font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); color: var(--muted); margin-bottom: 12px; }
+.states { display: flex; gap: 20px; align-items: flex-end; }
+.cell { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.cap { font: 400 11px/1 var(--kluvs-font-sans); color: var(--ph); }
+.sep { height: 1px; background: var(--div); margin: 0 0 20px; }
+
+.ic { display: inline-block; flex-shrink: 0; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+
+/* ── Shared pill shape: 32 high, pill radius, 1px outline, 12px label, optional 16 icon ── */
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 16px; box-sizing: border-box; border-radius: 9999px;
+        border: 1px solid var(--div); color: var(--idle); font: 500 12px/1 var(--kluvs-font-sans); letter-spacing: .04em; white-space: nowrap; }
+.pill.has-icon { padding-left: 12px; }
+.pill.success { border-color: var(--kluvs-success); color: var(--kluvs-success); }
+.pill.on { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
+/* Labelled pills keep one width in both states: both contents share one grid cell, the inactive one is invisible */
+.pill .stack { display: grid; justify-items: center; }
+.pill .stack > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; }
+.pill .stack > .off { visibility: hidden; }
+/* icon-only toggle: 36 circle, same 1px outline and colors */
+.pill.icon { width: 36px; height: 36px; padding: 0; justify-content: center; }
+.pill.icon svg { width: 16px; height: 16px; }
+
+.spec { width: 100%; max-width: 824px; font: 400 11px/1.6 var(--kluvs-font-sans); color: #666; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.spec b { display: block; color: #1A1A1A; font-weight: 600; }
+</style></head>
+<body><div class="canvas">
+
+<template id="pills">
+  <div class="group">
+    <div class="gname">Trigger</div>
+    <div class="gdesc">Fires once. Green confirms it worked, then it reverts.</div>
+    <div class="states">
+      <div class="cell"><span class="pill"><span class="stack"><span>Copy Club ID</span><span class="off"><span class="ic" style="--i:url(../assets/icon-check.svg)"></span>Copied</span></span></span><span class="cap">Idle</span></div>
+      <div class="cell"><span class="pill success"><span class="stack"><span class="off">Copy Club ID</span><span><span class="ic" style="--i:url(../assets/icon-check.svg)"></span>Copied</span></span></span><span class="cap">Success, ~2s</span></div>
+    </div>
+  </div>
+  <div class="sep"></div>
+  <div class="group">
+    <div class="gname">Toggle</div>
+    <div class="gdesc">Holds on or off. Copper while on.</div>
+    <div class="states">
+      <div class="cell"><span class="pill"><span class="stack"><span>I'm ready</span><span class="off"><span class="ic" style="--i:url(../assets/icon-check.svg)"></span>Ready</span></span></span><span class="cap">Off</span></div>
+      <div class="cell"><span class="pill on"><span class="stack"><span class="off">I'm ready</span><span><span class="ic" style="--i:url(../assets/icon-check.svg)"></span>Ready</span></span></span><span class="cap">On</span></div>
+      <div class="cell"><span class="pill icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="cap">Icon, off</span></div>
+      <div class="cell"><span class="pill icon on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="cap">Icon, on</span></div>
+    </div>
+  </div>
+</template>
+
+<div class="card" id="dark"><div class="title">Pills · dark</div></div>
+<div class="card" id="light" data-surface="light"><div class="title">Pills · light</div></div>
+
+<div class="spec">
+  <div><b>Shared shape</b>32 high, pill radius, 1px outline, 12px medium label (+0.04em), 16 side padding, optional 16 leading icon. 48 touch target. A labelled pill is as wide as its widest state, content centered, so it never changes width when it switches.</div>
+  <div><b>Trigger</b>Idle: grey. Success: <code>success</code> border and text, a check and a new label ("Copied", no "!"), back to idle on its own.</div>
+  <div><b>Toggle</b>Off: grey. On: copper border and text, a check and its on label. Copper is allowed because it's an active state.</div>
+  <div><b>Icon-only toggle</b>36 circle, 16 icon, same colors. Unfilled icon off, filled on (iconography rule). Border is 1px, like every other outline; the old preview used 1.5.</div>
+</div>
+
+<script>
+  const t = document.getElementById('pills');
+  for (const id of ['dark', 'light']) document.getElementById(id).appendChild(t.content.cloneNode(true));
+</script>
+</div></body></html>

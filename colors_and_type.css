@@ -272,6 +272,14 @@
   border-color: var(--kluvs-success);
   color: var(--kluvs-success);
 }
+.kluvs-btn-pill--on { /* TogglePill, labelled form, on */
+  border-color: var(--kluvs-primary);
+  color: var(--kluvs-primary);
+}
+/* Labelled pills keep one width across states: put both contents in .kluvs-btn-pill__stack, mark the inactive one __hidden */
+.kluvs-btn-pill__stack { display: grid; justify-items: center; }
+.kluvs-btn-pill__stack > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; }
+.kluvs-btn-pill__stack > .kluvs-btn-pill__hidden { visibility: hidden; }
 
 /* ──── Segmented control — pill-shaped multi-option toggle ──── */
 .kluvs-segmented {

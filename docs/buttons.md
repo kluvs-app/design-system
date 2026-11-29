@@ -50,36 +50,48 @@ Outlined borders are 1px. Social buttons keep the provider's fixed colors and lo
 
 ## Pills
 
-Two independent components, not two states of one — both fully rounded, but distinct in
-behavior: `TriggerPill` fires a one-shot action, `TogglePill` holds persistent on/off state.
+One family with one shape. Behavior decides the color: **green means "that worked"** (temporary),
+**copper means "this is on"** (lasting). Two components: `TriggerPill` fires a one-shot action,
+`TogglePill` holds an on/off state.
 
-### Trigger (`TriggerPill` / `.kluvs-btn-pill`)
-
-Tiny rounded-full outlined chip for compact one-shot actions (e.g., "Copy Club ID"). Supports
-a transient "success" state that reverts on its own after a short delay.
+### Shared shape
 
 | Property | Token | Value |
 |---|---|---|
-| Height | `component.button.pill.height` | `32` (Material chip), side padding 16 |
-| Touch target | `component.button.pill.touch-target` | `48` |
-| Radius | `radius.pill` | `9999px` |
-| Font | `typography.fine-print` | Fine print family (12px) — matches mobile `TriggerPill` |
-| Default | — | grey border / grey text |
-| Success | — | green border / green text |
+| Height | `component.button.pill.height` | 32, side padding 16 (12 on the side of a leading icon) |
+| Radius | `radius.pill` | pill |
+| Outline | `component.button.pill.border-width` | 1px, no fill |
+| Label | `component.button.pill.font-*` | 12px, medium, +0.04em |
+| Icon | `component.button.pill.icon-size` | optional, 16, leading |
+| Touch target | `component.button.pill.touch-target` | 48 |
+| Idle | `component.button.pill.border` / `.text` | grey border and grey text |
+
+**One width for both states.** A labelled pill is as wide as its widest state (label plus icon),
+with the content centered, so it never changes width or moves what's next to it when it
+switches. Lay both states' contents in the same place and keep the inactive one invisible but
+still measured.
+
+### Trigger (`TriggerPill` / `.kluvs-btn-pill`)
+
+Fires a one-shot action (e.g. "Copy Club ID").
+
+| State | Look |
+|---|---|
+| Idle | grey border and text |
+| Success | `success` border and text, a leading check and a new label ("Copied", no exclamation mark). Reverts to idle on its own after about 2 seconds |
 
 ### Toggle (`TogglePill`)
 
-Circular icon-only toggle for a persistent binary state (e.g., like/unlike a book). Copper
-border/icon when active, grey otherwise. Not a member of the Segmented Control family below —
-segmented controls pick one of several options; `TogglePill` is strictly on/off, one icon.
+Holds an on/off state. Copper is allowed when on because it's an active state.
 
-| Property | Value |
-|---|---|
-| Shape | circle, 36dp (`component.toggle-pill.*`) |
-| Icon size | 16dp |
-| Touch target | 48dp (the circle stays 36) |
-| Default | grey border / grey icon |
-| Active | copper border / copper icon |
+| Form | Off | On |
+|---|---|---|
+| Labelled (e.g. "I'm ready" / "Ready" on a Board) | grey border and text | copper border and text, a leading check, its on label |
+| Icon-only (e.g. like/unlike a book) | 36 circle (`component.toggle-pill.*`), 16 icon, grey border and unfilled icon | copper border and filled icon |
+
+The icon-only form keeps its 36 circle and 48 touch target; its outline is 1px like every other
+pill. Not a member of the Segmented Control family below: segmented controls pick one of several
+options; a `TogglePill` is strictly on/off.
 
 ---
 
