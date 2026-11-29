@@ -86,11 +86,21 @@ These are confirmed design system decisions that have not yet been applied to `k
 
 ## Working with this system
 
-**To preview tokens:** open any file in `preview/` directly in a browser.
+**To view previews:** serve the repo root (`python3 -m http.server 8000`) and open `http://localhost:8000/preview/<file>.html`. Icons from `assets/` are drawn with CSS masks, which browsers block on pages opened straight from disk (`file://`); pages without asset icons work either way.
 
-**To add a new preview card:** copy the pattern from an existing card in `preview/`, link `../../colors_and_type.css`, and use the existing CSS custom property names.
+**To add a new preview card:** copy the pattern from an existing card in `preview/`, link `../colors_and_type.css`, and use the existing CSS custom property names. List it in `index.html` (a section and a nav link, or an extra embed in an existing section).
 
 **To generate Kluvs-branded output:** invoke the `/kluvs-design` skill. It loads `README.md` and the token file and gives you a full design context.
+
+### Designing a new screen or feature
+
+What a design project in this repo delivers, in order:
+
+1. **Screen mocks first** (`preview/screens-<name>.html`, plus `-web` and `-states` files as needed). Mock the whole screen with every part in place, including rough versions of parts that don't exist yet, and settle the layout there. Nothing becomes a component until it has been seen on the screen.
+2. **One component at a time.** For each new or changed part: a preview card (`preview/components-<name>.html`), reviewed first; then its doc (`docs/<topic>.md`) and tokens (`tokens.json`, plus a `.kluvs-*` class when web needs one). Cards show dark and light; they show mobile and web side by side only when the two differ. Web is a first-class platform: give it its own treatment (inline vs. sheet, hover, focus, keyboard), not a copy of mobile.
+3. **A screen spec** (`docs/screens/<name>.md`): composition only, linking to the component docs; values that belong only to that screen go in the `screen.<name>` token group.
+4. **Housekeeping as you go:** a `CHANGELOG.md` entry, the file map above, `SKILL.md`'s doc list, and "Pending propagation" for anything that changes what clients already ship.
+5. **Release** (below), then update the feature's Notion brief with links to the screen spec, the mocks and the PR.
 
 ## Versioning
 
@@ -98,8 +108,8 @@ This repo uses **Semantic Versioning** adapted for design systems. The current v
 
 | Bump | When |
 |---|---|
-| **MAJOR** | Breaking token renames, removed components, color value changes that affect rendered output |
-| **MINOR** | New tokens, new components, new assets — backwards-compatible additions |
+| **MAJOR** | Only when the repo owner decides on one. Breaking changes alone (renamed tokens, removed components, visible color changes) don't trigger it |
+| **MINOR** | The default for a release with new or changed tokens, components, assets or rules, including changes clients must adopt (record those in "Pending propagation" and the changelog) |
 | **PATCH** | Documentation corrections, discrepancy fixes, non-visual tweaks |
 
 **To cut a release:**
@@ -111,7 +121,7 @@ This repo uses **Semantic Versioning** adapted for design systems. The current v
 6. **Review `SKILL.md`** — if the release changes type, color, assets, or component rules visible to agents consuming the skill, update the frontmatter description and the non-negotiable rules section to match.
 7. Commit, then `git tag vX.Y.Z` and push both: `git push && git push --tags`.
 
-The three pending discrepancy fixes (see above) are tracked in `[Unreleased]` in `CHANGELOG.md` and will become **v1.0.1** once resolved.
+Release from `main` after the feature PR is merged, so the tag points at the merged commit.
 
 ## Open items (from README)
 
