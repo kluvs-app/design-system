@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; padding: 0; background: transparent; font-family: var(--kluvs-font-sans); -webkit-font-smoothing: antialiased; }
+.canvas { display: flex; gap: 24px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
+
+/* Surface roles (docs/colors.md) */
+.card { --track-off: var(--kluvs-warm-dark-card-2); --thumb-off: var(--kluvs-warm-fg-tertiary);
+        --track-on: var(--kluvs-warm-fg-primary);   --thumb-on: var(--kluvs-warm-dark-base);
+        --dis: var(--kluvs-warm-fg-disabled);
+        --fg: var(--kluvs-content-dark-primary); --muted: var(--kluvs-warm-fg-tertiary); --div: var(--kluvs-warm-dark-card-2);
+        background: var(--kluvs-warm-dark-card); color: var(--fg);
+        border: 1px solid var(--kluvs-warm-dark-card-2); border-radius: 12px; padding: 20px 24px; box-sizing: border-box; width: 360px; }
+[data-surface="light"].card { --track-off: var(--kluvs-divider-light); --thumb-off: var(--kluvs-content-light-tertiary);
+        --track-on: var(--kluvs-warm-dark-base);   --thumb-on: var(--kluvs-surface-light);
+        --dis: var(--kluvs-content-light-disabled);
+        --fg: var(--kluvs-content-light-primary); --muted: var(--kluvs-content-light-tertiary); --div: var(--kluvs-divider-light);
+        background: var(--kluvs-surface-light-raised); border-color: var(--kluvs-divider-light); box-shadow: var(--kluvs-shadow-card); }
+
+.title { font: 600 10px/1 var(--kluvs-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+
+/* ── Switch: 48 × 28 visible, 22 thumb, 3 inset, 48 touch target ── */
+.switch { position: relative; flex-shrink: 0; width: 48px; height: 28px; border-radius: 9999px; background: var(--track-off); }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+                 background: var(--thumb-off); transition: left var(--kluvs-dur-base) var(--kluvs-ease); }
+.switch.on { background: var(--track-on); }
+.switch.on::after { left: 23px; background: var(--thumb-on); }
+/* Disabled: same shapes, the parts that carry contrast drop to the disabled role */
+.switch.disabled::after { background: var(--dis); }
+.switch.disabled.on { background: var(--dis); }
+.switch.disabled.on::after { background: var(--track-off); }
+
+.states { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; margin-bottom: 20px; }
+.states .cell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.states .cap { font: 400 11px/1.3 var(--kluvs-font-sans); color: var(--muted); }
+
+.divider { height: 1px; background: var(--div); margin: 4px 0 8px; }
+.row { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.row + .row { border-top: 1px solid var(--div); }
+.row .t { flex: 1; }
+.row .l { font: 500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans); }
+.row .s { font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); color: var(--muted); }
+.row.dim .l, .row.dim .s { color: var(--dis); }
+
+.spec { width: 100%; font: 400 11px/1.6 var(--kluvs-font-sans); color: #666; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 744px; }
+.spec b { display: block; color: #1A1A1A; font-weight: 600; }
+</style></head>
+<body><div class="canvas">
+
+  <div class="card">
+    <div class="title">Switch · dark</div>
+    <div class="states">
+      <div class="cell"><div class="switch"></div><span class="cap">Off</span></div>
+      <div class="cell"><div class="switch on"></div><span class="cap">On</span></div>
+      <div class="cell"><div class="switch disabled"></div><span class="cap">Disabled off</span></div>
+      <div class="cell"><div class="switch disabled on"></div><span class="cap">Disabled on</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="row"><div class="t"><div class="l">Contains spoilers</div><div class="s">Hidden until each reader taps to reveal</div></div><div class="switch on"></div></div>
+    <div class="row"><div class="t"><div class="l">Email me about new posts</div></div><div class="switch"></div></div>
+    <div class="row dim"><div class="t"><div class="l">Discord notifications</div><div class="s">Link Discord to turn this on</div></div><div class="switch disabled"></div></div>
+  </div>
+
+  <div class="card" data-surface="light">
+    <div class="title">Switch · light</div>
+    <div class="states">
+      <div class="cell"><div class="switch"></div><span class="cap">Off</span></div>
+      <div class="cell"><div class="switch on"></div><span class="cap">On</span></div>
+      <div class="cell"><div class="switch disabled"></div><span class="cap">Disabled off</span></div>
+      <div class="cell"><div class="switch disabled on"></div><span class="cap">Disabled on</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="row"><div class="t"><div class="l">Contains spoilers</div><div class="s">Hidden until each reader taps to reveal</div></div><div class="switch on"></div></div>
+    <div class="row"><div class="t"><div class="l">Email me about new posts</div></div><div class="switch"></div></div>
+    <div class="row dim"><div class="t"><div class="l">Discord notifications</div><div class="s">Link Discord to turn this on</div></div><div class="switch disabled"></div></div>
+  </div>
+
+  <div class="spec">
+    <div><b>Size</b>48 × 28 track, 22 thumb, 3 inset. 48 touch target.</div>
+    <div><b>Off</b>Track <code>divider</code>, thumb <code>contentMuted</code>.</div>
+    <div><b>On</b>Track <code>labelVariant</code> (cream / chocolate), thumb <code>background</code>. Inverse colors, no copper.</div>
+    <div><b>Disabled</b>Same shapes. The high-contrast part drops to <code>disabled</code>; the row's text dims with it.</div>
+  </div>
+
+</div></body></html>
