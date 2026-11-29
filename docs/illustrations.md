@@ -105,8 +105,9 @@ One illustration per screen. "Something went wrong" and 404 share one.
 
 The offline state is a bar (`docs/states.md`), not an illustrated screen.
 
-Until a screen has its illustration, it keeps the **Fragmented Hex Grid** layout from
-`docs/states.md`. The hex grid is phased out as illustrations replace it.
+Every empty and error screen uses an illustration from this catalog, picked by what the screen
+or section lists, not by why it's empty. The only text-only empty state is search with no
+results (`docs/states.md`).
 
 ## Generating an illustration
 
