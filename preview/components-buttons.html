@@ -13,8 +13,8 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
 
 /* Buttons */
 .btn-primary { background: var(--kluvs-primary); color: #FFFFFF; border: none; border-radius: 12px; padding: 14px 24px; font: 600 15px/1 var(--kluvs-font-sans); width: 100%; cursor: pointer; }
-.btn-primary:disabled { background: rgba(209, 109, 48, 0.25); color: var(--kluvs-warm-fg-disabled); cursor: not-allowed; }
-[data-surface="light"] .btn-primary:disabled { background: rgba(209, 109, 48, 0.15); color: rgba(209, 109, 48, 0.35); }
+.btn-primary:disabled { background: var(--kluvs-warm-dark-card-2); color: var(--kluvs-warm-fg-disabled); cursor: default; }
+[data-surface="light"] .btn-primary:disabled { background: var(--kluvs-divider-light); color: var(--kluvs-content-light-disabled); }
 
 .btn-outlined { background: transparent; color: var(--kluvs-primary); border: 1.5px solid var(--kluvs-primary); border-radius: 12px; padding: 13px 24px; font: 600 14px/1 var(--kluvs-font-sans); width: 100%; cursor: pointer; }
 .btn-outlined--muted { color: var(--kluvs-warm-fg-tertiary); border-color: var(--kluvs-warm-dark-card-2); }

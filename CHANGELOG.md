@@ -25,6 +25,18 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 - `docs/posts.md`: the Board's feed parts. **Post** (avatar lg, name, handle · time · "edited", Body M body clamped at 6 lines with "Read more", overflow menu for your own posts and for owners/admins), **Spoiler cover** (a solid dashed-border block until the reader reveals it, then a "Spoilers" label, "Hide" and a left rule; no blur), and **Ready entry** (a one-line italic notice, past tense after the discussion). Also one timestamp rule: "Just now", "5m", "3h", "Yesterday", then the date.
 - `component.post`, `component.spoiler-cover` and `component.ready-entry` tokens in `tokens.json`; `preview/components-posts.html`, listed on the site.
 
+### Added — Disabled buttons
+
+- `docs/buttons.md` § Disabled: one rule for every button and pill. Same shape; text and icons use the `disabled` role, fills and outlines use `divider`, and Social logos go greyscale. No transparency or copper tint. Guidance on when to disable ("not ready yet" for a form's Primary; "busy" for any button running its own action).
+- `component.button.disabled` in `tokens.json`; `preview/components-buttons-disabled.html`, shown in the Buttons section of the site.
+- Changed: the buttons preview's disabled Primary was faded copper; it now follows the rule.
+
+### Added — Composer, counter, autosave
+
+- `docs/posts.md` § Composer: the trigger, field, spoiler Switch and Cancel / Post. A bottom sheet on mobile; inline on web, with ⌘/Ctrl + Enter to post, Esc to cancel, and a confirm before discarding text.
+- `docs/inputs.md`: a character counter for fields with a limit (shows within the last 200; red and submit disabled over the limit, text never cut), an autosave status line ("Saving…", "Saved · just now", "Couldn't save. Trying again…"), and a hover border on web.
+- `component.input-field.counter-threshold` (200) and `autosave-delay` (1000ms) in `tokens.json`; `preview/components-composer.html` (mobile and web), listed on the site.
+
 ### Changed — Pills
 
 - `docs/buttons.md`: Pills are one family with one shape (32 high, 1px outline, 12px label, optional 16 leading icon). Behavior decides the color: green for a Trigger's temporary success, copper for a Toggle that's on.

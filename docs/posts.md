@@ -1,6 +1,6 @@
 # Posts
 
-The parts of a Board: a feed of posts from club members about one discussion. Three kinds of entry share the feed: the **Post** (something a member wrote), the **Spoiler cover** (how a post flagged as containing spoilers shows until the reader reveals it), and the **Ready entry** (the one-line notice a member adds with the "I'm ready" toggle). Entries are separated by a 1px `divider` rule, never placed in separate cards.
+The parts of a Board: a feed of posts from club members about one discussion. Three kinds of entry share the feed: the **Post** (something a member wrote), the **Spoiler cover** (how a post flagged as containing spoilers shows until the reader reveals it), and the **Ready entry** (the one-line notice a member adds with the "I'm ready" toggle). Entries are separated by a 1px `divider` rule, never placed in separate cards. The **Composer** is where members write posts.
 
 ## 1. Post
 
@@ -44,7 +44,26 @@ The notice a member's "I'm ready" toggle adds to the Board. One per member per d
 
 Ready entries have no overflow menu. They aren't edited or deleted directly; the toggle controls them.
 
-## 4. Feed
+## 4. Composer
+
+Where a member writes a post. The same parts on every platform, arranged for each.
+
+| Part | Rule |
+|---|---|
+| Trigger | At the top of the Board: own avatar `md` and "Share a thought about this discussion…" in `placeholder`, on a `card` block (12 radius, 12 × 16 padding). Web adds a 1px `divider` outline on hover |
+| Field | Multiline `InputField` (`docs/inputs.md`), Body M, grows with the text, with the character counter for the 2,000 limit |
+| Spoiler flag | A `Switch` (`docs/switch.md`) labelled "Contains spoilers"; off by default |
+| Actions | Cancel (Text button) and Post (Primary). Post is disabled while the field is empty or over the limit |
+
+**Mobile: bottom sheet.** Tapping the trigger opens a sheet (`docs/modal.md`) titled "New Post" ("Edit Post" when editing, with "Save" in place of "Post"). The field sits on top, then the Switch row with its supporting text ("Hidden until each reader taps to reveal"), and Cancel / Post in the footer.
+
+**Web: inline.** Clicking the trigger opens it in place, so the posts stay in view. One block with a 2px copper focus outline holds the avatar and field; under the text, a line with the shortcut hint on the left and the counter on the right; then a bar with the Switch on the left and Cancel / Post on the right. Editing a post opens the same block in place of that post.
+
+**Keyboard (web):** ⌘ + Enter (Ctrl + Enter on Windows and Linux) posts, shown as a Fine print hint with key caps while the field has focus. Esc cancels.
+
+**Leaving with text:** Cancel, Esc, closing the sheet, or leaving the screen with unsaved text asks first in a confirm dialog ("Discard this post?"). An empty composer closes without asking.
+
+## 5. Feed
 
 - Newest first. Posts and Ready entries mix in one list by time.
 - A `divider` rule sits between entries, not above the first one.

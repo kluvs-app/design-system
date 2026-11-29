@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; padding: 0; background: transparent; font-family: var(--kluvs-font-sans); -webkit-font-smoothing: antialiased; }
+.canvas { display: flex; gap: 24px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
+
+.card { --bg: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2); --fg: var(--kluvs-content-dark-primary); --fg2: var(--kluvs-content-dark-secondary);
+        --muted: var(--kluvs-warm-fg-tertiary); --ph: var(--kluvs-warm-fg-placeholder); --dis: var(--kluvs-warm-fg-disabled);
+        background: var(--bg); border: 1px solid var(--div); border-radius: 12px; padding: 20px 24px; width: 600px; box-sizing: border-box; color: var(--fg); }
+[data-surface="light"].card { --bg: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light); --fg: var(--kluvs-content-light-primary); --fg2: var(--kluvs-content-light-secondary);
+        --muted: var(--kluvs-content-light-tertiary); --ph: var(--kluvs-content-light-placeholder); --dis: var(--kluvs-content-light-disabled); box-shadow: var(--kluvs-shadow-card); }
+.title { font: 600 10px/1 var(--kluvs-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 12px 20px; align-items: center; }
+.head { font: 600 10px/1 var(--kluvs-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ph); }
+.name { font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); color: var(--muted); }
+
+.b { height: 40px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; font: 500 14px/1 var(--kluvs-font-sans); white-space: nowrap; }
+.primary   { padding: 0 24px; background: var(--kluvs-primary); color: var(--kluvs-on-primary); }
+.secondary { padding: 0 24px; border: 1px solid var(--kluvs-primary); color: var(--kluvs-primary); }
+.outlined  { padding: 0 24px; border: 1px solid var(--div); color: var(--fg2); }
+.text      { padding: 0 12px; color: var(--fg2); }
+.text.em   { color: var(--kluvs-primary); }
+.social    { padding: 0 16px; width: 168px; justify-content: flex-start; }
+.social img { width: 20px; height: 20px; }
+.discord { background: var(--kluvs-discord); color: #fff; }
+.google  { background: var(--kluvs-google-bg); color: var(--kluvs-google-text); border: 1px solid var(--kluvs-google-stroke); }
+.icon    { width: 40px; padding: 0; color: var(--fg2); }
+.oicon   { width: 40px; padding: 0; border: 1px solid var(--div); color: var(--fg2); }
+.icon svg { width: 24px; height: 24px; } .oicon svg { width: 20px; height: 20px; }
+.pill    { height: 32px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--div); color: var(--fg2); font: 500 12px/1 var(--kluvs-font-sans); letter-spacing: .04em; }
+.pill.on { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
+
+/* ── Disabled: one rule. Same shape; whatever carries contrast drops to the disabled role. No transparency. ── */
+.b.dis { cursor: default; color: var(--dis); }
+.primary.dis, .social.dis { background: var(--div); border-color: var(--div); color: var(--dis); }
+.secondary.dis, .outlined.dis, .oicon.dis, .pill.dis { border-color: var(--div); }
+.social.dis img { filter: grayscale(1) brightness(.55); }
+[data-surface="light"] .social.dis img { filter: grayscale(1) brightness(1.6) contrast(.5); }
+
+.spec { width: 100%; max-width: 1224px; font: 400 11px/1.6 var(--kluvs-font-sans); color: #666; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.spec b { display: block; color: #1A1A1A; font-weight: 600; }
+</style></head>
+<body><div class="canvas">
+
+<template id="rows">
+  <div class="grid">
+    <span></span><span class="head">Enabled</span><span class="head">Disabled</span>
+    <span class="name">Primary</span><span><span class="b primary">Post</span></span><span><span class="b primary dis">Post</span></span>
+    <span class="name">Secondary</span><span><span class="b secondary">Rotate link</span></span><span><span class="b secondary dis">Rotate link</span></span>
+    <span class="name">Outlined</span><span><span class="b outlined">Invite</span></span><span><span class="b outlined dis">Invite</span></span>
+    <span class="name">Text · copper</span><span><span class="b text em">Forgot password?</span></span><span><span class="b text em dis">Forgot password?</span></span>
+    <span class="name">Text · grey</span><span><span class="b text">Cancel</span></span><span><span class="b text dis">Cancel</span></span>
+    <span class="name">Social</span><span><span class="b social discord"><img src="../assets/provider-discord.svg" alt=""/>Discord</span></span><span><span class="b social discord dis"><img src="../assets/provider-discord.svg" alt=""/>Discord</span></span>
+    <span class="name"></span><span><span class="b social google"><img src="../assets/provider-google.svg" alt=""/>Google</span></span><span><span class="b social google dis"><img src="../assets/provider-google.svg" alt=""/>Google</span></span>
+    <span class="name">Icon / outlined icon</span>
+    <span style="display:flex;gap:8px"><span class="b icon"><svg viewBox="0 -960 960 960" fill="currentColor"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></span><span class="b oicon"><svg viewBox="0 -960 960 960" fill="currentColor"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg></span></span>
+    <span style="display:flex;gap:8px"><span class="b icon dis"><svg viewBox="0 -960 960 960" fill="currentColor"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></span><span class="b oicon dis"><svg viewBox="0 -960 960 960" fill="currentColor"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg></span></span>
+    <span class="name">Pills</span>
+    <span style="display:flex;gap:8px"><span class="b pill">Copy Club ID</span><span class="b pill on" style="gap:6px;padding-left:12px"><svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>Ready</span></span>
+    <span style="display:flex;gap:8px"><span class="b pill dis">Copy Club ID</span><span class="b pill dis" style="gap:6px;padding-left:12px"><svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>Ready</span></span>
+  </div>
+</template>
+
+<div class="card" id="dark"><div class="title">Buttons · disabled · dark</div></div>
+<div class="card" id="light" data-surface="light"><div class="title">Buttons · disabled · light</div></div>
+
+<div class="spec">
+  <div><b>One rule for every button</b>Same shape and size. Whatever carries the contrast drops to the <code>disabled</code> role: text and icons always; a fill (Primary, Social) becomes <code>divider</code>; a copper or grey outline becomes <code>divider</code>. No transparency, no copper tint.</div>
+  <div><b>Social</b>Brand fill becomes <code>divider</code> and the logo turns grey, so a disabled provider button can't be mistaken for a working one. The one place a provider's colors are set aside.</div>
+  <div><b>Pills</b>A disabled pill shows grey whatever its state; a disabled Toggle that's on keeps its check and on label, so its value still reads.</div>
+</div>
+
+<script>
+  const t = document.getElementById('rows');
+  for (const id of ['dark', 'light']) document.getElementById(id).appendChild(t.content.cloneNode(true));
+</script>
+</div></body></html>
