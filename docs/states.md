@@ -29,10 +29,16 @@ Communicates the failure and provides a recovery path.
 - **Action:** Primary button labeled "Retry", centered beneath the body — heavier weight than
   Empty State's optional secondary button, since retrying is the single, always-available
   path forward here.
-- **Scope:** For full-screen load failures only (a screen's primary data couldn't be fetched at
-  all). Secondary/action failures (a mutation fails while the screen already has content — e.g.
-  a failed login attempt, a failed save) use § Snackbar below instead, so one bad request
-  doesn't blow away a screen the user is already looking at.
+- **Scope:** For load failures: the whole screen when its primary data couldn't be fetched at
+  all, or **one section** when only that section's data failed and the rest of the screen loaded
+  (e.g. a Discussion's Board while its header and attendance are on screen). Secondary/action
+  failures (a mutation fails while the screen already has content — e.g. a failed login attempt,
+  a failed save) use § Snackbar below instead, so one bad request doesn't blow away a screen the
+  user is already looking at.
+- **Section-level error:** the same layout and copy, in place of the section's content only.
+  Controls that act on that section (e.g. the Board's composer) are hidden until it loads, so
+  Retry is the only action in the section. Loading works the same way: a section waits with the
+  spinner in its own place while the rest of the screen shows.
 
 ## 3. Empty State
 
