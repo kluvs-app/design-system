@@ -25,6 +25,17 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 - `docs/posts.md`: the Board's feed parts. **Post** (avatar lg, name, handle · time · "edited", Body M body clamped at 6 lines with "Read more", overflow menu for your own posts and for owners/admins), **Spoiler cover** (a solid dashed-border block until the reader reveals it, then a "Spoilers" label, "Hide" and a left rule; no blur), and **Ready entry** (a one-line italic notice, past tense after the discussion). Also one timestamp rule: "Just now", "5m", "3h", "Yesterday", then the date.
 - `component.post`, `component.spoiler-cover` and `component.ready-entry` tokens in `tokens.json`; `preview/components-posts.html`, listed on the site.
 
+### Changed — Modal titles
+
+- `docs/modal.md`: sheet and dialog titles are always neutral grey, like every other eyebrow. The copper (`default`) and danger (`destructive`) title variants are gone; intent lives on the action button (copper Primary, red destructive action). Breaking for clients that color their modal titles.
+- `docs/modal.md` decision table: the discussion note is no longer a sheet (an autosaving field on the Discussion screen); added writing/editing a post, discarding a post, deleting a post, and the attendance roster.
+- Previews (`components-modals.html`, `components-composer.html`, `screens-discussion.html`) now use neutral titles.
+
+### Added — Attendance
+
+- `docs/attendance.md`: the attendance card (RSVP row and an avatar-stack row that opens the roster; read-only on a past discussion; "Be the first to answer." when empty), the roster (grouped Going / Maybe / Not going; sheet on mobile, dialog on web), and the web column (sticky; lists everyone up to 7 answers, otherwise a tally, 6 people and "See all").
+- `component.attendance` tokens in `tokens.json`; `preview/components-attendance.html`, listed on the site.
+
 ### Added — Disabled buttons
 
 - `docs/buttons.md` § Disabled: one rule for every button and pill. Same shape; text and icons use the `disabled` role, fills and outlines use `divider`, and Social logos go greyscale. No transparency or copper tint. Guidance on when to disable ("not ready yet" for a form's Primary; "busy" for any button running its own action).

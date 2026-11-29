@@ -51,16 +51,13 @@ The header identifies the modal type via an **eyebrow label** — not a heading 
 
 The header uses the standard **Eyebrow** family (11px / 0.14em / uppercase) — the same shape as every other section label in the app.
 
-### Label color — variants
+### Label color
 
-The label color communicates intent before the user reads any body copy:
+The label is always **neutral**: the `contentMuted`-grey secondary text color (`color.dark-web.content-secondary` on dark, `color.light.content-secondary` on light), the same as every other eyebrow. This applies to every sheet and dialog: forms, info, read-only lists and destructive confirmations alike.
 
-| Variant       | Use when                                        | Color    | Token |
-|---|---|---|---|
-| `default`     | Edit forms, info dialogs, settings              | Copper   | `color.brand.primary` → `--kluvs-primary` (`#D16D30`) |
-| `destructive` | Delete, remove, or any irreversible action      | Danger   | `color.status.danger` → `--kluvs-danger` (`#EF4444`) |
+Intent lives in the **action button**, not the title: a form's Primary is copper; a destructive confirmation's action is danger red. The title only names the modal, so it never competes with the one accent in view.
 
-The × close button color is always `color.dark-web.content-secondary` (`#B0B0B0`).
+The × close button uses the same neutral color.
 
 ---
 
@@ -79,7 +76,7 @@ text-transform:  uppercase
 color:           color.dark-web.content-secondary → --kluvs-content-dark-secondary (#B0B0B0)
 ```
 
-This produces a clear hierarchy: header eyebrow in copper → field labels in muted grey.
+Header and field labels share the eyebrow shape and the neutral color; the header is set apart by its position and the divider under it.
 
 ### Warning / consequence boxes
 
@@ -160,7 +157,7 @@ Cancel is always on the left; primary action is always on the right. The footer 
 
 Use `position: fixed; inset: 0; z-index: 50` for the backdrop div. The modal container is `w-full max-w-sm rounded-2xl overflow-hidden`. Map design system tokens through the Tailwind CSS variable bridge (`var(--color-*)` aliases → `--kluvs-*`).
 
-The `BaseModal` compound component should expose: `BaseModal`, `BaseModal.Header`, `BaseModal.Body`, `BaseModal.DangerZone`, and `BaseModal.Footer`. The header `variant` prop drives the label color (`"default"` → copper, `"destructive"` → danger). All behavioral state (loading, Escape handler) lives in the consuming component.
+The `BaseModal` compound component should expose: `BaseModal`, `BaseModal.Header`, `BaseModal.Body`, `BaseModal.DangerZone`, and `BaseModal.Footer`. The header has no color variant; a destructive modal is signalled by its danger action button. All behavioral state (loading, Escape handler) lives in the consuming component.
 
 ### Mobile (Android + iOS)
 
@@ -175,7 +172,7 @@ Mobile uses a **platform-native pattern split** based on action weight. The floa
 
 Android: M3 `AlertDialog`. iOS: `UIAlertController` (`.alert` style) or a SwiftUI `.alert` modifier.
 
-Apply the same token values as the web shell — the visual language (danger-red eyebrow, danger tint box, Cancel/Delete button pair) should be as close as the native component allows. Confirm/cancel actions render as plain tinted text buttons (Android `AlertDialog`'s own convention), not filled buttons — a deliberate platform adaptation of the web footer spec below, not a deviation to fix.
+Apply the same token values as the web shell — the visual language (neutral eyebrow, danger tint box, Cancel/Delete button pair) should be as close as the native component allows. Confirm/cancel actions render as plain tinted text buttons (Android `AlertDialog`'s own convention), not filled buttons — a deliberate platform adaptation of the web footer spec below, not a deviation to fix.
 
 #### Bottom sheet (edit/form flows) — `BottomSheet` / `BottomSheetFooter`
 
@@ -214,7 +211,11 @@ The generic rule above ("forms → sheet, hard confirms → dialog") applied to 
 | Change member role | Bottom sheet | Single-choice picker with more than a binary outcome. |
 | Create/edit discussion | Bottom sheet | Title, location, date — multi-field. |
 | Delete discussion | Dialog | Confirm-only. |
-| Discussion note ("food for thought") | Bottom sheet, drag-to-expand for long entries | Holds structured lists and cross-references, not a caption — do not treat as inline text. |
+| Discussion note ("My Notes") | No modal: an autosaving field on the Discussion screen (`docs/inputs.md` § Autosave status) | Long, private, edited often; a screen-level field beats opening and saving a sheet each time. |
+| Write/edit a post | Bottom sheet on mobile; inline on web (`docs/posts.md` § Composer) | Short form (text + spoiler flag). On web, inline keeps the posts in view. |
+| Discard an unsent post | Dialog | Confirm-only. |
+| Delete a post | Dialog | Confirm-only. |
+| See who's attending | Bottom sheet on mobile; dialog on web (`docs/attendance.md`) | Read-only list that can get long; scrolls inside itself. |
 | Start/edit reading session | Bottom sheet | Book + due date, multi-field. |
 | End session | Dialog | Decisive, no fields. |
 | Update reading progress | Bottom sheet (Page/Percent toggle) for precise entry, paired with the inline stepper from `docs/navigation.md` §6 for quick bumps | Two different weights of the same action. |
@@ -227,7 +228,7 @@ The generic rule above ("forms → sheet, hard confirms → dialog") applied to 
 
 - **Do not** use a large serif heading as the modal title — the eyebrow label is the title.
 - **Do not** put a filled "Delete" button in the footer of an edit modal — use the danger zone box at the bottom of the body instead.
-- **Do not** use the copper accent for both the header label AND the action button in a destructive modal — pick danger or copper, never both.
+- **Do not** color the header label (no copper, no danger red). The action button carries the intent.
 - **Do not** use `rgba(var(--color-danger-rgb) / 0.08)` — there is no `-rgb` channel token. Use `--kluvs-danger-subtle` directly.
 - **Do not** hardcode `#D16D30` — always use `--kluvs-primary` or `var(--color-primary)`.
 - **Do not** scroll the modal body — if content overflows, the design needs rethinking, not a scrollbar.

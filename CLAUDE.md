@@ -29,6 +29,7 @@ A **static design system** for Kluvs — a dark-themed book-club mobile app. No 
 | `docs/navigation.md` | App shell navigation — TopBar, Tabs, and BottomNav. |
 | `docs/states.md` | Functional states — Loading, Error, Empty State, and Progress. |
 | `docs/switch.md` | On/off setting switch — sizes, color roles per state, row layout. |
+| `docs/attendance.md` | Attendance — card, roster sheet/dialog, web column limits. |
 | `docs/posts.md` | Board feed — Post, Spoiler cover, Ready entry, Composer, feed order. |
 | `docs/spinner-kluvs.md` | Spinner integration guide — web, Android, and iOS with snippets. |
 | `preview/` | Standalone HTML cards, one per token group. Browser-viewable; useful as visual reference. |
@@ -77,6 +78,7 @@ These are confirmed design system decisions that have not yet been applied to `k
 
 - **Component sizes (2026-11-20)** — Mobile: iOS Primary/Secondary ~42, Outlined ~34, Text unsized, inputs/search ~38; Android input 56; Outlined side padding 8 on both; no padded 48 touch target on pills, dropdown, segmented, social, outlined icon (iOS buttons too); snackbar 54, avatar initials 0.3, 2px colored avatar ring on both; iOS sheet handle 36×5, dialog 400 (Notion ticket filed). Frontend: inputs on set-new-password (42) and landing (38), BooksPage search (42, icon 16), avatar stack ring/overlap/max, tab strip 47, bottom nav 64, offline banner 35 and not wine, chrome bar 64, segmented opts out of touch target; snackbar, bottom sheet, toggle pill not built.
 - **Mobile call sites (2026-11-20)** — iOS: 6 files on raw `Button` (9 sites), 10 raw system fonts, approximated line height, legacy `Font.kluvs*` dead code; Android: legacy `Type.kt` shim and 4 hardcoded sizes. iOS color roles on 41/75 files. No named light label-variant token.
+- **Modal titles (2026-11-28)** — Mobile and web: every sheet and dialog title (eyebrow) is neutral grey; no copper, no danger red. Destructive intent stays on the action button. Drop any header color variant (e.g. web `BaseModal.Header` `variant`).
 - **Pills (2026-11-28)** — Mobile and web: the success label is "Copied" (no "!"); the icon-only TogglePill outline is 1px, not 1.5; labelled pills keep one width across states (widest state, centered). The labelled TogglePill (Ready on the Board) is new and not built anywhere.
 - **Frontend color roles (2026-11-20)** — accent/status roles still read Tailwind statics; `bg-raised` doesn't map to the DS `bar` role in light (modal, top bar, bottom nav).
 
