@@ -25,6 +25,12 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 - `docs/posts.md`: the Board's feed parts. **Post** (avatar lg, name, handle · time · "edited", Body M body clamped at 6 lines with "Read more", overflow menu for your own posts and for owners/admins), **Spoiler cover** (a solid dashed-border block until the reader reveals it, then a "Spoilers" label, "Hide" and a left rule; no blur), and **Ready entry** (a one-line italic notice, past tense after the discussion). Also one timestamp rule: "Just now", "5m", "3h", "Yesterday", then the date.
 - `component.post`, `component.spoiler-cover` and `component.ready-entry` tokens in `tokens.json`; `preview/components-posts.html`, listed on the site.
 
+### Added — Navigation, states, icons
+
+- `docs/navigation.md` § Detail screens: back arrow (returns to where the user came from, or the parent with no history), an Eyebrow naming the screen, and an Edit/Delete overflow for owners and admins only. On web at `lg`, the screen replaces the content pane beside its list, with no breadcrumb.
+- `docs/states.md`: errors and loading can apply to one section of a screen, not only the whole screen; the section's own controls hide until it loads.
+- Icons (Material Symbols, Outlined, weight 600): `icon-more-vert.svg`, `icon-close.svg`, `icon-chevron-right.svg`, `icon-schedule.svg`, `icon-lock.svg`, on the icons preview card.
+
 ### Changed — Modal titles
 
 - `docs/modal.md`: sheet and dialog titles are always neutral grey, like every other eyebrow. The copper (`default`) and danger (`destructive`) title variants are gone; intent lives on the action button (copper Primary, red destructive action). Breaking for clients that color their modal titles.

@@ -42,6 +42,22 @@ right (scale-x reveal), fading the header/title out and collapsing the bar down 
 single-row height for the duration of the search — regardless of whether the bar was in
 one-row or two-row mode beforehand. See `docs/inputs.md`'s `SearchField` for the field itself.
 
+### Detail screens
+
+A detail screen (e.g. a Discussion) is pushed from a list and has its own address. Its top bar
+is a `TopAppBar` header row:
+
+- **Leading:** back arrow. It returns to wherever the user came from (Club, Me, …). With no
+  history (e.g. opened from a shared link), it goes to the screen's parent (the club).
+- **Header:** an Eyebrow naming the kind of screen ("Discussion", "Past Discussion"), with the
+  screen's own title in Headline under it.
+- **Trailing:** an overflow `ActionMenu` with Edit and Delete, only for members allowed to use
+  them (club owners and admins). No overflow for everyone else.
+
+**Web at `lg` and up:** the detail screen replaces the content pane next to the list it came
+from; the list stays visible with its parent still selected, which shows where the user is. The
+same header row sits at the top of the pane, with nothing above it: no breadcrumb.
+
 ---
 
 ## 2. Action Menu (`ActionMenu`)
