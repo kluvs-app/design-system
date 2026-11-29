@@ -121,7 +121,7 @@ One illustration per screen. "Something went wrong" and 404 share one.
 | `book-search` | Book search, before typing | A wooden lectern with a closed book on it and a magnifying glass resting across the cover, ready to be picked up | The magnifying glass, rim and handle | default |
 | `no-session` | Club overview with no active session | A book wrapped in plain paper and tied with string, resting on a small wooden side table: the next read has arrived but hasn't been opened | The string and its bow | default |
 | `empty-tracking` | Me screen with nothing to track | A closed leather reading journal with a strap clasp and a fountain pen lying across the cover, ready for the first entry; the cover carries the embossed three-hex mark | The pen | default |
-| `empty-board` | Discussion Board with no posts yet (shown inline, under the composer) | **Draft, confirm when generating:** two wooden armchairs angled toward each other beside a small side table with a teapot and two empty cups: a conversation about to start | The teapot | default |
+| `empty-board` | Discussion Board with no posts yet (shown inline, under the composer) | A wooden writing slope with a quill standing in a full inkwell on its flat top and a blank sheet of paper resting on the slope against the ledge: the first post is about to be written | The whole quill, vane and shaft | default |
 
 The offline state is a bar (`docs/states.md`), not an illustrated screen.
 
