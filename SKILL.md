@@ -23,6 +23,7 @@ Load these files in order — stop when you have enough context for the task:
   - `docs/cards.md` — Standard and Highlighted card containers
   - `docs/inputs.md` — form field anatomy and states, including PasswordField and InputField keyboard actions
   - `docs/dropdowns.md` — pill-trigger + popover option list value selector
+  - `docs/switch.md` — on/off setting switch, drawn to spec on every platform (not the system switch)
   - `docs/avatars.md` — Avatar and Avatar Stack sizes and the 12-hue palette rules
   - `docs/book-cover.md` — Book Cover sizes, scaled ribbons, and the hexagon hive grid fallback
   - `docs/members.md` — member rows and Role Eyebrow identification

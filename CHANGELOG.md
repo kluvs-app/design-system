@@ -15,6 +15,12 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Added — Switch
+
+- `docs/switch.md`: an on/off switch for settings, drawn to the same spec on Android, iOS and web instead of each system switch. 48 × 28 track, 22 thumb in both states, no outline. On swaps the surface colors (cream track on dark, dark-chocolate track on light) and never uses copper. Disabled applies to both states.
+- `component.switch` tokens in `tokens.json`; `.kluvs-switch` / `.kluvs-switch-row` in `colors_and_type.css`; `preview/components-switch.html`, listed on the site.
+- Discussion screen mocks in `preview/`: `screens-discussion.html` (mobile), `screens-discussion-web.html` (web) and `screens-discussion-states.html` (states).
+
 ### Added — illustrations
 
 - `docs/illustrations.md`: a woodcut-print system for spot illustrations (empty states, errors, force update). One text-free, transparent square PNG per screen in five fixed token colors, used as-is on both surfaces (cream wood with dark carved lines reads as a print on either page); illustrations sit on the screen background only. Copper and blue-teal are never used. Includes hidden hexagons as the brand motif, a catalog, and the locked generation prompt.
