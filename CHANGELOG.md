@@ -25,6 +25,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 - `docs/posts.md`: the Board's feed parts. **Post** (avatar lg, name, handle · time · "edited", Body M body clamped at 6 lines with "Read more", overflow menu for your own posts and for owners/admins), **Spoiler cover** (a solid dashed-border block until the reader reveals it, then a "Spoilers" label, "Hide" and a left rule; no blur), and **Ready entry** (a one-line italic notice, past tense after the discussion). Also one timestamp rule: "Just now", "5m", "3h", "Yesterday", then the date.
 - `component.post`, `component.spoiler-cover` and `component.ready-entry` tokens in `tokens.json`; `preview/components-posts.html`, listed on the site.
 
+### Added — Inline illustration size
+
+- `component.illustration.inline-size` (160 mobile, 192 web) for a state inside one section, beside the existing full size (240 / 280). Same drawing and prompt at both sizes; pick by placement. `docs/illustrations.md` § Sizes and `docs/states.md` updated.
+- The states mock now shows `empty-board` in the empty Board at the inline size.
+
 ### Added — Navigation, states, icons
 
 - `docs/navigation.md` § Detail screens: back arrow (returns to where the user came from, or the parent with no history), an Eyebrow naming the screen, and an Edit/Delete overflow for owners and admins only. On web at `lg`, the screen replaces the content pane beside its list, with no breadcrumb.
