@@ -1,0 +1,549 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Discussion screen — web mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
+  .page{box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:20px;width:1504px}
+  .page-head h1{font:500 24px/30px var(--kluvs-font-serif);margin:0 0 4px}
+  .page-head p{margin:0;font-size:13px;color:#666;max-width:900px;line-height:1.5}
+  .label{font-size:11px;font-weight:600;color:#666;letter-spacing:.04em;text-transform:uppercase}
+  .notes{font-size:12px;line-height:1.55;color:#444;margin:0;padding-left:18px;columns:2;column-gap:40px;max-width:1440px}
+  .notes li{margin-bottom:8px;break-inside:avoid}
+  .notes b{color:#1A1A1A}
+
+  /* ── browser frame ── */
+  .browser{width:1440px;border-radius:14px;overflow:hidden;border:1px solid #D9D2C7;background:var(--kluvs-warm-dark-base);color:var(--kluvs-content-dark-primary)}
+  .chrome{height:36px;background:#E9E4DC;display:flex;align-items:center;gap:8px;padding:0 14px}
+  .chrome i{width:11px;height:11px;border-radius:50%;background:#CFC6B8;display:block}
+  .chrome .url{margin-left:16px;flex:0 0 520px;height:22px;border-radius:6px;background:#F6F2EC;font:400 12px/22px var(--kluvs-font-sans);color:#7A6C5E;padding:0 10px}
+  .app{display:grid;grid-template-columns:220px 300px 1fr;min-height:1180px}
+
+  /* ── icons ── */
+  .ic{display:inline-block;flex-shrink:0;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .ic.s16{width:16px;height:16px}.ic.s18{width:18px;height:18px}.ic.s20{width:20px;height:20px}
+  svg.ic-svg{flex-shrink:0;fill:currentColor}
+  svg.ic-svg.stroke{fill:none}
+
+  /* ── sidebar (existing, simplified) ── */
+  .side{background:var(--kluvs-warm-dark-bar);border-right:1px solid var(--kluvs-warm-dark-card-2);padding:0 12px}
+  .side .brand{height:64px;display:flex;align-items:center;padding:0 8px;font:700 20px/1 var(--kluvs-font-serif);letter-spacing:.12em;color:var(--kluvs-warm-fg-primary);border-bottom:1px solid var(--kluvs-warm-dark-card-2);margin-bottom:12px}
+  .nav-item{height:40px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:8px;font:500 14px/1 var(--kluvs-font-sans);color:var(--kluvs-content-dark-secondary)}
+  .nav-item.on{background:var(--kluvs-brand-primary-soft);color:var(--kluvs-primary)}
+  .nav-item .dot{width:20px;height:20px;border-radius:5px;background:currentColor;opacity:.8}
+
+  /* ── club rail (existing, simplified) ── */
+  .rail{border-right:1px solid var(--kluvs-warm-dark-card-2)}
+  .rail-h{padding:18px 24px;border-bottom:1px solid var(--kluvs-warm-dark-card-2);color:var(--kluvs-content-dark-secondary)}
+  .rail-row{padding:14px 24px 14px 21px;border-left:3px solid transparent;border-bottom:1px solid var(--kluvs-warm-dark-card-2)}
+  .rail-row.on{border-left-color:var(--kluvs-primary);background:rgba(209,109,48,0.06)}
+  .rail-row .n{font:500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif);margin-bottom:6px}
+  .rail-row .b{font:italic 500 var(--kluvs-title-s-size)/var(--kluvs-title-s-line) var(--kluvs-font-serif);color:var(--kluvs-content-dark-secondary);margin-bottom:6px}
+  .rail-row .m{display:flex;justify-content:space-between;color:var(--kluvs-content-dark-secondary)}
+
+  /* ── detail pane ── */
+  .pane{padding:20px 56px 64px}
+  .mast{padding-bottom:28px;margin-bottom:36px;border-bottom:1px solid var(--kluvs-warm-dark-card-2)}
+  .util{display:flex;align-items:center;gap:8px;margin:0 0 12px -12px;height:48px}
+  .util .back,.util .overflow{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--kluvs-warm-fg-primary)}
+  .util .kluvs-eyebrow{flex:1}
+  .util .overflow{margin-right:-8px}
+  .util .kluvs-eyebrow{color:var(--kluvs-content-dark-secondary)}
+  .mast h1{font:500 var(--kluvs-headline-l-size)/var(--kluvs-headline-l-line) var(--kluvs-font-serif);margin:0 0 14px}
+  .meta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .meta-row{display:flex;align-items:center;gap:8px;font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-m-tracking);color:var(--kluvs-warm-fg-tertiary)}
+  .meta-row .book{font:italic 500 var(--kluvs-title-s-size)/var(--kluvs-title-s-line) var(--kluvs-font-serif);color:var(--kluvs-warm-fg-primary)}
+
+  .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}
+
+  /* ── tabs ── */
+  .tabs{display:flex;height:48px;border-bottom:1px solid var(--kluvs-warm-dark-card-2);margin-bottom:20px}
+  .tab{padding:0 28px;display:flex;align-items:center;position:relative;font:600 13px/1 var(--kluvs-font-sans);letter-spacing:.01em;color:var(--kluvs-primary)}
+  .tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--kluvs-primary)}
+
+  /* ── inline composer (expanded) ── */
+  .composer{border-radius:var(--kluvs-radius-card);background:var(--kluvs-warm-dark-card);border:2px solid var(--kluvs-primary);padding:14px 16px 12px}
+  .composer .top{display:flex;gap:12px}
+  .composer .txt{flex:1;min-height:72px;font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-m-tracking)}
+  .composer .bar{display:flex;align-items:center;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--kluvs-warm-dark-card-2)}
+  .check{display:inline-flex;align-items:center;gap:8px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--kluvs-content-dark-primary)}
+  .switch{width:44px;height:26px;border-radius:13px;background:var(--kluvs-warm-dark-card-2);position:relative;flex-shrink:0}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--kluvs-warm-fg-tertiary)}
+  .switch.on{background:var(--kluvs-warm-fg-primary)}
+  .switch.on::after{left:21px;background:var(--kluvs-warm-dark-base)}
+  .count{margin-left:auto;font:400 var(--kluvs-fine-print-size)/1 var(--kluvs-font-sans);color:var(--kluvs-warm-fg-tertiary)}
+  .btn-text{height:40px;padding:0 12px;display:inline-flex;align-items:center;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--kluvs-content-dark-secondary)}
+  .btn-primary{height:40px;padding:0 24px;display:inline-flex;align-items:center;border-radius:var(--kluvs-radius-btn);background:var(--kluvs-primary);color:var(--kluvs-on-primary);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+
+  .ready-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px 4px}
+  .ready-row .hint{font:italic 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-tertiary)}
+  .ready-pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 12px;border-radius:var(--kluvs-radius-pill);border:1px solid var(--kluvs-warm-dark-card-2);font:500 12px/1 var(--kluvs-font-sans);letter-spacing:.04em;color:var(--kluvs-content-dark-secondary);white-space:nowrap}
+
+  /* ── feed ── */
+  .feed{margin-top:12px}
+  .post{display:flex;gap:14px;padding:18px 0;border-top:1px solid var(--kluvs-warm-dark-card-2)}
+  .post-main{flex:1;min-width:0}
+  .post-head{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+  .post-who{flex:1}
+  .post-name{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-label-tracking)}
+  .post-sub{font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-fine-print-tracking);color:var(--kluvs-warm-fg-tertiary)}
+  .post-kebab{color:var(--kluvs-warm-fg-tertiary);position:relative}
+  .post-body{font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-m-tracking);margin:0}
+  .post-body.clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+  .more{display:inline-block;margin-top:6px;font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-primary)}
+  .spoiler{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--kluvs-radius-input);background:var(--kluvs-warm-dark-card);border:1px dashed var(--kluvs-warm-dark-card-2)}
+  .spoiler .ic{color:var(--kluvs-warm-fg-tertiary)}
+  .spoiler-t{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-primary)}
+  .spoiler-s{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-tertiary)}
+  .ready-post{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--kluvs-warm-dark-card-2)}
+  .ready-post .txt{flex:1;font:italic 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-tertiary)}
+  .ready-post .txt b{font-style:normal;font-weight:500;color:var(--kluvs-warm-fg-primary)}
+  .ready-post .when{font:400 var(--kluvs-fine-print-size)/1 var(--kluvs-font-sans);color:var(--kluvs-warm-fg-placeholder)}
+  .ready-post .ok{color:var(--kluvs-success)}
+
+  /* ── my notes ── */
+  .section-eyebrow{height:48px;display:flex;align-items:center;color:var(--kluvs-content-dark-secondary);border-bottom:1px solid var(--kluvs-warm-dark-card-2);margin-bottom:20px}
+  .private{display:flex;align-items:center;gap:6px;margin-bottom:10px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-tertiary)}
+  .notefield{box-sizing:border-box;min-height:320px;padding:14px 16px;border-radius:var(--kluvs-radius-input);background:var(--kluvs-warm-dark-card);border:1px solid var(--kluvs-warm-dark-card-2);font:400 var(--kluvs-body-l-size)/var(--kluvs-body-l-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-l-tracking)}
+  .notefield p{margin:0 0 12px}
+  .saved{margin-top:8px;text-align:right;font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-placeholder)}
+  .app.short{min-height:820px}
+
+  /* ── capped roster + dialog ── */
+  .side-col{position:sticky;top:24px}
+  .tally{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-tertiary);margin:-4px 0 8px}
+  .tally b{font-weight:500;color:var(--kluvs-warm-fg-primary)}
+  .see-all{display:flex;align-items:center;gap:12px;padding:10px 0 0;margin-top:6px;border-top:1px solid var(--kluvs-warm-dark-card-2)}
+  .see-all .more-n{flex:1;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-tertiary)}
+  .see-all .lnk{font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--kluvs-warm-fg-primary);display:flex;align-items:center;gap:2px}
+  .stage{position:relative}
+  .scrim{position:absolute;inset:0;background:var(--kluvs-overlay-dark)}
+  .dialog{position:absolute;left:50%;top:120px;transform:translateX(-50%);width:384px;background:var(--kluvs-warm-dark-bar);border:1px solid var(--kluvs-warm-dark-card-2);border-radius:var(--kluvs-radius-modal);overflow:hidden}
+  .dialog-h{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--kluvs-warm-dark-card-2)}
+  .dialog-h .kluvs-eyebrow{color:var(--kluvs-content-dark-secondary)}
+  .dialog-h .x{color:var(--kluvs-content-dark-secondary)}
+  .dialog-b{height:520px;overflow:hidden;padding:4px 24px 0;position:relative}
+  .dialog-b::after{content:"";position:absolute;right:6px;top:12px;width:4px;height:120px;border-radius:2px;background:var(--kluvs-warm-dark-card-2)}
+  .empty-note{color:var(--kluvs-warm-fg-placeholder)}
+
+  /* ── action menu (open, admin on someone else's post) ── */
+  .menu{position:absolute;right:0;top:28px;z-index:2;min-width:140px;background:var(--kluvs-warm-dark-bar);border:1px solid var(--kluvs-warm-dark-card-2);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.4);padding:6px 0}
+  .menu div{padding:10px 16px;color:var(--kluvs-danger)}
+
+  /* ── right column: attendance ── */
+  .side-col .kluvs-eyebrow.h{color:var(--kluvs-content-dark-secondary);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .side-col .kluvs-eyebrow.h span{font:italic 500 var(--kluvs-title-s-size)/1 var(--kluvs-font-serif);letter-spacing:0;text-transform:none}
+  .rsvp{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:var(--kluvs-radius-card);background:var(--kluvs-warm-dark-card);margin-bottom:24px}
+  .rsvp .q{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans)}
+  .kluvs-segmented--icon .kluvs-segmented__option{font-size:13px}
+  .rsvp .kluvs-segmented--icon{align-self:center}
+  .group{color:var(--kluvs-warm-fg-tertiary);padding:12px 0 4px}
+  .mrow{display:flex;align-items:center;gap:12px;padding:7px 0}
+  .mrow .nm{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans)}
+  .mrow .hd{font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-tertiary)}
+</style></head>
+<body><div class="page">
+
+<div class="page-head">
+  <h1>Discussion screen · web mock v1</h1>
+  <p>Desktop (<code>lg</code> and up), dark surface, four frames: end of Phase 2 (A), Phase 1 (B), a 50-member club (C), and its roster dialog (D). The sidebar and club list on the left are today's web shell, simplified; the new page is the right-hand pane. Narrower than <code>lg</code>, web uses the mobile layout from <code>screens-discussion.html</code> under the existing mobile web top bar.</p>
+</div>
+
+<div class="label">A · End of Phase 2 · Board tab · admin view · /clubs/book-lovers/discussions/days-one-to-three</div>
+<div class="browser">
+  <div class="chrome"><i></i><i></i><i></i><div class="url">kluvs.com/clubs/book-lovers/discussions/days-one-to-three</div></div>
+  <div class="app">
+
+    <!-- sidebar -->
+    <div class="side">
+      <div class="brand">KLUVS</div>
+      <div class="nav-item"><span class="dot"></span>Me</div>
+      <div class="nav-item on"><span class="dot"></span>Clubs</div>
+      <div class="nav-item"><span class="dot"></span>Books</div>
+    </div>
+
+    <!-- club rail -->
+    <div class="rail">
+      <div class="rail-h kluvs-eyebrow">Your Clubs</div>
+      <div class="rail-row on">
+        <div class="n">Book Lovers</div>
+        <div class="b">The Remains of the Day</div>
+        <div class="m kluvs-eyebrow"><span>8 members</span><span>Next · Dec 4</span></div>
+      </div>
+      <div class="rail-row">
+        <div class="n">Sci-Fi Sundays</div>
+        <div class="b">Piranesi</div>
+        <div class="m kluvs-eyebrow"><span>5 members</span><span>Next · Dec 14</span></div>
+      </div>
+    </div>
+
+    <!-- detail pane -->
+    <div class="pane">
+      <div class="mast">
+        <div class="util">
+          <span class="back"><span class="ic s20" style="--i:url(../assets/icon-arrow-back.svg)"></span></span>
+          <span class="kluvs-eyebrow">Discussion</span>
+          <span class="overflow"><svg class="ic-svg" width="24" height="24" viewBox="0 -960 960 960"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></span>
+        </div>
+        <h1>Days One to Three</h1>
+        <div class="meta">
+          <div class="meta-row"><svg class="ic-svg stroke" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Thursday, December 4 at 7:00 PM</div>
+          <div class="meta-row"><span class="ic s18" style="--i:url(../assets/icon-location.svg)"></span>Café Lumière, upstairs</div>
+          <div class="meta-row"><span class="ic s18" style="--i:url(../assets/icon-book.svg)"></span><span class="book">The Remains of the Day</span></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- main column -->
+        <div>
+          <div class="tabs"><div class="tab active">Board</div><div class="tab">My Notes</div></div>
+
+          <div class="composer">
+            <div class="top">
+              <div class="kluvs-avatar kluvs-avatar--primary" style="width:24px;height:24px;font-size:10px">IG</div>
+              <div class="txt">The ending of Day Three wrecked me. When Mr. Farraday's guest asks if he ever met Lord Darlington and Stevens says no, I had to put the book down.</div>
+            </div>
+            <div class="bar">
+              <span class="check"><span class="switch on"></span>Contains spoilers</span>
+              <span class="count"></span>
+              <span class="btn-text">Cancel</span>
+              <span class="btn-primary">Post</span>
+            </div>
+          </div>
+          <div class="ready-row">
+            <span class="hint">Done the reading? Let the club know.</span>
+            <span class="ready-pill">I'm ready</span>
+          </div>
+
+          <div class="feed">
+            <div class="post">
+              <div class="kluvs-avatar kluvs-avatar--hue-6" style="width:40px;height:40px;font-size:16px">DO</div>
+              <div class="post-main">
+                <div class="post-head">
+                  <div class="post-who"><div class="post-name">Daniel Ortiz</div><div class="post-sub">@dani · 3h</div></div>
+                  <span class="post-kebab"><svg class="ic-svg" width="20" height="20" viewBox="0 -960 960 960"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg>
+                    <div class="menu kluvs-eyebrow"><div>Delete</div></div>
+                  </span>
+                </div>
+                <p class="post-body">Does anyone else read the car trip as Stevens finally being off the clock? He narrates like he's still on duty, even alone on a country road.</p>
+              </div>
+            </div>
+
+            <div class="post">
+              <div class="kluvs-avatar kluvs-avatar--hue-9" style="width:40px;height:40px;font-size:16px">PS</div>
+              <div class="post-main">
+                <div class="post-head">
+                  <div class="post-who"><div class="post-name">Priya Shah</div><div class="post-sub">@priya · 5h · edited</div></div>
+                  <span class="post-kebab"><svg class="ic-svg" width="20" height="20" viewBox="0 -960 960 960"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></span>
+                </div>
+                <div class="spoiler">
+                  <span class="ic s20" style="--i:url(../assets/icon-visibility-off.svg)"></span>
+                  <div><div class="spoiler-t">Contains spoilers</div><div class="spoiler-s">Click to reveal</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ready-post">
+              <div class="kluvs-avatar kluvs-avatar--hue-3" style="width:24px;height:24px;font-size:10px">MR</div>
+              <span class="txt"><b>Maya</b> is ready for this discussion</span>
+              <span class="ic s16 ok" style="--i:url(../assets/icon-check.svg)"></span>
+              <span class="when">Yesterday</span>
+            </div>
+
+            <div class="post">
+              <div class="kluvs-avatar kluvs-avatar--hue-5" style="width:40px;height:40px;font-size:16px">SK</div>
+              <div class="post-main">
+                <div class="post-head">
+                  <div class="post-who"><div class="post-name">Sam Kim</div><div class="post-sub">@sam · 1d</div></div>
+                  <span class="post-kebab"><svg class="ic-svg" width="20" height="20" viewBox="0 -960 960 960"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg></span>
+                </div>
+                <p class="post-body clamp">Three questions I want to bring on Thursday. First, how much of what Stevens tells us should we trust? He keeps correcting himself mid-sentence, and the corrections always make him look a little better. Second, the dignity speech. Is "dignity" something he actually believes in, or something he uses so he never has to say what he feels? Third, Miss Kenton's letter. We only get his reading of it, and I think he's hearing what he wants to hear. I'd love to hear where everyone landed on the bantering scenes too, because I found them funnier than I expected and then quietly sad. And one more thing about the ending on the pier.</p>
+                <span class="more">Read more</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- right column -->
+        <div class="side-col">
+          <div class="kluvs-eyebrow h">Attendance <span>7</span></div>
+          <div class="rsvp">
+            <span class="q">Are you going?</span>
+            <div class="kluvs-segmented kluvs-segmented--icon">
+              <button class="kluvs-segmented__option kluvs-segmented__option--yes-active">✓</button>
+              <button class="kluvs-segmented__option">?</button>
+              <button class="kluvs-segmented__option">✕</button>
+            </div>
+          </div>
+          <div class="kluvs-eyebrow group">Going · 5</div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--primary" style="width:40px;height:40px;font-size:16px">IG</div><div><div class="nm">Ivan Garza (you)</div><div class="hd">@ivan</div></div></div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-3" style="width:40px;height:40px;font-size:16px">MR</div><div><div class="nm">Maya Ruiz</div><div class="hd">@maya</div></div></div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-6" style="width:40px;height:40px;font-size:16px">DO</div><div><div class="nm">Daniel Ortiz</div><div class="hd">@dani</div></div></div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-9" style="width:40px;height:40px;font-size:16px">PS</div><div><div class="nm">Priya Shah</div><div class="hd">@priya</div></div></div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-1" style="width:40px;height:40px;font-size:16px">LC</div><div><div class="nm">Leo Chen</div><div class="hd">@leo</div></div></div>
+          <div class="kluvs-eyebrow group">Maybe · 2</div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-5" style="width:40px;height:40px;font-size:16px">SK</div><div><div class="nm">Sam Kim</div><div class="hd">@sam</div></div></div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-8" style="width:40px;height:40px;font-size:16px">AB</div><div><div class="nm">Ana Bello</div><div class="hd">@ana</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="label" style="margin-top:12px">B · Phase 1 · no Board yet · member view</div>
+<div class="browser">
+  <div class="chrome"><i></i><i></i><i></i><div class="url">kluvs.com/clubs/book-lovers/discussions/days-one-to-three</div></div>
+  <div class="app short">
+    <!-- sidebar -->
+    <div class="side">
+      <div class="brand">KLUVS</div>
+      <div class="nav-item"><span class="dot"></span>Me</div>
+      <div class="nav-item on"><span class="dot"></span>Clubs</div>
+      <div class="nav-item"><span class="dot"></span>Books</div>
+    </div>
+
+    <!-- club rail -->
+    <div class="rail">
+      <div class="rail-h kluvs-eyebrow">Your Clubs</div>
+      <div class="rail-row on">
+        <div class="n">Book Lovers</div>
+        <div class="b">The Remains of the Day</div>
+        <div class="m kluvs-eyebrow"><span>8 members</span><span>Next · Dec 4</span></div>
+      </div>
+      <div class="rail-row">
+        <div class="n">Sci-Fi Sundays</div>
+        <div class="b">Piranesi</div>
+        <div class="m kluvs-eyebrow"><span>5 members</span><span>Next · Dec 14</span></div>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="mast">
+        <div class="util">
+          <span class="back"><span class="ic s20" style="--i:url(../assets/icon-arrow-back.svg)"></span></span>
+          <span class="kluvs-eyebrow">Discussion</span>
+          <span class="overflow"></span>
+        </div>
+        <h1>Days One to Three</h1>
+        <div class="meta">
+          <div class="meta-row"><svg class="ic-svg stroke" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Thursday, December 4 at 7:00 PM</div>
+          <div class="meta-row"><span class="ic s18" style="--i:url(../assets/icon-location.svg)"></span>Café Lumière, upstairs</div>
+          <div class="meta-row"><span class="ic s18" style="--i:url(../assets/icon-book.svg)"></span><span class="book">The Remains of the Day</span></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="section-eyebrow kluvs-eyebrow">My Notes</div>
+          <div class="private"><svg class="ic-svg stroke" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Only you can see your notes.</div>
+          <div class="notefield">
+            <p>p. 44: "a dignity in keeping with his position." Ask what everyone thinks dignity means to him by the end.</p>
+            <p>The father's story (the tiger under the table). Why does Stevens tell it so proudly?</p>
+            <p>Miss Kenton's letter: we never see it, only his reading of it.</p>
+          </div>
+          <div class="saved">Saved · just now</div>
+        </div>
+        <div class="side-col">
+          <div class="kluvs-eyebrow h">Attendance <span>7</span></div>
+          <div class="rsvp">
+            <span class="q">Are you going?</span>
+            <div class="kluvs-segmented kluvs-segmented--icon">
+              <button class="kluvs-segmented__option">✓</button>
+              <button class="kluvs-segmented__option kluvs-segmented__option--maybe-active">?</button>
+              <button class="kluvs-segmented__option">✕</button>
+            </div>
+          </div>
+          <div class="kluvs-eyebrow group">Going · 4</div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-3" style="width:40px;height:40px;font-size:16px">MR</div><div><div class="nm">Maya Ruiz</div><div class="hd">@maya</div></div></div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-6" style="width:40px;height:40px;font-size:16px">DO</div><div><div class="nm">Daniel Ortiz</div><div class="hd">@dani</div></div></div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-9" style="width:40px;height:40px;font-size:16px">PS</div><div><div class="nm">Priya Shah</div><div class="hd">@priya</div></div></div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-1" style="width:40px;height:40px;font-size:16px">LC</div><div><div class="nm">Leo Chen</div><div class="hd">@leo</div></div></div>
+          <div class="kluvs-eyebrow group">Maybe · 3</div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--primary" style="width:40px;height:40px;font-size:16px">IG</div><div><div class="nm">Ivan Garza (you)</div><div class="hd">@ivan</div></div></div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-5" style="width:40px;height:40px;font-size:16px">SK</div><div><div class="nm">Sam Kim</div><div class="hd">@sam</div></div></div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-8" style="width:40px;height:40px;font-size:16px">AB</div><div><div class="nm">Ana Bello</div><div class="hd">@ana</div></div></div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="label" style="margin-top:12px">C · Phase 1 · 50-member club, 31 answered · empty note · the worst case</div>
+<div class="browser">
+  <div class="chrome"><i></i><i></i><i></i><div class="url">kluvs.com/clubs/book-lovers/discussions/days-one-to-three</div></div>
+  <div class="app short">
+    <!-- sidebar -->
+    <div class="side">
+      <div class="brand">KLUVS</div>
+      <div class="nav-item"><span class="dot"></span>Me</div>
+      <div class="nav-item on"><span class="dot"></span>Clubs</div>
+      <div class="nav-item"><span class="dot"></span>Books</div>
+    </div>
+
+    <!-- club rail -->
+    <div class="rail">
+      <div class="rail-h kluvs-eyebrow">Your Clubs</div>
+      <div class="rail-row on">
+        <div class="n">Book Lovers</div>
+        <div class="b">The Remains of the Day</div>
+        <div class="m kluvs-eyebrow"><span>50 members</span><span>Next · Dec 4</span></div>
+      </div>
+      <div class="rail-row">
+        <div class="n">Sci-Fi Sundays</div>
+        <div class="b">Piranesi</div>
+        <div class="m kluvs-eyebrow"><span>5 members</span><span>Next · Dec 14</span></div>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="mast">
+        <div class="util">
+          <span class="back"><span class="ic s20" style="--i:url(../assets/icon-arrow-back.svg)"></span></span>
+          <span class="kluvs-eyebrow">Discussion</span>
+          <span class="overflow"></span>
+        </div>
+        <h1>Days One to Three</h1>
+        <div class="meta">
+          <div class="meta-row"><svg class="ic-svg stroke" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Thursday, December 4 at 7:00 PM</div>
+          <div class="meta-row"><span class="ic s18" style="--i:url(../assets/icon-location.svg)"></span>Café Lumière, upstairs</div>
+          <div class="meta-row"><span class="ic s18" style="--i:url(../assets/icon-book.svg)"></span><span class="book">The Remains of the Day</span></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="section-eyebrow kluvs-eyebrow">My Notes</div>
+          <div class="private"><svg class="ic-svg stroke" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Only you can see your notes.</div>
+          <div class="notefield"><span class="empty-note">Questions, quotes, page numbers: anything you want to bring to the discussion.</span></div>
+        </div>
+        <div class="side-col">
+          <div class="kluvs-eyebrow h">Attendance <span>31</span></div>
+          <div class="rsvp">
+            <span class="q">Are you going?</span>
+            <div class="kluvs-segmented kluvs-segmented--icon">
+              <button class="kluvs-segmented__option kluvs-segmented__option--yes-active">✓</button>
+              <button class="kluvs-segmented__option">?</button>
+              <button class="kluvs-segmented__option">✕</button>
+            </div>
+          </div>
+          <div class="tally"><b>22 going</b> · 6 maybe · 3 not going</div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--primary" style="width:40px;height:40px;font-size:16px">IG</div><div><div class="nm">Ivan Garza (you)</div><div class="hd">@ivan</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-3" style="width:40px;height:40px;font-size:16px">MR</div><div><div class="nm">Maya Ruiz</div><div class="hd">@maya</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-6" style="width:40px;height:40px;font-size:16px">DO</div><div><div class="nm">Daniel Ortiz</div><div class="hd">@dani</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-9" style="width:40px;height:40px;font-size:16px">PS</div><div><div class="nm">Priya Shah</div><div class="hd">@priya</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-1" style="width:40px;height:40px;font-size:16px">LC</div><div><div class="nm">Leo Chen</div><div class="hd">@leo</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-5" style="width:40px;height:40px;font-size:16px">SK</div><div><div class="nm">Sam Kim</div><div class="hd">@sam</div></div></div>
+          <div class="see-all"><span class="more-n">+ 25 more</span><span class="lnk">See all<svg class="ic-svg" width="18" height="18" viewBox="0 -960 960 960"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="label" style="margin-top:12px">D · "See all" open · roster dialog</div>
+<div class="browser">
+  <div class="chrome"><i></i><i></i><i></i><div class="url">kluvs.com/clubs/book-lovers/discussions/days-one-to-three</div></div>
+  <div class="app short stage">
+    <!-- sidebar -->
+    <div class="side">
+      <div class="brand">KLUVS</div>
+      <div class="nav-item"><span class="dot"></span>Me</div>
+      <div class="nav-item on"><span class="dot"></span>Clubs</div>
+      <div class="nav-item"><span class="dot"></span>Books</div>
+    </div>
+
+    <!-- club rail -->
+    <div class="rail">
+      <div class="rail-h kluvs-eyebrow">Your Clubs</div>
+      <div class="rail-row on">
+        <div class="n">Book Lovers</div>
+        <div class="b">The Remains of the Day</div>
+        <div class="m kluvs-eyebrow"><span>50 members</span><span>Next · Dec 4</span></div>
+      </div>
+      <div class="rail-row">
+        <div class="n">Sci-Fi Sundays</div>
+        <div class="b">Piranesi</div>
+        <div class="m kluvs-eyebrow"><span>5 members</span><span>Next · Dec 14</span></div>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="mast">
+        <div class="util">
+          <span class="back"><span class="ic s20" style="--i:url(../assets/icon-arrow-back.svg)"></span></span>
+          <span class="kluvs-eyebrow">Discussion</span>
+          <span class="overflow"></span>
+        </div>
+        <h1>Days One to Three</h1>
+        <div class="meta">
+          <div class="meta-row"><svg class="ic-svg stroke" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Thursday, December 4 at 7:00 PM</div>
+          <div class="meta-row"><span class="ic s18" style="--i:url(../assets/icon-location.svg)"></span>Café Lumière, upstairs</div>
+          <div class="meta-row"><span class="ic s18" style="--i:url(../assets/icon-book.svg)"></span><span class="book">The Remains of the Day</span></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="section-eyebrow kluvs-eyebrow">My Notes</div>
+          <div class="private"><svg class="ic-svg stroke" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Only you can see your notes.</div>
+          <div class="notefield"><span class="empty-note">Questions, quotes, page numbers: anything you want to bring to the discussion.</span></div>
+        </div>
+        <div class="side-col">
+          <div class="kluvs-eyebrow h">Attendance <span>31</span></div>
+          <div class="rsvp">
+            <span class="q">Are you going?</span>
+            <div class="kluvs-segmented kluvs-segmented--icon">
+              <button class="kluvs-segmented__option kluvs-segmented__option--yes-active">✓</button>
+              <button class="kluvs-segmented__option">?</button>
+              <button class="kluvs-segmented__option">✕</button>
+            </div>
+          </div>
+          <div class="tally"><b>22 going</b> · 6 maybe · 3 not going</div>
+          <div class="mrow"><div class="kluvs-avatar kluvs-avatar--primary" style="width:40px;height:40px;font-size:16px">IG</div><div><div class="nm">Ivan Garza (you)</div><div class="hd">@ivan</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-3" style="width:40px;height:40px;font-size:16px">MR</div><div><div class="nm">Maya Ruiz</div><div class="hd">@maya</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-6" style="width:40px;height:40px;font-size:16px">DO</div><div><div class="nm">Daniel Ortiz</div><div class="hd">@dani</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-9" style="width:40px;height:40px;font-size:16px">PS</div><div><div class="nm">Priya Shah</div><div class="hd">@priya</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-1" style="width:40px;height:40px;font-size:16px">LC</div><div><div class="nm">Leo Chen</div><div class="hd">@leo</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-5" style="width:40px;height:40px;font-size:16px">SK</div><div><div class="nm">Sam Kim</div><div class="hd">@sam</div></div></div>
+          <div class="see-all"><span class="more-n">+ 25 more</span><span class="lnk">See all<svg class="ic-svg" width="18" height="18" viewBox="0 -960 960 960"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="scrim"></div>
+    <div class="dialog">
+      <div class="dialog-h"><span class="kluvs-eyebrow">Attendance · 31</span><span class="x"><svg class="ic-svg" width="20" height="20" viewBox="0 -960 960 960"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></span></div>
+      <div class="dialog-b">
+<div class="kluvs-eyebrow group">Going · 22</div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--primary" style="width:40px;height:40px;font-size:16px">IG</div><div><div class="nm">Ivan Garza (you)</div><div class="hd">@ivan</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-3" style="width:40px;height:40px;font-size:16px">MR</div><div><div class="nm">Maya Ruiz</div><div class="hd">@maya</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-6" style="width:40px;height:40px;font-size:16px">DO</div><div><div class="nm">Daniel Ortiz</div><div class="hd">@dani</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-9" style="width:40px;height:40px;font-size:16px">PS</div><div><div class="nm">Priya Shah</div><div class="hd">@priya</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-1" style="width:40px;height:40px;font-size:16px">LC</div><div><div class="nm">Leo Chen</div><div class="hd">@leo</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-5" style="width:40px;height:40px;font-size:16px">SK</div><div><div class="nm">Sam Kim</div><div class="hd">@sam</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-8" style="width:40px;height:40px;font-size:16px">AB</div><div><div class="nm">Ana Bello</div><div class="hd">@ana</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-2" style="width:40px;height:40px;font-size:16px">RN</div><div><div class="nm">Rosa Núñez</div><div class="hd">@rosa</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-4" style="width:40px;height:40px;font-size:16px">JT</div><div><div class="nm">Jonah Tate</div><div class="hd">@jonah</div></div></div>
+<div class="mrow"><div class="kluvs-avatar kluvs-avatar--hue-7" style="width:40px;height:40px;font-size:16px">EV</div><div><div class="nm">Elif Vural</div><div class="hd">@elif</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<ol class="notes">
+  <li><b>Navigation:</b> the same as mobile. A back arrow sits left of the "Discussion" eyebrow and returns to wherever you came from. The page takes over the right-hand pane under its own address (<code>/clubs/:club/discussions/:discussion</code>). The club stays highlighted in the club list, so that shows which club you're in.</li>
+  <li><b>Admin actions:</b> the same overflow menu as mobile, with Edit and Delete. Members see no overflow (B).</li>
+  <li><b>Masthead:</b> the same pattern as the club page: a "Discussion" eyebrow, a Headline L title, then time, location and book. They sit on one line while they fit and wrap onto more lines when they don't, like the mobile stack. That matters for tablets and foldables later. With no location, that item drops out.</li>
+  <li><b>Attendance column:</b> it sticks to the top of the screen, so RSVP stays in view while the Board scrolls. Up to 7 answers, it lists everyone (A, B). Above 7, it shows a tally line ("22 going · 6 maybe · 3 not going"), the first 6 people (you first, then Going, then Maybe), and "+ 25 more · See all" (C). So the column's height has a hard limit whatever the club size.</li>
+  <li><b>Roster dialog (D):</b> "See all" opens a dialog with the same groups as the mobile roster sheet, scrolling inside itself. One roster component, a sheet on mobile and a dialog on web.</li>
+  <li><b>Two columns:</b> the Board (or My Notes) takes the wide column. Attendance gets the narrow one, with a list of names in place of mobile's avatar stack.</li>
+  <li><b>Composer:</b> inline on desktop (open state in A). The field grows in place, with the spoiler switch, Cancel and Post. Mobile keeps the sheet. The counter appears only near the limit.</li>
+  <li><b>Spoiler switch:</b> the same Switch as mobile. It's needed anyway, since switches already ship and differ per platform.</li>
+  <li><b>Post menu:</b> admins see the overflow on every post. On someone else's post it only has Delete (open in A). Copy says "Click to reveal" here and "Tap to reveal" on mobile.</li>
+  <li><b>Ready:</b> the off state ("I'm ready", grey) is in A. The on state is in the mobile mock.</li>
+  <li><b>Phase 1 (B):</b> no tabs. The "My Notes" eyebrow sits on a 48-high row with the same hairline as the tab strip, so the Board ships by swapping that row. The note autosaves. Attendance on the right is unchanged: here I answered Maybe, so I'm listed under Maybe.</li>
+</ol>
+
+</div></body></html>
