@@ -32,6 +32,33 @@ Fixed brand-branded buttons for authentication.
 A tappable icon with no container of its own — not a member of the filled/outlined/text
 hierarchy above, just the icon made clickable, with a 48dp touch target and ripple.
 
+## Disabled
+
+Every button and pill has a disabled state, and it follows one rule: **same shape and size;
+whatever carries the contrast drops to a color role** (`component.button.disabled`).
+
+| Part | Disabled |
+|---|---|
+| Text and icons | `disabled` |
+| Fill (Primary, Social) | `divider` |
+| Outline (Secondary, Outlined, outlined icon, pills) | `divider` |
+| Social provider logo | greyscale |
+
+- **No transparency and no copper tint.** A faded copper button still reads as "the action",
+  only weaker; a grey one clearly reads as unavailable.
+- **Social buttons** drop their provider fill when disabled, so a disabled sign-in button can't be
+  mistaken for a working one.
+- **A disabled Toggle pill keeps its value:** if it's on, it keeps its check and on label, in grey.
+- **Touch and pointer:** a disabled button ignores taps and shows no press or hover feedback.
+
+**When to disable.** Any button may be disabled. The two common reasons:
+1. **Not ready yet:** a form's Primary while its fields are empty or invalid (e.g. Post with an
+   empty field or over the character limit).
+2. **Busy:** a button whose own action is running, together with the "…" label (e.g. "Saving…").
+
+If an action isn't available at all for this user (not "not yet"), prefer leaving the button
+out over showing it disabled.
+
 ## Button sizes
 
 Every button is **40 high** on every platform (the Material 3 container height), with a **48 touch target**: the visible button stays 40 and the extra tappable area is invisible. On web the 48 applies on touch screens only (`@media (pointer: coarse)`); with a mouse the visible size is the click target. Values live in `tokens.json` under `component.button.*`.

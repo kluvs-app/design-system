@@ -38,6 +38,26 @@ components:
   keyboard; email fields an email keyboard, etc.
 - **Keyboard actions** — supports an IME action callback (e.g. `Done`/`Go` on the last field
   of a form submitting it, `Next` advancing focus) alongside `keyboardOptions`.
+- **Hover (web, pointer only)** — the 1px border steps up to `contentMuted`. Touch has no hover.
+- **Character limit** — an optional `maxLength` with a counter (below).
+- **Autosave status** — an optional status line for fields that save themselves (below).
+
+### Character counter
+
+For a field with a hard limit (e.g. a post's 2,000 characters, `component.post.max-length`).
+
+- **When it shows:** only within the last 200 characters (`component.input-field.counter-threshold`), so short entries stay quiet.
+- **Look:** "1,962 / 2,000" in Fine print, `contentMuted`, right-aligned under the field. Numbers use the locale's thousands separator.
+- **Over the limit:** the count and the field border turn `danger`, and the form's submit action is disabled. The text past the limit is kept, never cut off, so the user decides what to remove.
+
+### Autosave status
+
+For a field with no Save button that saves itself (e.g. My Notes on a discussion).
+
+- **When it saves:** after a short pause in typing (`component.input-field.autosave-delay`) and when the field loses focus or the screen closes.
+- **Status line:** Fine print, right-aligned under the field, `placeholder` color: "Saving…" while a save is in flight, then "Saved · just now" (the time ages like post timestamps, `docs/posts.md`). Nothing shows before the first edit.
+- **Failure:** "Couldn't save. Trying again…" in `danger`. The text stays in the field and the save retries on its own; no dialog, no snackbar.
+- **No Save button** anywhere on a screen that uses autosave, so it never competes with the screen's primary action.
 
 ## `PasswordField`
 

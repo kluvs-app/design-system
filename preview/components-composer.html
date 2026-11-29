@@ -1,0 +1,193 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; padding: 0; background: transparent; font-family: var(--kluvs-font-sans); -webkit-font-smoothing: antialiased; }
+.canvas { display: flex; flex-direction: column; gap: 24px; padding: 24px; }
+.row { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.plat { font: 600 11px/1 var(--kluvs-font-sans); color: #666; letter-spacing: .04em; text-transform: uppercase; }
+
+/* roles */
+.surf { --bg: var(--kluvs-warm-dark-base); --bar: var(--kluvs-warm-dark-bar); --card: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2);
+        --fg: var(--kluvs-content-dark-primary); --fg2: var(--kluvs-content-dark-secondary); --muted: var(--kluvs-warm-fg-tertiary); --ph: var(--kluvs-warm-fg-placeholder); --lv: var(--kluvs-warm-fg-primary); --dis: var(--kluvs-warm-fg-disabled);
+        --sw-off: var(--kluvs-warm-dark-card-2); --sw-thumb-off: var(--kluvs-warm-fg-tertiary); --sw-on: var(--kluvs-warm-fg-primary); --sw-thumb-on: var(--kluvs-warm-dark-base);
+        background: var(--bg); color: var(--fg); border-radius: 12px; border: 1px solid var(--kluvs-warm-dark-card-2); padding: 20px; box-sizing: border-box; }
+.surf[data-surface="light"] { --bg: var(--kluvs-surface-light); --bar: var(--kluvs-surface-light-bar); --card: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light);
+        --fg: var(--kluvs-content-light-primary); --fg2: var(--kluvs-content-light-secondary); --muted: var(--kluvs-content-light-tertiary); --ph: var(--kluvs-content-light-placeholder); --lv: var(--kluvs-warm-dark-base); --dis: var(--kluvs-content-light-disabled);
+        --sw-off: var(--kluvs-divider-light); --sw-thumb-off: var(--kluvs-content-light-tertiary); --sw-on: var(--kluvs-warm-dark-base); --sw-thumb-on: var(--kluvs-surface-light);
+        border-color: var(--kluvs-divider-light); }
+.w-m { width: 390px; } .w-w { width: 560px; }
+.title { font: 600 10px/1 var(--kluvs-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.cap { font: 600 10px/1 var(--kluvs-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ph); margin: 18px 0 8px; }
+.cap:first-of-type { margin-top: 0; }
+
+/* field base = InputField multiline */
+.field { box-sizing: border-box; border-radius: var(--kluvs-radius-input); background: var(--card); border: 1px solid var(--div); padding: 12px 16px;
+         font: 400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-body-m-tracking); color: var(--fg); }
+.field.focus { border: 2px solid var(--kluvs-primary); padding: 11px 15px; }
+.field.error { border-color: var(--kluvs-danger); }
+.field.hover { border-color: var(--muted); }
+.field .ph { color: var(--ph); }
+.field.notes { font: 400 var(--kluvs-body-l-size)/var(--kluvs-body-l-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-body-l-tracking); min-height: 150px; }
+.field.notes p { margin: 0 0 10px; }
+
+/* collapsed composer trigger */
+.trigger { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--kluvs-radius-card); background: var(--card); }
+.trigger.hover { box-shadow: inset 0 0 0 1px var(--div); }
+.trigger span { font: 400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans); color: var(--ph); }
+
+/* counter + status lines */
+.foot { display: flex; justify-content: flex-end; margin-top: 6px; font: 400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-fine-print-tracking); color: var(--muted); }
+.foot.over { color: var(--kluvs-danger); }
+.foot .ph { color: var(--ph); }
+
+/* switch (docs/switch.md) */
+.switch { position: relative; flex-shrink: 0; width: 48px; height: 28px; border-radius: 9999px; background: var(--sw-off); }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--sw-thumb-off); }
+.switch.on { background: var(--sw-on); } .switch.on::after { left: 23px; background: var(--sw-thumb-on); }
+.sw-row { display: flex; align-items: center; gap: 12px; }
+.sw-row .t { flex: 1; }
+.sw-row .l { font: 500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans); }
+.sw-row .s { font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); color: var(--muted); }
+
+/* buttons */
+.btn-text { height: 40px; padding: 0 12px; display: inline-flex; align-items: center; font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); color: var(--fg2); }
+.btn-primary { height: 40px; padding: 0 24px; display: inline-flex; align-items: center; border-radius: var(--kluvs-radius-btn); background: var(--kluvs-primary); color: var(--kluvs-on-primary); font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); }
+.btn-primary.disabled { background: var(--div); color: var(--dis); }
+
+/* mobile sheet */
+.sheet { background: var(--bar); border: 1px solid var(--div); border-radius: 16px 16px 0 0; }
+.handle { width: 32px; height: 4px; border-radius: 2px; background: var(--div); margin: 10px auto 0; }
+.sheet-h { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 14px; border-bottom: 1px solid var(--div); }
+.sheet-h .kluvs-eyebrow { color: var(--kluvs-primary); }
+.sheet-h svg { color: var(--fg2); }
+.sheet-b { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+.sheet-b .field { min-height: 132px; }
+.sheet-f { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 16px; border-top: 1px solid var(--div); }
+
+/* web inline composer */
+.inline { border-radius: var(--kluvs-radius-card); background: var(--card); border: 2px solid var(--kluvs-primary); padding: 14px 16px 12px; }
+.inline.error { border-color: var(--kluvs-danger); }
+.inline .top { display: flex; gap: 12px; }
+.inline .txt { flex: 1; min-height: 60px; font: 400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans); }
+.inline .bar { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--div); }
+.inline .meta { display: flex; justify-content: space-between; align-items: center; min-height: 16px; margin-top: 8px; }
+.inline .bar .sw-row, .inline .bar .l, .kbd { white-space: nowrap; }
+.inline .bar .btn-text { margin-left: auto; }
+.inline .count { font: 400 var(--kluvs-fine-print-size)/1 var(--kluvs-font-sans); color: var(--muted); }
+.inline .count.over { color: var(--kluvs-danger); }
+.kbd { font: 400 var(--kluvs-fine-print-size)/1 var(--kluvs-font-sans); color: var(--ph); }
+.kbd kbd { font: 500 11px/1 var(--kluvs-font-mono); padding: 2px 5px; border: 1px solid var(--div); border-radius: 4px; color: var(--muted); }
+
+.avatar { width: 24px; height: 24px; font-size: 10px; }
+
+.spec { max-width: 1000px; font: 400 11px/1.6 var(--kluvs-font-sans); color: #666; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.spec b { display: block; color: #1A1A1A; font-weight: 600; }
+</style></head>
+<body><div class="canvas">
+
+<div class="plat">Mobile</div>
+<div class="row">
+
+  <div class="surf w-m">
+    <div class="title">Composer · mobile</div>
+    <div class="cap">Trigger on the Board</div>
+    <div class="trigger"><div class="kluvs-avatar kluvs-avatar--primary avatar">IG</div><span>Share a thought about this discussion…</span></div>
+
+    <div class="cap">Sheet · near the limit</div>
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="sheet-h"><span class="kluvs-eyebrow">New Post</span><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></div>
+      <div class="sheet-b">
+        <div>
+          <div class="field focus">The ending of Day Three wrecked me. When Mr. Farraday's guest asks if he ever met Lord Darlington and Stevens says no, I had to put the book down.</div>
+          <div class="foot">1,962 / 2,000</div>
+        </div>
+        <div class="sw-row"><div class="t"><div class="l">Contains spoilers</div><div class="s">Hidden until each reader taps to reveal</div></div><div class="switch on"></div></div>
+      </div>
+      <div class="sheet-f"><span class="btn-text">Cancel</span><span class="btn-primary">Post</span></div>
+    </div>
+
+    <div class="cap">Over the limit</div>
+    <div class="field error">…and that's when I realised the whole trip was never about Miss Kenton at all.</div>
+    <div class="foot over">2,014 / 2,000</div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px"><span class="btn-primary disabled">Post</span></div>
+  </div>
+
+  <div class="surf w-m">
+    <div class="title">Notes field · mobile</div>
+    <div class="cap">Empty</div>
+    <div class="field notes" style="min-height:96px"><span class="ph">Questions, quotes, page numbers: anything you want to bring to the discussion.</span></div>
+
+    <div class="cap">Typing</div>
+    <div class="field notes focus"><p>p. 44: "a dignity in keeping with his position."</p><p>Miss Kenton's letter: we never see it.</p></div>
+    <div class="foot"><span class="ph">Saving…</span></div>
+
+    <div class="cap">Saved</div>
+    <div class="field notes"><p>p. 44: "a dignity in keeping with his position."</p><p>Miss Kenton's letter: we never see it.</p></div>
+    <div class="foot"><span class="ph">Saved · just now</span></div>
+
+    <div class="cap">Save failed</div>
+    <div class="field notes" style="min-height:96px"><p>p. 44: "a dignity in keeping with his position."</p></div>
+    <div class="foot over">Couldn't save. Trying again…</div>
+  </div>
+
+</div>
+
+<div class="plat">Web</div>
+<div class="row">
+
+  <div class="surf w-w">
+    <div class="title">Composer · web, inline</div>
+    <div class="cap">Collapsed · hover</div>
+    <div class="trigger hover"><div class="kluvs-avatar kluvs-avatar--primary avatar">IG</div><span>Share a thought about this discussion…</span></div>
+
+    <div class="cap">Open · focused</div>
+    <div class="inline">
+      <div class="top"><div class="kluvs-avatar kluvs-avatar--primary avatar">IG</div><div class="txt">The ending of Day Three wrecked me. When Mr. Farraday's guest asks if he ever met Lord Darlington and Stevens says no, I had to put the book down.</div></div>
+      <div class="meta"><span class="kbd"><kbd>⌘</kbd> <kbd>Enter</kbd> to post</span><span class="count">1,962 / 2,000</span></div>
+      <div class="bar">
+        <span class="sw-row"><span class="switch on"></span><span class="l">Contains spoilers</span></span>
+        <span class="btn-text">Cancel</span><span class="btn-primary">Post</span>
+      </div>
+    </div>
+
+    <div class="cap">Over the limit</div>
+    <div class="inline error">
+      <div class="top"><div class="kluvs-avatar kluvs-avatar--primary avatar">IG</div><div class="txt" style="min-height:40px">…and that's when I realised the whole trip was never about Miss Kenton at all.</div></div>
+      <div class="meta"><span class="kbd"><kbd>⌘</kbd> <kbd>Enter</kbd> to post</span><span class="count over">2,014 / 2,000</span></div>
+      <div class="bar">
+        <span class="sw-row"><span class="switch"></span><span class="l">Contains spoilers</span></span>
+        <span class="btn-text">Cancel</span><span class="btn-primary disabled">Post</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="surf w-w" data-surface="light">
+    <div class="title">Notes field · web, light</div>
+    <div class="cap">Hover</div>
+    <div class="field notes hover" style="min-height:96px"><span class="ph">Questions, quotes, page numbers: anything you want to bring to the discussion.</span></div>
+    <div class="cap">Focused · saved</div>
+    <div class="field notes focus"><p>p. 44: "a dignity in keeping with his position." Ask what everyone thinks dignity means to him by the end.</p><p>Miss Kenton's letter: we never see it, only his reading of it.</p></div>
+    <div class="foot"><span class="ph">Saved · just now</span></div>
+    <div class="cap">Composer, light</div>
+    <div class="inline">
+      <div class="top"><div class="kluvs-avatar kluvs-avatar--primary avatar">IG</div><div class="txt" style="min-height:40px">Bringing pastries again. Sorry, not sorry.</div></div>
+      <div class="meta"><span class="kbd"><kbd>Ctrl</kbd> <kbd>Enter</kbd> to post</span><span class="count"></span></div>
+      <div class="bar">
+        <span class="sw-row"><span class="switch"></span><span class="l">Contains spoilers</span></span>
+        <span class="btn-text">Cancel</span><span class="btn-primary">Post</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="spec">
+  <div><b>Base</b>All three use the multiline <code>InputField</code>: card fill, 1px divider, 8 radius, 2px copper on focus, red on error. The field grows with its text.</div>
+  <div><b>Counter</b>Fine print under the field, right-aligned, on both platforms, only within the last 200 characters. Over 2,000: red count and border, and Post is disabled. Text past the limit isn't cut off.</div>
+  <div><b>Composer</b>Mobile: tapping the trigger opens a sheet; the spoiler Switch sits under the field. Web: the trigger opens in place. A line under the text holds the shortcut hint (left) and the counter (right); the bar holds the Switch, Cancel and Post. Esc cancels, ⌘/Ctrl + Enter posts. Leaving with text asks before discarding.</div>
+  <div><b>Notes field</b>Autosaves after a short pause and on leaving: "Saving…", then "Saved · just now" (fine print, placeholder color). A failed save shows red "Couldn't save. Trying again…" and keeps the text. Web adds a hover border and the same copper focus.</div>
+</div>
+
+</div></body></html>
