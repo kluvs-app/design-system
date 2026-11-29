@@ -15,6 +15,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Added — Screen specs
+
+- `docs/screens/discussion.md`: the first screen-level spec. Composition only (header, attendance, tabs, Board / My Notes; the web two-column layout; Phase 1 vs Phase 2; loading, empty, error and past states), linking to the component docs. `SKILL.md` points agents to `docs/screens/`.
+- A `screen` token group in `tokens.json` for values that belong to one screen's layout (`screen.discussion.*`).
+
 ### Added — Switch
 
 - `docs/switch.md`: an on/off switch for settings, drawn to the same spec on Android, iOS and web instead of each system switch. 48 × 28 track, 22 thumb in both states, no outline. On swaps the surface colors (cream track on dark, dark-chocolate track on light) and never uses copper. Disabled applies to both states.

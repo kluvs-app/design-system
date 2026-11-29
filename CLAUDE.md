@@ -29,6 +29,7 @@ A **static design system** for Kluvs — a dark-themed book-club mobile app. No 
 | `docs/navigation.md` | App shell navigation — TopBar, Tabs, and BottomNav. |
 | `docs/states.md` | Functional states — Loading, Error, Empty State, and Progress. |
 | `docs/switch.md` | On/off setting switch — sizes, color roles per state, row layout. |
+| `docs/screens/` | Screen-level composition specs (layout, per-platform and per-phase arrangement, states). Link to component docs; restate no values. Today: `discussion.md`. |
 | `docs/attendance.md` | Attendance — card, roster sheet/dialog, web column limits. |
 | `docs/posts.md` | Board feed — Post, Spoiler cover, Ready entry, Composer, feed order. |
 | `docs/spinner-kluvs.md` | Spinner integration guide — web, Android, and iOS with snippets. |
