@@ -79,12 +79,31 @@ hexagon-shaped frame.
 - **Safe zone:** the subject stays within the centered square defined by
   `component.illustration.safe-zone`, so clients can scale it down or crop slightly without
   cutting into the drawing.
-- **Size on screen:** `component.illustration.size`.
+- **Size on screen:** `component.illustration.size`. See the open item below for states shown
+  inside a section.
 - **Layout:** illustration on top; heading, body and action **below** it, centered, separated
   by `component.illustration.gap`. Text never overlaps the illustration.
 - **Location:** `assets/illustrations/<name>.png`. The generated image it was exported from
   is kept, as downloaded, in `assets/illustrations/source/<name>.<png|jpg>`, so it can be
   re-exported.
+
+### Inline size — Open
+
+Today every illustration uses one size (`component.illustration.size`, 240 on mobile), which suits
+a state that fills the screen. A state shown **inside a section** with other content above it
+(the empty Board under the composer; the club's members list with only the owner) feels cramped
+at 240.
+
+- **Proposal:** name sizes by placement: **full** (today's 240 mobile / 280 web) and **inline**
+  (proposed 160 on mobile; web to decide). A later **hero** size is out of scope.
+- **To check before deciding:** that the woodcut stays clear at 160, since fine lines get muddy
+  as they shrink. If it doesn't, an inline drawing may need coarser cuts (a prompt change), not
+  just a smaller token.
+- **Evidence:** `preview/screens-discussion-states.html`: frame 1 (empty Board at 160 fits above
+  the fold), frame 3 (the existing `error` at 160), frame 6 (`empty-members` at 240 and 160 side
+  by side).
+- **When decided:** add the sizes to `component.illustration.size`, update this section and
+  `docs/states.md`, and add the empty-members change to "Pending propagation" in `CLAUDE.md`.
 
 ## Catalog
 
@@ -102,6 +121,7 @@ One illustration per screen. "Something went wrong" and 404 share one.
 | `book-search` | Book search, before typing | A wooden lectern with a closed book on it and a magnifying glass resting across the cover, ready to be picked up | The magnifying glass, rim and handle | default |
 | `no-session` | Club overview with no active session | A book wrapped in plain paper and tied with string, resting on a small wooden side table: the next read has arrived but hasn't been opened | The string and its bow | default |
 | `empty-tracking` | Me screen with nothing to track | A closed leather reading journal with a strap clasp and a fountain pen lying across the cover, ready for the first entry; the cover carries the embossed three-hex mark | The pen | default |
+| `empty-board` | Discussion Board with no posts yet (shown inline, under the composer) | **Draft, confirm when generating:** two wooden armchairs angled toward each other beside a small side table with a teapot and two empty cups: a conversation about to start | The teapot | default |
 
 The offline state is a bar (`docs/states.md`), not an illustrated screen.
 
