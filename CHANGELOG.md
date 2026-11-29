@@ -15,6 +15,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+## [2.13.0] — 2026-11-28
+
 ### Added — Screen specs
 
 - `docs/screens/discussion.md`: the first screen-level spec. Composition only (header, attendance, tabs, Board / My Notes; the web two-column layout; Phase 1 vs Phase 2; loading, empty, error and past states), linking to the component docs. `SKILL.md` points agents to `docs/screens/`.
