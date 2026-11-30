@@ -58,15 +58,13 @@ shelf,bookshelf,novel,reader,bookworm,tbr,library,discussion,group,friends,notes
 
 ## What's new
 
-Release 0.1.0:
+Release 0.1.1:
 
 ```
-• Your clubs and books stay readable offline, with a banner so you know you're viewing saved data.
-• Book details now show a note about the author.
-• Clubs and Me load faster, and your selected club stays put when you switch tabs.
-• Show or hide your password as you type.
-• Friendlier error messages, plus a Help / FAQ link under About.
-• Fixes to removing members and keeping club data fresh.
+• Tap a discussion to open its own screen, from your club or from Up Next on Me.
+• Say whether you're coming, and see who else has answered.
+• Your discussion notes now save on their own as you write.
+• New illustrations when a screen is empty or something goes wrong.
 ```
 
 ## Assets
