@@ -11,7 +11,7 @@ Used on mobile, and on web below `lg`. A Standard card (`docs/cards.md`) with tw
 | 1 · My answer | "Are you going?" (Label) and the RSVP control (`AttendanceControl`, `docs/buttons.md`), trailing. No segment active means not answered |
 | 2 · Everyone | Avatar Stack (`docs/avatars.md`), with the member first when they've answered, then a count in Caption: "**5 going** · 2 maybe" (the going count in medium `labelVariant`; zero counts are left out). Trailing chevron. The whole row opens the roster |
 
-**Nobody answered yet:** row 2 is a muted italic Caption, "Be the first to answer.", with no chevron.
+**Nobody answered yet:** row 2 is a muted italic Caption, "Be the first to answer.", with no chevron. On a past discussion nobody answered, the same Caption reads "Nobody answered." instead, since no one can answer any more.
 
 **Past discussion:** row 1 turns read-only: "You said you'd go" with a status chip ("Yes" / "Maybe" / "No", tinted like the matching RSVP segment), or "You didn't answer" with no chip. Row 2's count reads "5 said yes · 2 maybe", since attendance records answers, not who actually came.
 
