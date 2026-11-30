@@ -15,6 +15,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+## [2.13.1] — 2026-11-29
+
 ### Changed — Attendance
 
 - `docs/attendance.md`: a past discussion nobody answered shows "Nobody answered." where an upcoming one shows "Be the first to answer.".
