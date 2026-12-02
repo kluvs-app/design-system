@@ -15,6 +15,21 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Changed — Icons
+
+- New `docs/icons.md`: the single registry of every Kluvs icon. It maps each Kluvs name to its Material Symbols source, fill and use, and holds the naming, fill and right-to-left rules. `tokens.json` → `iconography` keeps the export settings and gains `state-static`.
+- Icons move to `assets/icons/` and are renamed `ic_<name>.svg`, after what they mean in Kluvs (`ic_club`, not `hexagon`). The same name is used in every client. Renames: `arrow-back` → `ic_back`, `book` → `ic_book`, `check` → `ic_check`, `chevron-right` → `ic_chevron_right`, `close` → `ic_close`, `email` → `ic_email`, `help` → `ic_help`, `hexagon` → `ic_club`, `info` → `ic_info`, `location` → `ic_location`, `lock` → `ic_lock`, `logout` → `ic_sign_out`, `more-vert` → `ic_more`, `password` → `ic_password`, `person` → `ic_profile`, `schedule` → `ic_schedule`, `settings` → `ic_settings`, `visibility` → `ic_visibility`, `visibility-off` → `ic_visibility_off`.
+- Removed (unused or outdated): `crown`, `shield`, `diamond`, `gem`, `hive`, `honeycomb`, `unfold`.
+- Added, already in use in clients: `ic_add`, `ic_search`, `ic_edit`, `ic_delete`, `ic_link`, `ic_camera`, `ic_chevron_down`, `ic_chevron_up`, `ic_ready`, `ic_error`, `ic_warning`, `ic_offline`, `ic_reading`, `ic_reading_off`, `ic_theme_light`, `ic_theme_dark`; the marketing-site icons `ic_session`, `ic_discussion`, `ic_notes`, `ic_join`, `ic_reading_history`, `ic_ai`, `ic_channel`, `ic_android`, `ic_iphone`, `ic_web`, `ic_external_link`, `ic_forward`; and the outlined halves of the selected-state pairs `ic_profile`, `ic_club`, `ic_book`, `ic_like`, `ic_shelf`.
+- Fill rule: icons with a selected state are outlined when unselected and filled when selected; every other icon is filled, except `ic_android` and `ic_iphone`. `ic_lock` and `ic_schedule` become filled.
+- `ic_club` is Material's `hexagon` turned 90°, points up and down like the hexagons in the Kluvs mark.
+- Skipping the current book is now `ic_reading_off` (`auto_stories_off`) on every platform, not the reading icon greyed out: color alone shouldn't carry the state.
+- The overflow menu is `ic_more` (vertical dots) on every platform.
+- Merged duplicates: back buttons use `ic_back` (no chevron-left), book search results use `ic_book`, How It Works' club card uses `ic_club`, "the next discussion" uses `ic_session`, "Your shelf" uses `ic_shelf`.
+- New `scripts/export-icons.py` downloads every registry icon at the `tokens.json` settings, applies fills and the rotation, and writes `assets/icons/`.
+- Brand marks of other companies move to `assets/brands/brand_<name>.svg`: `provider-discord/google/apple.svg` → `brand_discord/google/apple.svg`, plus `brand_github`, `brand_instagram`, `brand_x` and `brand_tiktok` from the site footer.
+- `preview/components-icons.html` shows every registered icon and brand mark on both surfaces; the site's Iconography section embeds it.
+
 ### Changed — Posts
 
 - `docs/posts.md` § Composer: no more "Discard this post?" dialog. Closing a new post keeps its text and spoiler switch as an in-memory draft, restored on reopen and cleared when the post succeeds or the reader leaves the Discussion screen; the trigger shows the start of the draft (one line, ellipsis). The text button is "Close" instead of "Cancel" on mobile and web. Closing an edit without saving just closes. The matching row is gone from `docs/modal.md`'s action table, and the Discussion mocks use "Close".

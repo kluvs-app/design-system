@@ -95,7 +95,7 @@ time-based, superseded by the next message if one arrives first.
 | Use for | Positive/success feedback — "Club created", "Invite link copied" | Action failed — "Couldn't save changes", login rejected, mutation `AppError`/`AuthError` |
 | Background | `success`, fully opaque | `danger`, fully opaque |
 | Border | none | none |
-| Icon | `IconType.Check`, `onAccent` tint | `IconType.Error`, `onAccent` tint |
+| Icon | `ic_check`, `onAccent` tint | `ic_error`, `onAccent` tint |
 | Text | `onAccent` | `onAccent` |
 
 Only two variants exist — no separate "neutral/informational" case, since every message this

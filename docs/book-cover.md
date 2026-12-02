@@ -57,6 +57,6 @@ A corner "bookmark" overlaid on a cover to mark it as read.
 
 ## 4. Read Badge (`.kluvs-read-badge`)
 
-A circular badge with the Kluvs hexagon glyph for list rows.
+A circular badge with the `ic_club` icon (`docs/icons.md`) for list rows.
 - **Size:** 36px diameter.
-- **Style:** 1px copper border, copper hexagon icon.
+- **Style:** 1px copper border, copper `ic_club` icon.

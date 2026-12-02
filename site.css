@@ -479,43 +479,6 @@
         line-height: 1.4;
     }
 
-    /* ── Icon grid ───────────────────────────── */
-    .icon-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-        gap: 8px;
-    }
-
-    .icon-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 7px;
-        padding: 14px 8px;
-        border-radius: 8px;
-        background: var(--kluvs-surface-light);
-        border: 1px solid var(--kluvs-divider-light);
-        text-align: center;
-        transition:
-            border-color var(--kluvs-dur-fast),
-            background var(--kluvs-dur-fast);
-    }
-    .icon-item:hover {
-        border-color: var(--kluvs-primary);
-        background: rgba(209, 109, 48, 0.04);
-    }
-
-    .icon-item img {
-        width: 22px;
-        height: 22px;
-    }
-    .icon-item span {
-        font-size: 10px;
-        color: var(--kluvs-content-light-secondary);
-        word-break: break-word;
-        line-height: 1.3;
-    }
-
     /* ── Brand assets row ────────────────────── */
     .brand-assets {
         display: flex;
@@ -920,10 +883,6 @@ main.dark-surface .comp-anno { color: var(--kluvs-warm-fg-tertiary); }
 main.dark-surface .kit-link { background: var(--kluvs-warm-dark-card); border-color: var(--kluvs-warm-dark-card-2); box-shadow: none; }
 main.dark-surface .kit-link-title { color: var(--kluvs-warm-fg-primary); }
 main.dark-surface .kit-link-desc { color: var(--kluvs-warm-fg-tertiary); }
-main.dark-surface .icon-item { background: var(--kluvs-warm-dark-card); border-color: var(--kluvs-warm-dark-card-2); }
-main.dark-surface .icon-item span { color: var(--kluvs-warm-fg-tertiary); }
-main.dark-surface .icon-item img { filter: brightness(0) invert(1); opacity: 0.6; }
-main.dark-surface .icon-item:hover { border-color: var(--kluvs-primary); background: rgba(209,109,48,0.08); }
 main.dark-surface .divider { background: var(--kluvs-warm-dark-card-2); }
 
 /* ── Preview mode: component surface visibility ──────── */
