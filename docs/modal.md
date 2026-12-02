@@ -213,7 +213,6 @@ The generic rule above ("forms → sheet, hard confirms → dialog") applied to 
 | Delete discussion | Dialog | Confirm-only. |
 | Discussion note ("My Notes") | No modal: an autosaving field on the Discussion screen (`docs/inputs.md` § Autosave status) | Long, private, edited often; a screen-level field beats opening and saving a sheet each time. |
 | Write/edit a post | Bottom sheet on mobile; inline on web (`docs/posts.md` § Composer) | Short form (text + spoiler flag). On web, inline keeps the posts in view. |
-| Discard an unsent post | Dialog | Confirm-only. |
 | Delete a post | Dialog | Confirm-only. |
 | See who's attending | Bottom sheet on mobile; dialog on web (`docs/attendance.md`) | Read-only list that can get long; scrolls inside itself. |
 | Start/edit reading session | Bottom sheet | Book + due date, multi-field. |

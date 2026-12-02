@@ -15,6 +15,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Changed — Posts
+
+- `docs/posts.md` § Composer: no more "Discard this post?" dialog. Closing a new post keeps its text and spoiler switch as an in-memory draft, restored on reopen and cleared when the post succeeds or the reader leaves the Discussion screen; the trigger shows the start of the draft (one line, ellipsis). The text button is "Close" instead of "Cancel" on mobile and web. Closing an edit without saving just closes. The matching row is gone from `docs/modal.md`'s action table, and the Discussion mocks use "Close".
+- `docs/posts.md` § Feed: entries the reader adds or removes (Ready on/off, a new post, a deleted post) expand and fade in, or fade out and collapse, with `motion.duration.screen` and `motion.easing.default`. No animation on first load, refresh, paging or edits in place; none under reduced motion.
+
 ## [2.13.1] — 2026-11-29
 
 ### Changed — Attendance
