@@ -81,7 +81,7 @@ Columns: the Kluvs name; the Material Symbols name it is exported from; its fill
 | `ic_warning` | `warning` | filled | | Warnings |
 | `ic_info` | `info` | filled | | Inline notes |
 | `ic_help` | `help` | filled | | Help, "Maybe" attendance answer |
-| `ic_offline` | `wifi_off` | filled | | Offline banner |
+| `ic_offline` | `wifi_off` | filled | | Offline banner (`docs/states.md`) |
 | `ic_lock` | `lock` | filled | | Private (My Notes) |
 | `ic_visibility` | `visibility` | filled | | Password shown, spoiler revealed |
 | `ic_visibility_off` | `visibility_off` | filled | | Password hidden, spoiler covered |

@@ -154,7 +154,8 @@ screen it never replaces content: the screen underneath keeps showing its saved 
 | Text | `onWine` `#F2EDE5`, Label family (14px IBM Plex Sans Medium), single line, centered |
 | Height | 32px band (`component.bars.offline-banner-height`). The host extends the same wine fill under the status-bar inset so the band and the status bar read as one, and switches the status-bar icons to light while it shows (they are dark on the light theme, unreadable on wine) |
 | Shape | Rectangle, no radius, no border, no shadow — a full-bleed band, not a floating card |
-| Copy | "You're offline. Showing saved data." Sentence case, no icon, no action, no dismiss |
+| Icon | `ic_offline`, leading, 16px (`component.bars.offline-banner-icon-size`), `onWine`, 8 before the text (`offline-banner-icon-gap`). Icon and text are centered together as one group |
+| Copy | "You're offline. Showing saved data." Sentence case, no action, no dismiss |
 | Motion | Slide down + fade in, 250ms, identity easing `cubic-bezier(0.2, 0.8, 0.2, 1)`; reversed on exit. With reduced motion, fade only |
 
 **When it shows:** only when the network is unreachable (a request failed to connect or timed
@@ -181,7 +182,7 @@ defaults to `extendsUnderStatusBar: false`, which leaves the band below the stat
 
 **Accessibility:** announce as a polite live region (Android `liveRegion = Polite`; iOS
 `accessibilityAddTraits(.isStaticText)` plus an announcement on appear) so screen readers say it
-once when it appears, without stealing focus. No icon, so nothing needs a content description.
+once when it appears, without stealing focus. The icon is decorative (no content description); the text carries the state.
 
 **Do not:** use `danger` or copper for it; add a dismiss control (it reflects live state); show
 it for server errors; stack it with a Snackbar in the same place (the Snackbar is bottom-anchored,
