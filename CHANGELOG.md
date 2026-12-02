@@ -28,7 +28,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 - Merged duplicates: back buttons use `ic_back` (no chevron-left), book search results use `ic_book`, How It Works' club card uses `ic_club`, "the next discussion" uses `ic_session`, "Your shelf" uses `ic_shelf`.
 - New `scripts/export-icons.py` downloads every registry icon at the `tokens.json` settings, applies fills and the rotation, and writes `assets/icons/`.
 - Brand marks of other companies move to `assets/brands/brand_<name>.svg`: `provider-discord/google/apple.svg` → `brand_discord/google/apple.svg`, plus `brand_github`, `brand_instagram`, `brand_x` and `brand_tiktok` from the site footer.
-- `preview/components-icons.html` shows every registered icon and brand mark on both surfaces; the site's Iconography section embeds it.
+- `preview/components-icons.html` shows every registered icon and brand mark, following the site's surface toggle; the site's Iconography section embeds it.
+- `docs/states.md` § Offline banner: a leading 16px `ic_offline` in `onWine`, 8 before the text (`component.bars.offline-banner-icon-size`, `offline-banner-icon-gap`). The banner previously had no icon.
 
 ### Changed — Posts
 
