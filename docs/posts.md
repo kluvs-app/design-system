@@ -50,21 +50,24 @@ Where a member writes a post. The same parts on every platform, arranged for eac
 
 | Part | Rule |
 |---|---|
-| Trigger | At the top of the Board: own avatar `md` and "Share a thought about this discussion…" in `placeholder`, on a `card` block (12 radius, 12 × 16 padding). Web adds a 1px `divider` outline on hover |
+| Trigger | At the top of the Board: own avatar `md` and "Share a thought about this discussion…" in `placeholder`, on a `card` block (12 radius, 12 × 16 padding). Web adds a 1px `divider` outline on hover. While a draft exists, the trigger shows the start of the draft in place of the placeholder: one line, truncated with an ellipsis |
 | Field | Multiline `InputField` (`docs/inputs.md`), Body M, grows with the text, with the character counter for the 2,000 limit |
 | Spoiler flag | A `Switch` (`docs/switch.md`) labelled "Contains spoilers"; off by default |
-| Actions | Cancel (Text button) and Post (Primary). Post is disabled while the field is empty or over the limit |
+| Actions | Close (Text button) and Post (Primary). Post is disabled while the field is empty or over the limit |
 
-**Mobile: bottom sheet.** Tapping the trigger opens a sheet (`docs/modal.md`) titled "New Post" ("Edit Post" when editing, with "Save" in place of "Post"). The field sits on top, then the Switch row with its supporting text ("Hidden until each reader taps to reveal"), and Cancel / Post in the footer.
+**Mobile: bottom sheet.** Tapping the trigger opens a sheet (`docs/modal.md`) titled "New Post" ("Edit Post" when editing, with "Save" in place of "Post"). The field sits on top, then the Switch row with its supporting text ("Hidden until each reader taps to reveal"), and Close / Post in the footer.
 
-**Web: inline.** Clicking the trigger opens it in place, so the posts stay in view. One block with a 2px copper focus outline holds the avatar and field; under the text, a line with the shortcut hint on the left and the counter on the right; then a bar with the Switch on the left and Cancel / Post on the right. Editing a post opens the same block in place of that post.
+**Web: inline.** Clicking the trigger opens it in place, so the posts stay in view. One block with a 2px copper focus outline holds the avatar and field; under the text, a line with the shortcut hint on the left and the counter on the right; then a bar with the Switch on the left and Close / Post on the right. Editing a post opens the same block in place of that post.
 
-**Keyboard (web):** ⌘ + Enter (Ctrl + Enter on Windows and Linux) posts, shown as a Fine print hint with key caps while the field has focus. Esc cancels.
+**Keyboard (web):** ⌘ + Enter (Ctrl + Enter on Windows and Linux) posts, shown as a Fine print hint with key caps while the field has focus. Esc closes.
 
-**Leaving with text:** Cancel, Esc, closing the sheet, or leaving the screen with unsaved text asks first in a confirm dialog ("Discard this post?"). An empty composer closes without asking.
+**Drafts:** closing a new post never asks first; there is no discard dialog. Closing it (mobile: swipe, back, a tap on the scrim, or Close; web: Esc or Close) keeps the text and the spoiler switch as a draft, in memory only. Reopening the composer restores both. The draft is cleared when the post succeeds or when the reader leaves the Discussion screen. To drop a draft, the reader clears the text.
+
+**Closing an edit:** closing without saving just closes, with no confirmation and no draft kept; the post stays as it was.
 
 ## 5. Feed
 
 - Newest first. Posts and Ready entries mix in one list by time.
 - A `divider` rule sits between entries, not above the first one.
 - Empty, loading and error states follow `docs/states.md`.
+- **Motion.** Entries added or removed by the reader's own action (Ready on or off, a new post, a deleted post) animate. Entering, the row expands from zero height and fades in; leaving, it fades out and collapses. Neighbouring rows slide to fill the space. `motion.duration.screen` with `motion.easing.default`. Nothing animates on first load, pull-to-refresh, paging, or an edit in place. With reduced motion, entries appear and disappear with no animation.

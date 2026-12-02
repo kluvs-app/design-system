@@ -82,6 +82,7 @@ These are confirmed design system decisions that have not yet been applied to `k
 - **Illustration sizes (2026-11-28)** — Mobile and web: states inside a section use the inline size (`component.illustration.inline-size`, 160 mobile / 192 web), starting with the club's members list with only the owner (`empty-members`). Full-screen states keep 240 / 280.
 - **Modal titles (2026-11-28)** — Mobile and web: every sheet and dialog title (eyebrow) is neutral grey; no copper, no danger red. Destructive intent stays on the action button. Drop any header color variant (e.g. web `BaseModal.Header` `variant`).
 - **Pills (2026-11-28)** — Mobile and web: the success label is "Copied" (no "!"); the icon-only TogglePill outline is 1px, not 1.5; labelled pills keep one width across states (widest state, centered). The labelled TogglePill (Ready on the Board) is new and not built anywhere.
+- **Board drafts and motion (2026-12-01)** — Mobile and web: drop the "Discard this post?" dialog; closing a new post keeps an in-memory draft (text + spoiler switch) shown on the trigger; the composer's text button is "Close"; feed entries added or removed by the reader animate (`docs/posts.md` § Composer, § Feed).
 - **Frontend color roles (2026-11-20)** — accent/status roles still read Tailwind statics; `bg-raised` doesn't map to the DS `bar` role in light (modal, top bar, bottom nav).
 
 ## Working with this system
