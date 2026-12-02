@@ -12,14 +12,14 @@ Mocks: `preview/screens-discussion.html` (mobile), `preview/screens-discussion-w
 ## Layout, top to bottom (mobile, and web below `lg`)
 
 1. **Header:** the discussion title (Headline S), then one row each, with a leading icon (`screen.discussion.meta-icon`) in `contentMuted`:
-   - date and time (`schedule` icon; "Held on …" with a `check` icon once past)
-   - location (`location` icon), left out when there is none
-   - the book's title in italic Title S (`book` icon)
+   - date and time (`ic_schedule`; "Held on …" with `ic_check` once past)
+   - location (`ic_location`), left out when there is none
+   - the book's title in italic Title S (`ic_book`)
 2. **Attendance card** (`docs/attendance.md` § 1).
 3. **Tabs:** Board / My Notes (Tab Strip, `docs/navigation.md` § 4). The Board opens by default.
 4. **The selected tab's content:**
    - **Board:** the Composer trigger (`docs/posts.md` § 4), the Ready row (a hint in italic Caption, "Done the reading? Let the club know.", and the labelled Toggle pill "I'm ready" / "Ready", `docs/buttons.md` § Pills), then the feed (`docs/posts.md`).
-   - **My Notes:** a line "Only you can see your notes." (Caption with a `lock` icon, `screen.discussion.lock-icon`), then a multiline field in Body L with autosave (`docs/inputs.md` § Autosave status). No Save button.
+   - **My Notes:** a line "Only you can see your notes." (Caption with `ic_lock`, `screen.discussion.lock-icon`), then a multiline field in Body L with autosave (`docs/inputs.md` § Autosave status). No Save button.
 
 Gutters and the gaps between header, attendance and tabs are `spacing.5`; the gap between the tab strip and its content is `spacing.4`.
 

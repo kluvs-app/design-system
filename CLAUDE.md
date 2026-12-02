@@ -12,7 +12,9 @@ A **static design system** for Kluvs — a dark-themed book-club mobile app. No 
 | `SKILL.md` | Claude Code skill front-matter for the `/kluvs-design` skill. |
 | `colors_and_type.css` | **Single token source.** CSS custom properties for all color, spacing, radius, motion, and type. Import this before anything else. |
 | `tokens.json` | **Platform-agnostic token source.** W3C/Style Dictionary compatible. Read this from any client repo to sync token values. |
-| `assets/` | Brand marks, role badges, OAuth glyphs, and the loading spinner — all SVG. Drop-in, no processing needed. |
+| `assets/` | Brand marks, role badges and the loading spinner — all SVG. Drop-in, no processing needed. |
+| `assets/icons/` | Every Kluvs icon (`ic_<name>.svg`), written by `scripts/export-icons.py` from the registry in `docs/icons.md`. Don't edit by hand. |
+| `assets/brands/` | Other companies' marks (`brand_<name>.svg`): OAuth providers and social links. See `docs/icons.md` § Brand marks. |
 | `assets/spinner-kluvs.svg` | **Loading spinner** — Breathe·Tidal animated SVG. Use as `<img>` or inline. |
 | `assets/android/` | Android AVD files (5 XML files). See `docs/spinner-kluvs.md` for import instructions. |
 | `assets/ios/KluvsSpinner.swift` | SwiftUI loading spinner view (iOS 17+). |
@@ -23,6 +25,7 @@ A **static design system** for Kluvs — a dark-themed book-club mobile app. No 
 | `docs/colors.md` | Semantic color-role layer — role names (`card`, `bar`, `divider`, etc.) mapped to raw tokens per platform. |
 | `docs/dropdowns.md` | Dropdown value selector — pill trigger + popover option list. |
 | `docs/illustrations.md` | Woodcut spot illustrations — style, inks, accent rule, layout, catalog, and the locked generation prompt. |
+| `docs/icons.md` | Icon registry (Kluvs name → Material Symbol, fill, use), naming, fill rule, brand marks, export. |
 | `docs/inputs.md` | Form field states and anatomy. |
 | `docs/members.md` | Member rows and Role Eyebrow identification. |
 | `docs/modal.md` | Modal anatomy spec — three-zone layout and platform notes. |
@@ -83,6 +86,7 @@ These are confirmed design system decisions that have not yet been applied to `k
 - **Modal titles (2026-11-28)** — Mobile and web: every sheet and dialog title (eyebrow) is neutral grey; no copper, no danger red. Destructive intent stays on the action button. Drop any header color variant (e.g. web `BaseModal.Header` `variant`).
 - **Pills (2026-11-28)** — Mobile and web: the success label is "Copied" (no "!"); the icon-only TogglePill outline is 1px, not 1.5; labelled pills keep one width across states (widest state, centered). The labelled TogglePill (Ready on the Board) is new and not built anywhere.
 - **Board drafts and motion (2026-12-01)** — Mobile and web: drop the "Discard this post?" dialog; closing a new post keeps an in-memory draft (text + spoiler switch) shown on the trigger; the composer's text button is "Close"; feed entries added or removed by the reader animate (`docs/posts.md` § Composer, § Feed).
+- **Icons (2026-12-02)** — Mobile and web: every icon comes from `assets/icons/ic_<name>.svg` per `docs/icons.md`, under the same name; no system sets (Compose `Icons.*`, SF Symbols), no icon font, no inline Heroicons/Feather SVGs. Brand marks from `assets/brands/`. Collapse duplicate `IconType` entries (back/arrowBack, check/checkmark); vertical `ic_more` everywhere; skipping shows `ic_reading_off`; nav, like and shelf use the `_outlined` pair when unselected; remove icons no longer in the registry. Web drops the Material Symbols font.
 - **Frontend color roles (2026-11-20)** — accent/status roles still read Tailwind statics; `bg-raised` doesn't map to the DS `bar` role in light (modal, top bar, bottom nav).
 
 ## Working with this system
@@ -127,7 +131,6 @@ Release from `main` after the feature PR is merged, so the tag points at the mer
 ## Open items (from README)
 
 - `Web-TBD` Figma page is intentionally empty — no web spec.
-- **Icons:** Canonical icon set is Material Symbols (weight 600, Grade 0, 24px SVG). Drop exports into `assets/icons/`.
 - EB Garamond and IBM Plex Sans are loaded from the Google Fonts CDN — no local `.ttf` bundle.
 - **Loading state:** full-page/section loading uses the Breathe·Tidal spinner (`assets/spinner-kluvs.svg`). Button loading state still uses appended "…" to the label (e.g. "Saving…") — the spinner is too large for inline button use.
 - **Button text on primary:** canonical value is white `#FFFFFF` (`color.brand.on-primary`). Mobile experiment using `colorScheme.background` (adaptive near-black on dark) was evaluated — white retained for consistency and because both approaches fail AA on light surfaces equally.

@@ -72,7 +72,7 @@ Supports the same keyboard-action callback as `InputField` for submitting a form
 
 - **Placement:** trailing icon inside the field, vertically centered; the touch target is at
   least 48dp / 44pt even though the glyph is 24px.
-- **Icons:** `icon-visibility.svg` (eye open) and `icon-visibility-off.svg` (eye struck through),
+- **Icons:** `ic_visibility.svg` (eye open) and `ic_visibility_off.svg` (eye struck through),
   Material Symbols, weight 600, filled.
 - **Icon shows the action, not the state:** while the password is masked the toggle shows
   `visibility` ("tap to show"); while revealed it shows `visibility-off` ("tap to hide").

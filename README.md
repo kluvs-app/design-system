@@ -121,17 +121,7 @@ Square-ish, **12-px radius**, **no border on dark** / 1-px stroke on light if ne
 
 ## Iconography
 
-**Canonical source: [Material Symbols](https://fonts.google.com/icons) (Google Fonts)**
-
-| Parameter | Value |
-|---|---|
-| Weight | 600 |
-| Grade | 0 |
-| Optical Size | 24px |
-| Base size | 24px |
-| File type | SVG |
-| State — unselected | Unfilled |
-| State — selected | Filled |
+**Canonical source: [Material Symbols](https://fonts.google.com/icons) (Google Fonts)**, at the settings in `tokens.json` → `iconography`. The registry, naming, fill rule and export script are in [`docs/icons.md`](docs/icons.md).
 
 **Glyph use beyond icons:**
 - Status-bar mocks use unicode dots and a triangle: `●  ▲  80%`. Treat these as decorative, not as an icon system.
@@ -152,15 +142,9 @@ Square-ish, **12-px radius**, **no border on dark** / 1-px stroke on light if ne
 - `role-badge-owner.svg` — mustard badge dot (`#C9900A`). Usable as graphical indicator on both surfaces.
 - `role-badge-admin.svg` — teal badge dot (`#006781`).
 
-*OAuth providers:*
-- `provider-discord.svg`, `provider-google.svg`, `provider-apple.svg` — official-style provider glyphs sized for social buttons.
+*Icons:* `assets/icons/ic_<name>.svg`, every one listed in [`docs/icons.md`](docs/icons.md).
 
-*Icons (Material Symbols exports, 24px SVG):*
-- `icon-arrow-back.svg`, `icon-book.svg`, `icon-check.svg`, `icon-crown.svg`, `icon-diamond.svg`
-- `icon-email.svg`, `icon-gem.svg`, `icon-help.svg`, `icon-hexagon.svg`, `icon-hive.svg`
-- `icon-honeycomb.svg`, `icon-info.svg`, `icon-location.svg`, `icon-logout.svg`, `icon-password.svg`
-- `icon-person.svg`, `icon-settings.svg`, `icon-shield.svg`, `icon-unfold.svg`, `icon-visibility.svg`, `icon-visibility-off.svg`
-- `icon-more-vert.svg`, `icon-close.svg`, `icon-chevron-right.svg`, `icon-schedule.svg`, `icon-lock.svg`
+*Brand marks of other companies* (Discord, Google, Apple, GitHub, Instagram, X, TikTok): `assets/brands/brand_<name>.svg`, listed in [`docs/icons.md`](docs/icons.md) § Brand marks.
 
 ## Accessibility
 

@@ -1460,8 +1460,10 @@
                 <div class="section-eyebrow">Foundations</div>
                 <h2 class="section-title">Iconography</h2>
                 <p class="section-desc">
-                    Material Symbols is the canonical icon system. Drop exports
-                    into assets/icons/ when building production screens.
+                    Every icon is a Material Symbols export, registered in
+                    docs/icons.md and written to assets/icons/ by
+                    scripts/export-icons.py. Logos of other companies live in
+                    assets/brands/.
                 </p>
 
                 <div class="card">
@@ -1506,108 +1508,18 @@
                             <div class="spec-key">Selected</div>
                             <div class="spec-val">Filled</div>
                         </div>
+                        <div>
+                            <div class="spec-key">Static</div>
+                            <div class="spec-val">Filled</div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-label">Shipped Icons (assets/)</div>
-                    <div class="icon-grid">
-                        <div class="icon-item">
-                            <img src="assets/icon-arrow-back.svg" alt="" /><span
-                                >arrow-back</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-book.svg" alt="" /><span
-                                >book</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-check.svg" alt="" /><span
-                                >check</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-crown.svg" alt="" /><span
-                                >crown</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-diamond.svg" alt="" /><span
-                                >diamond</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-email.svg" alt="" /><span
-                                >email</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-gem.svg" alt="" /><span
-                                >gem</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-help.svg" alt="" /><span
-                                >help</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-hexagon.svg" alt="" /><span
-                                >hexagon</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-hive.svg" alt="" /><span
-                                >hive</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-honeycomb.svg" alt="" /><span
-                                >honeycomb</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-info.svg" alt="" /><span
-                                >info</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-location.svg" alt="" /><span
-                                >location</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-logout.svg" alt="" /><span
-                                >logout</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-password.svg" alt="" /><span
-                                >password</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-person.svg" alt="" /><span
-                                >person</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-settings.svg" alt="" /><span
-                                >settings</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-shield.svg" alt="" /><span
-                                >shield</span
-                            >
-                        </div>
-                        <div class="icon-item">
-                            <img src="assets/icon-unfold.svg" alt="" /><span
-                                >unfold</span
-                            >
-                        </div>
-                    </div>
+                <div class="comp-group">
+                    <div
+                        class="preview-embed"
+                        data-preview="components-icons"
+                    ></div>
                 </div>
 
                 <div class="card">
@@ -1687,7 +1599,7 @@
                             "
                         >
                             <img
-                                src="assets/provider-discord.svg"
+                                src="assets/brands/brand_discord.svg"
                                 style="height: 22px"
                                 alt="Discord"
                             />
@@ -1705,7 +1617,7 @@
                             style="gap: 10px; flex-direction: column"
                         >
                             <img
-                                src="assets/provider-google.svg"
+                                src="assets/brands/brand_google.svg"
                                 style="height: 22px"
                                 alt="Google"
                             />
@@ -1727,7 +1639,7 @@
                             "
                         >
                             <img
-                                src="assets/provider-apple.svg"
+                                src="assets/brands/brand_apple.svg"
                                 style="height: 22px"
                                 alt="Apple"
                             />

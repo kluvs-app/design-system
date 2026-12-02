@@ -11,7 +11,7 @@ Load these files in order — stop when you have enough context for the task:
 1. `README.md` — brand overview, content voice, visual foundations, iconography rules, typography tier system. Always read this first.
 2. `tokens.json` — every token as structured data with values, types, and usage descriptions (contrast notes, dark-surface constraints, tier mappings). **Read this for all client repo work** (mobile or web) — it is faster to parse than the CSS and includes the reasoning behind each value.
 3. `colors_and_type.css` — tokens as CSS custom properties + utility classes. **Only needed when producing a web HTML artifact** that will link or import this file directly. Skip if working in a native (Kotlin / Swift) context.
-4. `assets/` — brand marks, role badges, OAuth glyphs, icon SVGs, and the Breathe·Tidal loading spinner (`spinner-kluvs.svg`). Reference by relative path; do not inline or re-encode SVG content.
+4. `assets/` — Kluvs brand marks, role badges, icon SVGs (`assets/icons/`), other companies' brand marks (`assets/brands/`), and the Breathe·Tidal loading spinner (`spinner-kluvs.svg`). Reference by relative path; do not inline or re-encode SVG content.
 4a. `docs/` — per-component integration guides. Read the relevant guide when implementing that component:
   - `docs/spinner-kluvs.md` — loading state (web, Android, iOS copy-paste snippets)
   - `docs/modal.md` — dialog/modal/sheet anatomy, tokens, behavior rules, and platform notes; includes an applied sheet-vs-dialog decision table for the Clubs/Books/Me action set
@@ -24,6 +24,7 @@ Load these files in order — stop when you have enough context for the task:
   - `docs/inputs.md` — form field anatomy and states, including PasswordField and InputField keyboard actions
   - `docs/dropdowns.md` — pill-trigger + popover option list value selector
   - `docs/switch.md` — on/off setting switch, drawn to spec on every platform (not the system switch)
+  - `docs/icons.md` — the icon registry (every `ic_<name>` and its Material Symbols source), naming, fill rule, brand marks, and the export script — read before adding or drawing any icon
   - `docs/screens/` — screen-level composition (which parts go where, per platform and phase); read the screen's doc before building that screen. Today: `discussion.md`
   - `docs/attendance.md` — attendance card, roster (sheet/dialog), and the web attendance column
   - `docs/posts.md` — Board feed parts: Post, Spoiler cover, Ready entry, Composer (sheet on mobile, inline on web)
