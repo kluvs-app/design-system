@@ -15,6 +15,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+## [2.14.0] — 2026-12-02
+
 ### Changed — Icons
 
 - New `docs/icons.md`: the single registry of every Kluvs icon. It maps each Kluvs name to its Material Symbols source, fill and use, and holds the naming, fill and right-to-left rules. `tokens.json` → `iconography` keeps the export settings and gains `state-static`.
