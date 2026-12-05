@@ -5,7 +5,7 @@
 html, body { margin: 0; padding: 0; background: transparent; font-family: var(--kluvs-font-sans); -webkit-font-smoothing: antialiased; }
 .canvas { display: flex; gap: 32px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
 .card { background: var(--kluvs-warm-dark-card); border: 1px solid var(--kluvs-warm-dark-card-2); border-radius: 12px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; }
-[data-surface="light"] .card { background: var(--kluvs-surface-light-raised); border-color: var(--kluvs-divider-light); box-shadow: var(--kluvs-shadow-card); }
+[data-surface="light"] .card, .card[data-surface="light"] { background: var(--kluvs-surface-light-raised); border-color: var(--kluvs-divider-light); box-shadow: var(--kluvs-shadow-card); }
 
 .size-label { font: 600 10px/1 var(--kluvs-font-sans); color: var(--kluvs-warm-fg-placeholder); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; text-align: center; }
 [data-surface="light"] .size-label { color: var(--kluvs-content-light-secondary); }
@@ -14,6 +14,9 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
 .hue-dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.05); }
 [data-surface="light"] .hue-dot { border-color: rgba(0,0,0,0.05); }
 
+.fill-row { width: 350px; }
+.fill-note { font: 400 12px/16px var(--kluvs-font-sans); color: var(--kluvs-warm-fg-tertiary); text-align: center; margin-top: 8px; }
+[data-surface="light"] .fill-note { color: var(--kluvs-content-light-tertiary); }
 .divider { height: 1px; background: var(--kluvs-warm-dark-card-2); width: 100%; }
 [data-surface="light"] .divider { background: var(--kluvs-divider-light); }
 </style></head>
@@ -23,7 +26,7 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
       <div style="display:flex;gap:32px;align-items:flex-end">
         <div><div class="size-label">sm · 20px</div><div class="kluvs-avatar kluvs-avatar--hue-0" style="width:20px;height:20px;font-size:8px;">JD</div></div>
         <div><div class="size-label">md · 24px</div><div class="kluvs-avatar kluvs-avatar--hue-1" style="width:24px;height:24px;font-size:10px;">KM</div></div>
-        <div><div class="size-label">lg · 40px</div><div class="kluvs-avatar kluvs-avatar--hue-2" style="width:40px;height:40px;font-size:12px;">RP</div></div>
+        <div><div class="size-label">lg · 40px</div><div class="kluvs-avatar kluvs-avatar--hue-2" style="width:40px;height:40px;font-size:16px;">RP</div></div>
         <div><div class="size-label">xl · 88px</div><div class="kluvs-avatar kluvs-avatar--primary" style="width:88px;height:88px;font-size:35px;">Me</div></div>
       </div>
       <div class="divider"></div>
@@ -58,4 +61,29 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
       </div>
     </div>
 
-</div></body></html>
+    <div class="card">
+      <div class="size-label" style="text-align:left">Avatar Stack · Fill mode · dark</div>
+      <div><div class="fill-row kluvs-avatar-stack kluvs-avatar-stack--fill" data-total="6"></div><div class="fill-note">6 members · all fit, no chip</div></div>
+      <div><div class="fill-row kluvs-avatar-stack kluvs-avatar-stack--fill" data-total="1"></div><div class="fill-note">1 member</div></div>
+      <div><div class="fill-row kluvs-avatar-stack kluvs-avatar-stack--fill" data-total="42"></div><div class="fill-note">42 members · 350 wide = 10 slots: 9 avatars + "+33"</div></div>
+    </div>
+
+    <div class="card" data-surface="light">
+      <div class="size-label" style="text-align:left">Avatar Stack · Fill mode · light</div>
+      <div><div class="fill-row kluvs-avatar-stack kluvs-avatar-stack--fill" data-total="6"></div><div class="fill-note">6 members · all fit, no chip</div></div>
+      <div><div class="fill-row kluvs-avatar-stack kluvs-avatar-stack--fill" data-total="1"></div><div class="fill-note">1 member</div></div>
+      <div><div class="fill-row kluvs-avatar-stack kluvs-avatar-stack--fill" data-total="42"></div><div class="fill-note">42 members · 350 wide = 10 slots: 9 avatars + "+33"</div></div>
+    </div>
+
+</div>
+<script>
+  // Fill mode: slots = floor((width - 40) / 32) + 1 (component.avatar-stack.fill.slots)
+  const INITIALS = ['MR','DO','AK','LS','JT','EB','NP','CW','HV','RG'];
+  document.querySelectorAll('.kluvs-avatar-stack--fill').forEach(el => {
+    const total = +el.dataset.total, slots = Math.floor((el.clientWidth - 40) / 32) + 1;
+    const shown = total <= slots ? total : slots - 1;
+    for (let i = 0; i < shown; i++) { const a = document.createElement('div'); a.className = 'kluvs-avatar kluvs-avatar--hue-' + ((i * 5) % 12); a.textContent = INITIALS[i % INITIALS.length]; el.appendChild(a); }
+    if (shown < total) { const m = document.createElement('div'); m.className = 'kluvs-avatar-stack__overflow'; m.textContent = '+' + (total - shown); el.appendChild(m); }
+  });
+</script>
+</body></html>

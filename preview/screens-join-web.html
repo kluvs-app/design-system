@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Join screen — web mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
+  .page{box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:24px}
+  .page-head h1{font:500 24px/30px var(--kluvs-font-serif);margin:0 0 4px}
+  .page-head p{margin:0;font-size:13px;color:#666;max-width:900px;line-height:1.5}
+  .label{font-size:11px;font-weight:600;color:#666;letter-spacing:.04em;text-transform:uppercase}
+  .notes{font-size:12px;line-height:1.55;color:#444;margin:0;padding-left:18px;max-width:1100px}
+  .notes li{margin-bottom:6px}
+  .notes b{color:#1A1A1A}
+  .block{display:flex;flex-direction:column;gap:12px}
+
+  .browser{--bg:var(--kluvs-warm-dark-base);--card:var(--kluvs-warm-dark-card);--div:var(--kluvs-warm-dark-card-2);
+           --fg:var(--kluvs-content-dark-primary);--fg2:var(--kluvs-content-dark-secondary);--muted:var(--kluvs-warm-fg-tertiary);--ph:var(--kluvs-warm-fg-placeholder);--lv:var(--kluvs-warm-fg-primary)}
+  .browser[data-surface="light"]{--bg:var(--kluvs-surface-light);--card:var(--kluvs-surface-light-raised);--div:var(--kluvs-divider-light);
+           --fg:var(--kluvs-content-light-primary);--fg2:var(--kluvs-content-light-secondary);--muted:var(--kluvs-content-light-tertiary);--ph:var(--kluvs-content-light-placeholder);--lv:var(--kluvs-warm-dark-base)}
+  .browser{width:1440px;border-radius:14px;overflow:hidden;border:1px solid #D9D2C7;background:var(--bg);color:var(--fg)}
+  .chrome{height:36px;background:#E9E4DC;display:flex;align-items:center;gap:8px;padding:0 14px}
+  .chrome i{width:11px;height:11px;border-radius:50%;background:#CFC6B8;display:block}
+  .chrome .url{margin-left:16px;flex:0 0 520px;height:22px;border-radius:6px;background:#F6F2EC;font:400 12px/22px var(--kluvs-font-sans);color:#7A6C5E;padding:0 10px}
+  .viewport{height:900px;display:flex;flex-direction:column}
+  .site-h{height:64px;display:flex;align-items:center;padding:0 40px;border-bottom:1px solid var(--div)}
+  .site-h img{height:28px}
+  .site-f{height:56px;display:flex;align-items:center;justify-content:center;font:400 var(--kluvs-fine-print-size)/1 var(--kluvs-font-sans);color:var(--ph)}
+  main{flex:1;display:flex;align-items:center;justify-content:center}
+
+  .ic{display:inline-block;flex-shrink:0;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .ic.s16{width:16px;height:16px}.ic.s18{width:18px;height:18px}
+
+  .invite-card{box-sizing:border-box;width:520px;padding:40px;border-radius:var(--kluvs-radius-lg);background:var(--card);border:1px solid var(--div);text-align:center}
+  [data-surface="light"] .invite-card{box-shadow:var(--kluvs-shadow-card)}
+  .invite-card .kluvs-eyebrow{color:var(--muted)}
+  .club-name{font:500 var(--kluvs-headline-l-size)/var(--kluvs-headline-l-line) var(--kluvs-font-serif);margin:8px 0 0}
+  .roll{margin-top:28px;display:flex;justify-content:center}
+  .count{margin-top:12px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--muted)}
+  .roll-row{display:flex}
+  .roll-row > *{position:relative;flex-shrink:0;width:40px;height:40px;font-size:16px}
+  .roll-row > *:not(:first-child){margin-left:-8px;-webkit-mask:radial-gradient(circle at -12px 50%, transparent 21px, #000 21.5px);mask:radial-gradient(circle at -12px 50%, transparent 21px, #000 21.5px)}
+  .roll-more{display:flex;align-items:center;justify-content:center;border-radius:var(--kluvs-radius-pill);background:var(--div);color:var(--lv);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+
+  .reading{margin-top:28px;padding-top:24px;border-top:1px solid var(--div);display:flex;gap:16px;text-align:left;align-items:flex-start}
+  .reading .info{flex:1;min-width:0}
+  .reading .title{font:italic 500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif);margin:6px 0 2px}
+  .reading .author{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .reading .next{margin-top:12px;display:flex;gap:8px;align-items:center;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .reading .next b{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);color:var(--fg)}
+  .fake-cover{background:#2F4A44;display:flex;align-items:flex-end;padding:6px;box-sizing:border-box}
+  .fake-cover span{font:italic 500 9px/11px var(--kluvs-font-serif);color:#EFE6D2;text-align:left}
+
+  .actions{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+  .btn{height:40px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:var(--kluvs-radius-btn);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+  .btn-discord{background:var(--kluvs-discord);color:#fff}
+  .btn-google{background:var(--kluvs-google-bg);color:var(--kluvs-google-text);border:1px solid var(--kluvs-google-stroke)}
+  .btn-primary{background:var(--kluvs-primary);color:var(--kluvs-on-primary)}
+  .btn-primary.focus{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--kluvs-primary)}
+  .fine{margin-top:16px;font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);color:var(--muted)}
+</style></head>
+<body><div class="page">
+
+<div class="page-head">
+  <h1>Join screen · web mock v1</h1>
+  <p>Web has no code field: the page is only reached from an invite link (<code>/join/:token</code>), on the public site with its own header and footer. So it starts straight at the invitation. The club, its members and its current read sit in one card; what's under them depends on whether the visitor is signed in. Mobile is in <a href="screens-join.html">screens-join.html</a>.</p>
+</div>
+
+<!-- ═════════════ W1 · signed out, dark ═════════════ -->
+<div class="block">
+  <div class="label">W1 · Signed out · dark</div>
+  <div class="browser">
+    <div class="chrome"><i></i><i></i><i></i><div class="url">kluvs.com/join/152b059d-822b-4450-b402-9b798f6c7652</div></div>
+    <div class="viewport">
+      <div class="site-h"><img src="../assets/kluvs-lockup-light.svg" alt="Kluvs"/></div>
+      <main>
+        <div class="invite-card">
+          <span class="kluvs-eyebrow">You're invited to</span>
+          <h1 class="club-name">Book Lovers</h1>
+          <div class="roll" data-members="6" data-width="440"></div>
+          <div class="count">6 members · since 2024</div>
+          <div class="reading">
+            <div class="kluvs-book-cover kluvs-book-cover--sm fake-cover"><span>The Remains of the Day</span></div>
+            <div class="info">
+              <span class="kluvs-eyebrow">Now reading</span>
+              <div class="title">The Remains of the Day</div>
+              <div class="author">Kazuo Ishiguro</div>
+              <div class="next"><span class="ic s16" style="--i:url(../assets/icons/ic_schedule.svg)"></span><span><b>Thu, Dec 10 at 7:00 PM</b> · next discussion, in 5 days</span></div>
+            </div>
+          </div>
+          <div class="actions">
+            <div class="btn btn-discord"><span class="ic s18" style="--i:url(../assets/brands/brand_discord.svg)"></span>Continue with Discord</div>
+            <div class="btn btn-google"><img src="../assets/brands/brand_google.svg" width="18" height="18" alt=""/>Continue with Google</div>
+          </div>
+          <div class="fine">Sign in and you'll join Book Lovers right away.</div>
+        </div>
+      </main>
+      <div class="site-f">© 2026 Kluvs</div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>Same parts as mobile, set in one card:</b> eyebrow, club name (Headline L on web), member roll, count line, then the current read under a hairline. The card is 520 wide, so the roll has 13 slots (twice what most clubs need today).</li>
+    <li><b>Eyebrow goes neutral</b> (today it's copper). Copper stays off this page when signed out: the sign-in buttons are the actions, and they carry their brand fills.</li>
+    <li><b>Sign-in joins in one go</b>, as today: OAuth returns to <code>/join/:token</code> and the join runs. The fine print now says so instead of "You'll be asked to sign in".</li>
+    <li>Below 600 wide the card drops its border and fills the width (24 side padding); nothing else changes.</li>
+  </ul>
+</div>
+
+<!-- ═════════════ W2 · signed in, light ═════════════ -->
+<div class="block">
+  <div class="label">W2 · Signed in · light · keyboard focus on Join</div>
+  <div class="browser" data-surface="light">
+    <div class="chrome"><i></i><i></i><i></i><div class="url">kluvs.com/join/152b059d-822b-4450-b402-9b798f6c7652</div></div>
+    <div class="viewport">
+      <div class="site-h"><img src="../assets/kluvs-lockup-dark.svg" alt="Kluvs"/></div>
+      <main>
+        <div class="invite-card">
+          <span class="kluvs-eyebrow">You're invited to</span>
+          <h1 class="club-name">The Long Winter Reading Society</h1>
+          <div class="roll" data-members="42" data-width="440"></div>
+          <div class="count">42 members · since 2023</div>
+          <div class="reading">
+            <div class="kluvs-book-cover kluvs-book-cover--sm kluvs-no-cover" role="img" aria-label="No cover"></div>
+            <div class="info">
+              <span class="kluvs-eyebrow">Now reading</span>
+              <div class="title">Middlemarch</div>
+              <div class="author">George Eliot</div>
+              <div class="next"><span class="ic s16" style="--i:url(../assets/icons/ic_schedule.svg)"></span><span><b>Tomorrow at 6:30 PM</b> · next discussion</span></div>
+            </div>
+          </div>
+          <div class="actions">
+            <div class="btn btn-primary focus">Join</div>
+          </div>
+        </div>
+      </main>
+      <div class="site-f">© 2026 Kluvs</div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>Signed in:</b> one copper "Join" replaces the sign-in buttons; same label as mobile.</li>
+    <li><b>Keyboard:</b> Join takes focus when the preview loads, so Enter joins. Focus ring is the standard 2px copper with a gap.</li>
+    <li><b>Already a member:</b> skip this page and go to the club, as today.</li>
+    <li>Long name wraps, centered. Full roll: 12 circles and "+30". No-cover woodcut on light.</li>
+  </ul>
+</div>
+
+</div>
+<script>
+  const INITIALS = ['MR','DO','AK','LS','JT','EB','NP','CW','HV','RG','SF','TM','OY','KB','PL','GZ','VA','IN','UE','BC'];
+  document.querySelectorAll('.roll').forEach(el => {
+    const total = +el.dataset.members, width = +el.dataset.width;
+    const slots = Math.floor((width - 40) / 32) + 1, fits = total <= slots, shown = fits ? total : slots - 1;
+    const row = document.createElement('div'); row.className = 'roll-row';
+    for (let i = 0; i < shown; i++) { const a = document.createElement('div'); a.className = 'kluvs-avatar kluvs-avatar--hue-' + ((i * 5) % 12); a.textContent = INITIALS[i % INITIALS.length]; row.appendChild(a); }
+    if (!fits) { const m = document.createElement('div'); m.className = 'roll-more'; m.textContent = '+' + (total - shown); row.appendChild(m); }
+    el.appendChild(row);
+  });
+</script>
+</body></html>

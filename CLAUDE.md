@@ -32,7 +32,7 @@ A **static design system** for Kluvs — a dark-themed book-club mobile app. No 
 | `docs/navigation.md` | App shell navigation — TopBar, Tabs, and BottomNav. |
 | `docs/states.md` | Functional states — Loading, Error, Empty State, and Progress. |
 | `docs/switch.md` | On/off setting switch — sizes, color roles per state, row layout. |
-| `docs/screens/` | Screen-level composition specs (layout, per-platform and per-phase arrangement, states). Link to component docs; restate no values. Today: `discussion.md`. |
+| `docs/screens/` | Screen-level composition specs (layout, per-platform and per-phase arrangement, states). Link to component docs; restate no values. Today: `discussion.md`, `join.md`. |
 | `docs/attendance.md` | Attendance — card, roster sheet/dialog, web column limits. |
 | `docs/posts.md` | Board feed — Post, Spoiler cover, Ready entry, Composer, feed order. |
 | `docs/spinner-kluvs.md` | Spinner integration guide — web, Android, and iOS with snippets. |
@@ -88,6 +88,7 @@ These are confirmed design system decisions that have not yet been applied to `k
 - **Board drafts and motion (2026-12-01)** — Mobile and web: drop the "Discard this post?" dialog; closing a new post keeps an in-memory draft (text + spoiler switch) shown on the trigger; the composer's text button is "Close"; feed entries added or removed by the reader animate (`docs/posts.md` § Composer, § Feed).
 - **Icons (2026-12-02)** — Mobile and web: every icon comes from `assets/icons/ic_<name>.svg` per `docs/icons.md`, under the same name; no system sets (Compose `Icons.*`, SF Symbols), no icon font, no inline Heroicons/Feather SVGs. Brand marks from `assets/brands/`. Collapse duplicate `IconType` entries (back/arrowBack, check/checkmark); vertical `ic_more` everywhere; skipping shows `ic_reading_off`; the offline banner gains a leading `ic_offline`; nav, like and shelf use the `_outlined` pair when unselected; remove icons no longer in the registry. Web drops the Material Symbols font.
 - **Book Cover (2026-12-04)** — Mobile and web: the Read Ribbon becomes the Corner (`assets/book-cover-corner.svg`, top-right, sized by `component.book-cover.corner`, mark in the `background` role), shown only on books read or being read with Kluvs; the hive placeholder and its "No cover" label become the `no-cover` PNGs (`no-cover-dark.png` / `no-cover-light.png`, by surface), also while a cover loads (`docs/book-cover.md`).
+- **Join screen (2026-12-05)** — Mobile and web: the invite preview per `docs/screens/join.md` (member row in Avatar Stack fill mode, count and "since" line, Now reading card, next discussion; states). Mobile drops the Preview button (a valid code loads the preview), collapses the code to a line, centers the loading spinner, and keeps the Join label plain "Join". Web: neutral eyebrow (not copper), the new card layout, Join focused when signed in. Needs the `ClubPreview` fields from KT-389.
 - **Frontend color roles (2026-11-20)** — accent/status roles still read Tailwind statics; `bg-raised` doesn't map to the DS `bar` role in light (modal, top bar, bottom nav).
 
 ## Working with this system

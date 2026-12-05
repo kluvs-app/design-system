@@ -1,0 +1,264 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Join screen — states mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
+  .page{box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:24px}
+  .page-head h1{font:500 24px/30px var(--kluvs-font-serif);margin:0 0 4px}
+  .page-head p{margin:0;font-size:13px;color:#666;max-width:820px;line-height:1.5}
+  .row{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}
+  .col{width:390px;display:flex;flex-direction:column;gap:12px}
+  .label{font-size:11px;font-weight:600;color:#666;letter-spacing:.04em;text-transform:uppercase}
+  .notes{font-size:12px;line-height:1.55;color:#444;margin:0;padding-left:18px}
+  .notes li{margin-bottom:6px}
+  .notes b{color:#1A1A1A}
+
+  .phone{--bg:var(--kluvs-warm-dark-base);--card:var(--kluvs-warm-dark-card);--div:var(--kluvs-warm-dark-card-2);--bar:var(--kluvs-warm-dark-bar);
+         --fg:var(--kluvs-content-dark-primary);--fg2:var(--kluvs-content-dark-secondary);--muted:var(--kluvs-warm-fg-tertiary);--ph:var(--kluvs-warm-fg-placeholder);--lv:var(--kluvs-warm-fg-primary)}
+  .phone[data-surface="light"]{--bg:var(--kluvs-surface-light);--card:var(--kluvs-surface-light-raised);--div:var(--kluvs-divider-light);--bar:var(--kluvs-surface-light-bar);
+         --fg:var(--kluvs-content-light-primary);--fg2:var(--kluvs-content-light-secondary);--muted:var(--kluvs-content-light-tertiary);--ph:var(--kluvs-content-light-placeholder);--lv:var(--kluvs-warm-dark-base)}
+  .phone{position:relative;width:390px;height:844px;border-radius:28px;overflow:hidden;background:var(--bg);color:var(--fg);border:1px solid var(--bar);display:flex;flex-direction:column}
+  .phone[data-surface="light"]{border-color:#E0D8CB}
+  .status{height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:500 13px/1 var(--kluvs-font-sans);color:var(--lv)}
+  .ic{display:inline-block;flex-shrink:0;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .ic.s16{width:16px;height:16px}
+  .appbar{height:56px;flex-shrink:0;display:flex;align-items:center;padding:0 4px 0 8px;gap:4px}
+  .iconbtn{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--lv)}
+  .appbar .kluvs-eyebrow{flex:1;color:var(--muted)}
+  .body{flex:1;display:flex;flex-direction:column;padding:0 20px;min-height:0}
+  .foot{flex-shrink:0;padding:12px 20px 34px}
+
+  .codeline{display:flex;align-items:center;gap:8px;margin-top:4px;padding-left:2px;height:40px;color:var(--muted)}
+  .codeline .code{flex:1;font:400 var(--kluvs-mono-size)/1 var(--kluvs-font-mono);color:var(--fg2)}
+  .codeline .change{font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--lv);padding:0 4px}
+
+  .stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:48px}
+  .invite{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .invite .kluvs-eyebrow{color:var(--muted)}
+  .club-name{font:500 var(--kluvs-headline-m-size)/var(--kluvs-headline-m-line) var(--kluvs-font-serif);margin:8px 0 0}
+  .roll{margin-top:24px;display:flex;justify-content:center}
+  .count{margin-top:12px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--muted)}
+  .roll-row{display:flex}
+  .roll-row > *{position:relative;flex-shrink:0;width:40px;height:40px;font-size:16px}
+  .roll-row > *:not(:first-child){margin-left:-8px;-webkit-mask:radial-gradient(circle at -12px 50%, transparent 21px, #000 21.5px);mask:radial-gradient(circle at -12px 50%, transparent 21px, #000 21.5px)}
+
+  .card{background:var(--card);border-radius:var(--kluvs-radius-card)}
+  .phone[data-surface="light"] .card{border:1px solid var(--div);box-shadow:var(--kluvs-shadow-card)}
+  .reading{margin-top:32px;padding:16px;display:flex;gap:16px;text-align:left}
+  .reading .info{flex:1;min-width:0;display:flex;flex-direction:column}
+  .reading .kluvs-eyebrow{color:var(--muted)}
+  .reading .title{font:italic 500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif);margin:6px 0 2px}
+  .reading .author{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .reading .next{margin-top:auto;padding-top:12px;border-top:1px solid var(--div);display:flex;gap:8px;align-items:flex-start}
+  .reading .next .ic{color:var(--muted);margin-top:1px}
+  .reading .next .when{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans)}
+  .reading .next .rel{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .between{margin-top:32px;padding:20px 16px;text-align:center}
+  .between .t{font:italic 500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif)}
+  .between .s{margin-top:4px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .phone .fake-cover{background:#2F4A44;display:flex;align-items:flex-end;padding:8px;box-sizing:border-box}
+  .fake-cover span{font:italic 500 11px/13px var(--kluvs-font-serif);color:#EFE6D2}
+
+  .state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12px 48px}
+  .illo{width:160px;height:160px}
+  .big{width:240px;height:240px}
+  .state h3{font:italic 500 var(--kluvs-title-l-size)/var(--kluvs-title-l-line) var(--kluvs-font-serif);margin:16px 0 0;color:var(--lv)}
+  .state p{font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);color:var(--muted);max-width:280px;margin:8px 0 0}
+
+  .btn{width:100%;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--kluvs-radius-btn);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+  .btn-primary{background:var(--kluvs-primary);color:var(--kluvs-on-primary)}
+  .btn-primary.off{background:var(--div);color:var(--ph)}
+  .btn-secondary{border:1px solid var(--div);color:var(--fg)}
+  .btn-inline{width:auto;padding:0 24px;margin-top:20px}
+</style></head>
+<body><div class="page">
+
+<div class="page-head">
+  <h1>Join screen · states · mock v1</h1>
+  <p>Mobile. Each preview field can be missing; nothing in the invitation is replaced by a placeholder except the current read, which gets a line of its own so a quiet club doesn't look empty. Main flow: <a href="screens-join.html">screens-join.html</a>.</p>
+</div>
+
+<div class="row">
+
+<!-- S1 · between books -->
+<div class="col">
+  <div class="label">S1 · No active session</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar"><span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span><span class="kluvs-eyebrow">Join a Club</span></div>
+    <div class="body">
+      <div class="codeline"><span class="ic s16" style="--i:url(../assets/icons/ic_link.svg)"></span><span class="code">152b059d…6c7652</span><span class="change">Change</span></div>
+      <div class="stage">
+        <div class="invite">
+          <span class="kluvs-eyebrow">You're invited to</span>
+          <h2 class="club-name">Book Lovers</h2>
+          <div class="roll" data-members="5"></div>
+          <div class="count">5 members · since 2024</div>
+        </div>
+        <div class="card between">
+          <div class="t">Between books</div>
+          <div class="s">They're picking what to read next.</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><div class="btn btn-primary">Join</div></div>
+  </div>
+  <ul class="notes">
+    <li><code>current_book</code> is null: the card stays, with one line in Title M italic and a Caption under it. No cover slot, no woodcut (it's not an empty screen).</li>
+    <li>No book means no session, so there's no next discussion either.</li>
+  </ul>
+</div>
+
+<!-- S2 · no upcoming discussion -->
+<div class="col">
+  <div class="label">S2 · Reading, no discussion scheduled</div>
+  <div class="phone" data-surface="light">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar"><span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span><span class="kluvs-eyebrow">Join a Club</span></div>
+    <div class="body">
+      <div class="codeline"><span class="ic s16" style="--i:url(../assets/icons/ic_link.svg)"></span><span class="code">152b059d…6c7652</span><span class="change">Change</span></div>
+      <div class="stage">
+        <div class="invite">
+          <span class="kluvs-eyebrow">You're invited to</span>
+          <h2 class="club-name">Book Lovers</h2>
+          <div class="roll" data-members="3"></div>
+          <div class="count">3 members · since 2025</div>
+        </div>
+        <div class="card reading">
+          <div class="kluvs-book-cover kluvs-book-cover--md fake-cover"><span>The Remains of the Day</span></div>
+          <div class="info">
+            <span class="kluvs-eyebrow">Now reading</span>
+            <div class="title">The Remains of the Day</div>
+            <div class="author">Kazuo Ishiguro</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><div class="btn btn-primary">Join</div></div>
+  </div>
+  <ul class="notes">
+    <li><code>next_discussion_at</code> is null (none scheduled, or all past): the divider and the discussion line go. No "Not scheduled yet" text.</li>
+    <li>Author null: that line goes too, and the title sits alone.</li>
+  </ul>
+</div>
+
+<!-- S3 · one member, no date -->
+<div class="col">
+  <div class="label">S3 · One member, no founding date</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar"><span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span><span class="kluvs-eyebrow">Join a Club</span></div>
+    <div class="body">
+      <div class="codeline"><span class="ic s16" style="--i:url(../assets/icons/ic_link.svg)"></span><span class="code">152b059d…6c7652</span><span class="change">Change</span></div>
+      <div class="stage">
+        <div class="invite">
+          <span class="kluvs-eyebrow">You're invited to</span>
+          <h2 class="club-name">Vacío</h2>
+          <div class="roll" data-members="1"></div>
+          <div class="count">1 member</div>
+        </div>
+        <div class="card between">
+          <div class="t">Between books</div>
+          <div class="s">They're picking what to read next.</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><div class="btn btn-primary">Join</div></div>
+  </div>
+  <ul class="notes">
+    <li>Singular "1 member". With neither <code>founded_date</code> nor <code>created_at</code>, "since" is left out.</li>
+    <li>A lone circle still reads as a person: that's the founder, and you'd be second. No special copy for it.</li>
+  </ul>
+</div>
+
+<!-- S4 · bad invite -->
+<div class="col">
+  <div class="label">S4 · Invite doesn't work (wrong or expired)</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar"><span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span><span class="kluvs-eyebrow">Join a Club</span></div>
+    <div class="body">
+      <div class="state">
+        <img class="big" src="../assets/illustrations/invite-invalid.png" alt=""/>
+        <h3>This invite doesn't open.</h3>
+        <p>It may have expired or been used up. Ask the club for a fresh link.</p>
+        <div class="btn btn-secondary btn-inline">Try another code</div>
+      </div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li>The backend answers 404 "Invalid or expired invite" for wrong, expired and used-up codes alike, so <b>one state covers all three</b> and the copy can't say which.</li>
+    <li>Full-screen state: <code>invite-invalid</code> at the full size (240). The cracked seal carries the accent.</li>
+    <li>No Join button at all. "Try another code" (Secondary) goes back to A with the field cleared; from a link it's the only way forward besides Back.</li>
+  </ul>
+</div>
+
+<!-- S5 · connection error -->
+<div class="col">
+  <div class="label">S5 · Preview couldn't load (no connection)</div>
+  <div class="phone" data-surface="light">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar"><span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span><span class="kluvs-eyebrow">Join a Club</span></div>
+    <div class="body">
+      <div class="codeline"><span class="ic s16" style="--i:url(../assets/icons/ic_link.svg)"></span><span class="code">152b059d…6c7652</span><span class="change">Change</span></div>
+      <div class="state">
+        <img class="illo" src="../assets/illustrations/connection-error.png" alt=""/>
+        <h3>Can't reach the club.</h3>
+        <p>Check your connection and try again.</p>
+        <div class="btn btn-secondary btn-inline">Retry</div>
+      </div>
+    </div>
+    <div class="foot"><div class="btn btn-primary off">Join</div></div>
+  </div>
+  <ul class="notes">
+    <li>Section error, in the place the invitation would fill: inline illustration size (160), Retry as the only action in the section. The code line and the disabled Join stay.</li>
+  </ul>
+</div>
+
+<!-- S6 · joining -->
+<div class="col">
+  <div class="label">S6 · Joining</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar"><span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span><span class="kluvs-eyebrow">Join a Club</span></div>
+    <div class="body">
+      <div class="codeline" style="opacity:.0"><span class="code">&nbsp;</span></div>
+      <div class="stage">
+        <div class="invite">
+          <span class="kluvs-eyebrow">You're invited to</span>
+          <h2 class="club-name">Book Lovers</h2>
+          <div class="roll" data-members="6"></div>
+          <div class="count">6 members · since 2024</div>
+        </div>
+        <div class="card reading">
+          <div class="kluvs-book-cover kluvs-book-cover--md fake-cover"><span>The Remains of the Day</span></div>
+          <div class="info">
+            <span class="kluvs-eyebrow">Now reading</span>
+            <div class="title">The Remains of the Day</div>
+            <div class="author">Kazuo Ishiguro</div>
+            <div class="next"><span class="ic s16" style="--i:url(../assets/icons/ic_schedule.svg)"></span><div><div class="when">Thu, Dec 10 at 7:00 PM</div><div class="rel">Next discussion · in 5 days</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><div class="btn btn-primary off">Joining…</div></div>
+  </div>
+  <ul class="notes">
+    <li>Button loading as everywhere: label gets "…", button disabled; "Change" hides so the code can't be swapped mid-join.</li>
+    <li>On success: straight into the club, with a "Welcome to Book Lovers" snackbar. Already a member: same, without the snackbar.</li>
+  </ul>
+</div>
+
+</div>
+</div>
+<script>
+  const INITIALS = ['MR','DO','AK','LS','JT','EB','NP','CW','HV','RG'];
+  document.querySelectorAll('.roll').forEach(el => {
+    const total = +el.dataset.members;
+    const row = document.createElement('div'); row.className = 'roll-row';
+    for (let i = 0; i < total; i++) { const a = document.createElement('div'); a.className = 'kluvs-avatar kluvs-avatar--hue-' + ((i * 5) % 12); a.textContent = INITIALS[i]; row.appendChild(a); }
+    el.appendChild(row);
+  });
+</script>
+</body></html>
