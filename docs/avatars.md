@@ -46,8 +46,38 @@ Overlapping row of avatars with a `+N` overflow chip, used for member previews.
 | Overlap | `component.avatar-stack.overlap` | `-8px` margin-left on all but first |
 | Stack order | `component.avatar-stack.stack-order` | first avatar on top, descending z-index thereafter |
 | Ring | `component.avatar-stack.ring` | 1px transparent cutout — each avatar is masked around the one above it, so the real background shows through. No colored stroke. |
-| Max shown | `component.avatar-stack.max-shown` | 3 |
-| Overflow chip | `component.avatar-stack.overflow-chip` | same size as `md` avatar, `+N` |
+| Max shown | `component.avatar-stack.max-shown` | 3 (compact stack; see Fill mode) |
+| Overflow chip | `component.avatar-stack.overflow-chip` | same size as the stack's avatars, `+N` |
+
+The overlap and the 1px ring are the same at every size.
+
+## Fill mode
+
+One row that shows as many avatars as fit its width. Use it where the point is a sense of how
+many people are in a club, not who they are (e.g. the Join screen's member row). Values are in
+`component.avatar-stack.fill`.
+
+- **Size:** `lg`, fixed. The avatars are never stretched or shrunk to fill the width.
+- **How many:** count the slots that fit (`fill.slots`). If everyone fits, show them all and no
+  chip. If not, show one fewer than the slots and end with `+N`, where N is the club's total
+  minus the avatars shown.
+- **The total comes from the member count**, not from the list of avatars: a preview list can be
+  capped shorter than the club.
+- **One row, centered.** It never wraps to a second row.
+- **Hues:** each member keeps their usual deterministic hue. The own-user copper is used only if
+  the viewer is in the row.
+
+```html
+<div class="kluvs-avatar-stack kluvs-avatar-stack--fill">
+  <div class="kluvs-avatar kluvs-avatar--hue-0">MR</div>
+  <div class="kluvs-avatar kluvs-avatar--hue-5">DO</div>
+  <!-- …as many as fit… -->
+  <div class="kluvs-avatar-stack__overflow">+33</div>
+</div>
+```
+
+On web, the number of slots depends on the container's width, so compute it when that width
+changes.
 
 ## Web
 

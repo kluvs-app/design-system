@@ -1,0 +1,302 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Join screen — mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
+  .page{box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:24px}
+  .page-head h1{font:500 24px/30px var(--kluvs-font-serif);margin:0 0 4px}
+  .page-head p{margin:0;font-size:13px;color:#666;max-width:820px;line-height:1.5}
+  .row{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}
+  .col{width:390px;display:flex;flex-direction:column;gap:12px}
+  .label{font-size:11px;font-weight:600;color:#666;letter-spacing:.04em;text-transform:uppercase}
+  .notes{font-size:12px;line-height:1.55;color:#444;margin:0;padding-left:18px}
+  .notes li{margin-bottom:6px}
+  .notes b{color:#1A1A1A}
+
+  /* ── surface roles (docs/colors.md), dark default, light via data-surface ── */
+  .phone{--bg:var(--kluvs-warm-dark-base);--card:var(--kluvs-warm-dark-card);--div:var(--kluvs-warm-dark-card-2);--bar:var(--kluvs-warm-dark-bar);
+         --fg:var(--kluvs-content-dark-primary);--fg2:var(--kluvs-content-dark-secondary);--muted:var(--kluvs-warm-fg-tertiary);--ph:var(--kluvs-warm-fg-placeholder);--lv:var(--kluvs-warm-fg-primary)}
+  .phone[data-surface="light"]{--bg:var(--kluvs-surface-light);--card:var(--kluvs-surface-light-raised);--div:var(--kluvs-divider-light);--bar:var(--kluvs-surface-light-bar);
+         --fg:var(--kluvs-content-light-primary);--fg2:var(--kluvs-content-light-secondary);--muted:var(--kluvs-content-light-tertiary);--ph:var(--kluvs-content-light-placeholder);--lv:var(--kluvs-warm-dark-base)}
+
+  .phone{position:relative;width:390px;height:844px;border-radius:28px;overflow:hidden;background:var(--bg);color:var(--fg);border:1px solid var(--bar);display:flex;flex-direction:column}
+  .phone[data-surface="light"]{border-color:#E0D8CB}
+  .status{height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:500 13px/1 var(--kluvs-font-sans);color:var(--lv)}
+
+  .ic{display:inline-block;flex-shrink:0;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .ic.s16{width:16px;height:16px}.ic.s18{width:18px;height:18px}
+
+  .appbar{height:56px;flex-shrink:0;display:flex;align-items:center;padding:0 4px 0 8px;gap:4px}
+  .iconbtn{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--lv)}
+  .appbar .kluvs-eyebrow{flex:1;color:var(--muted)}
+
+  .body{flex:1;display:flex;flex-direction:column;padding:0 20px;min-height:0}
+  .foot{flex-shrink:0;padding:12px 20px 34px}
+
+  /* ── input field (docs/inputs.md) ── */
+  .field{position:relative;margin-top:16px}
+  .field .box{box-sizing:border-box;height:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;padding:0 16px;border-radius:var(--kluvs-radius-input);border:1px solid var(--div);background:var(--card);font:400 var(--kluvs-body-l-size)/1 var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-l-tracking);color:var(--fg)}
+  .field .box.focus{border:2px solid var(--kluvs-primary);padding:0 15px}
+  .field .box .ph{color:var(--ph)}
+  .field .box .caret{display:inline-block;width:1.5px;height:20px;background:var(--kluvs-primary);margin-left:1px}
+  .field .lbl{position:absolute;top:-8px;left:12px;padding:0 4px;background:var(--bg);font:500 12px/16px var(--kluvs-font-sans);color:var(--muted)}
+  .field .lbl.focus{color:var(--kluvs-primary)}
+  .field .help{margin:6px 16px 0;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--muted)}
+  .field.disabled .box{color:var(--muted)}
+
+  /* ── collapsed code line ── */
+  .codeline{display:flex;align-items:center;gap:8px;margin-top:4px;padding:0 0 0 2px;height:40px;font:400 var(--kluvs-caption-size)/1 var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--muted)}
+  .codeline .code{flex:1;font:400 var(--kluvs-mono-size)/1 var(--kluvs-font-mono);color:var(--fg2)}
+  .codeline .change{font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--lv);padding:0 4px}
+
+  /* ── spinner ── */
+  .spin{flex:1;display:flex;align-items:center;justify-content:center}
+  .spin img{width:48px;height:48px}
+
+  /* ── invitation ── */
+  .stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:48px}
+  .invite{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .invite .kluvs-eyebrow{color:var(--muted)}
+  .club-name{font:500 var(--kluvs-headline-m-size)/var(--kluvs-headline-m-line) var(--kluvs-font-serif);margin:8px 0 0;color:var(--fg)}
+  .roll{margin-top:24px;width:100%;display:flex;justify-content:center}
+  .count{margin-top:12px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--muted)}
+
+  /* member roll: lg (40) avatars, overlapped like the Avatar Stack, as many as fit */
+  .roll-row{display:flex}
+  .roll-row > *{position:relative;flex-shrink:0;width:40px;height:40px;font-size:16px}
+  .roll-row > *:not(:first-child){margin-left:-8px;-webkit-mask:radial-gradient(circle at -12px 50%, transparent 21px, #000 21.5px);mask:radial-gradient(circle at -12px 50%, transparent 21px, #000 21.5px)}
+  .roll-more{display:flex;align-items:center;justify-content:center;border-radius:var(--kluvs-radius-pill);background:var(--div);color:var(--lv);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+
+  /* now-reading card */
+  .card{background:var(--card);border-radius:var(--kluvs-radius-card)}
+  .phone[data-surface="light"] .card{border:1px solid var(--div);box-shadow:var(--kluvs-shadow-card)}
+  .reading{margin-top:32px;padding:16px;display:flex;gap:16px;text-align:left}
+  .reading .info{flex:1;min-width:0;display:flex;flex-direction:column}
+  .reading .kluvs-eyebrow{color:var(--muted)}
+  .reading .title{font:italic 500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif);margin:6px 0 2px;color:var(--fg)}
+  .reading .author{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--muted)}
+  .reading .next{margin-top:auto;padding-top:12px;border-top:1px solid var(--div);display:flex;gap:8px;align-items:flex-start}
+  .reading .next .ic{color:var(--muted);margin-top:1px}
+  .reading .next .when{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-label-tracking);color:var(--fg)}
+  .reading .next .rel{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+
+  /* stand-in cover art (a real cover image in the app) */
+  .fake-cover{background:#2F4A44;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;box-sizing:border-box;align-items:flex-start;text-align:left}
+  .fake-cover span{font:italic 500 11px/13px var(--kluvs-font-serif);color:#EFE6D2}
+
+  .btn-primary{width:100%;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--kluvs-radius-btn);background:var(--kluvs-primary);color:var(--kluvs-on-primary);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+  .btn-primary.off{background:var(--div);color:var(--ph)}
+</style></head>
+<body><div class="page">
+
+<div class="page-head">
+  <h1>Join screen · mock v1</h1>
+  <p>Mobile. The screen has two phases: enter a code, then the club's invitation takes over. There is no Preview button: a valid code, typed or pasted or filled in from a link, loads the preview by itself. New parts (member roll, now-reading card, collapsed code line) are rough sketches here, not components yet. States (no book, no date, one member, bad invite) are in <a href="screens-join-states.html">screens-join-states.html</a>; web is in <a href="screens-join-web.html">screens-join-web.html</a>.</p>
+</div>
+
+<div class="row">
+
+<!-- ═════════════ A · Enter a code ═════════════ -->
+<div class="col">
+  <div class="label">A · Enter a code</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Join a Club</span>
+    </div>
+    <div class="body">
+      <div class="field">
+        <div class="box focus"><span class="caret"></span><span class="ph">&nbsp;Paste a link or code</span></div>
+        <span class="lbl focus">Invite code</span>
+        <div class="help">Your invite link works too. We'll show you the club before you join.</div>
+      </div>
+    </div>
+    <div class="foot"><div class="btn-primary off">Join</div></div>
+  </div>
+  <ul class="notes">
+    <li><b>No Preview button.</b> As soon as the field holds a valid code (or a link it can pull one from), the preview loads. Join stays disabled until it has.</li>
+    <li>A string that can't be a code at all gets an inline field error ("That doesn't look like an invite code"), without a request.</li>
+    <li>Opened from an invite link, this phase is skipped: the screen starts at B.</li>
+  </ul>
+</div>
+
+<!-- ═════════════ B · Loading ═════════════ -->
+<div class="col">
+  <div class="label">B · Loading the preview</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Join a Club</span>
+    </div>
+    <div class="body">
+      <div class="field disabled">
+        <div class="box"><span style="overflow:hidden;text-overflow:ellipsis">152b059d-822b-4450-b402-9b798f6c7652</span></div>
+        <span class="lbl">Invite code</span>
+      </div>
+      <div class="spin"><img src="../assets/spinner-kluvs.svg" alt="Loading"/></div>
+    </div>
+    <div class="foot"><div class="btn-primary off">Join</div></div>
+  </div>
+  <ul class="notes">
+    <li><b>Spinner centered in the space the club will fill</b>, not latched to the left (section loading, <code>docs/states.md</code>).</li>
+    <li>From a link, the field isn't shown at all here: just the app bar, the spinner and the disabled Join.</li>
+  </ul>
+</div>
+
+<!-- ═════════════ C · Invitation (dark) ═════════════ -->
+<div class="col">
+  <div class="label">C · The invitation · dark</div>
+  <div class="phone" id="c-dark">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Join a Club</span>
+    </div>
+    <div class="body">
+      <div class="codeline"><span class="ic s16" style="--i:url(../assets/icons/ic_link.svg)"></span><span class="code">152b059d…6c7652</span><span class="change">Change</span></div>
+      <div class="stage">
+      <div class="invite">
+        <span class="kluvs-eyebrow">You're invited to</span>
+        <h2 class="club-name">Book Lovers</h2>
+        <div class="roll" data-members="6"></div>
+        <div class="count">6 members · since 2024</div>
+      </div>
+      <div class="card reading">
+        <div class="kluvs-book-cover kluvs-book-cover--md fake-cover"><span>The Remains of the Day</span></div>
+        <div class="info">
+          <span class="kluvs-eyebrow">Now reading</span>
+          <div class="title">The Remains of the Day</div>
+          <div class="author">Kazuo Ishiguro</div>
+          <div class="next">
+            <span class="ic s16" style="--i:url(../assets/icons/ic_schedule.svg)"></span>
+            <div><div class="when">Thu, Dec 10 at 7:00 PM</div><div class="rel">Next discussion · in 5 days</div></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="foot"><div class="btn-primary">Join</div></div>
+  </div>
+  <ul class="notes">
+    <li><b>The code collapses</b> to one line once the preview is in. "Change" brings the field back (A).</li>
+    <li><b>Member roll:</b> <code>lg</code> (40) initials avatars, overlapped and cut out like the Avatar Stack. Fixed size, one row, centered. As many as fit the width; when not all do, the last slot becomes "+N" (<code>member_count</code> minus the circles shown). Hue per member is deterministic, as everywhere. No copper: you're not a member yet, and copper belongs to Join.</li>
+    <li><b>Count line:</b> "N members", plus "since YYYY" from <code>founded_date</code>, else <code>created_at</code>, else left out.</li>
+    <li><b>Now reading:</b> cover (<code>md</code>, no Corner: it's their read, not yours yet), title in Title M italic, author, then the next discussion with a relative hint.</li>
+    <li>The invitation sits centered in the space between the code line and Join, so a short one doesn't leave a hole at the bottom.</li>
+    <li><b>Join</b> is pinned to the bottom. The label is always just "Join": the club name is right above it, and a long name would wrap the button.</li>
+  </ul>
+</div>
+
+<!-- ═════════════ D · Invitation (light) ═════════════ -->
+<div class="col">
+  <div class="label">D · The invitation · light</div>
+  <div class="phone" data-surface="light">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Join a Club</span>
+    </div>
+    <div class="body">
+      <div class="codeline"><span class="ic s16" style="--i:url(../assets/icons/ic_link.svg)"></span><span class="code">152b059d…6c7652</span><span class="change">Change</span></div>
+      <div class="stage">
+      <div class="invite">
+        <span class="kluvs-eyebrow">You're invited to</span>
+        <h2 class="club-name">Book Lovers</h2>
+        <div class="roll" data-members="6"></div>
+        <div class="count">6 members · since 2024</div>
+      </div>
+      <div class="card reading">
+        <div class="kluvs-book-cover kluvs-book-cover--md kluvs-no-cover" role="img" aria-label="No cover"></div>
+        <div class="info">
+          <span class="kluvs-eyebrow">Now reading</span>
+          <div class="title">The Remains of the Day</div>
+          <div class="author">Kazuo Ishiguro</div>
+          <div class="next">
+            <span class="ic s16" style="--i:url(../assets/icons/ic_schedule.svg)"></span>
+            <div><div class="when">Thu, Dec 10 at 7:00 PM</div><div class="rel">Next discussion · in 5 days</div></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="foot"><div class="btn-primary">Join</div></div>
+  </div>
+  <ul class="notes">
+    <li>Same screen on light, with a book that has no cover (the no-cover woodcut).</li>
+    <li>C and D show a typical club today (6 members): everyone fits, so there's no "+N".</li>
+  </ul>
+</div>
+
+<!-- ═════════════ E · Big club ═════════════ -->
+<div class="col">
+  <div class="label">E · A big club (42 members)</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Join a Club</span>
+    </div>
+    <div class="body">
+      <div class="stage">
+      <div class="invite">
+        <span class="kluvs-eyebrow">You're invited to</span>
+        <h2 class="club-name">The Long Winter Reading Society</h2>
+        <div class="roll" data-members="42"></div>
+        <div class="count">42 members · since 2023</div>
+      </div>
+      <div class="card reading">
+        <div class="kluvs-book-cover kluvs-book-cover--md fake-cover" style="background:#5A2A1E"><span>Middlemarch</span></div>
+        <div class="info">
+          <span class="kluvs-eyebrow">Now reading</span>
+          <div class="title">Middlemarch</div>
+          <div class="author">George Eliot</div>
+          <div class="next">
+            <span class="ic s16" style="--i:url(../assets/icons/ic_schedule.svg)"></span>
+            <div><div class="when">Tomorrow at 6:30 PM</div><div class="rel">Next discussion</div></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="foot"><div class="btn-primary">Join</div></div>
+  </div>
+  <ul class="notes">
+    <li>Opened from a link: no code line at all, the invitation starts right under the app bar.</li>
+    <li>A long name wraps to two lines, centered. The roll is full: 9 circles and "+33".</li>
+    <li>Within a day, the date reads "Today" / "Tomorrow" and the relative hint drops.</li>
+  </ul>
+</div>
+
+</div>
+</div>
+
+<script>
+  // Mock helper: fills each .roll with as many 40px avatars (32px step) as fit, last slot "+N" when needed.
+  const INITIALS = ['MR','DO','AK','LS','JT','EB','NP','CW','HV','RG','SF','TM','OY','KB','PL','GZ','VA','IN','UE','BC'];
+  document.querySelectorAll('.roll').forEach(el => {
+    const total = +el.dataset.members;
+    const width = el.clientWidth;
+    const slots = Math.floor((width - 40) / 32) + 1;
+    const fits = total <= slots;
+    const shown = fits ? total : slots - 1;
+    const row = document.createElement('div');
+    row.className = 'roll-row';
+    for (let i = 0; i < shown; i++) {
+      const a = document.createElement('div');
+      a.className = 'kluvs-avatar kluvs-avatar--hue-' + ((i * 5) % 12);
+      a.textContent = INITIALS[i % INITIALS.length];
+      row.appendChild(a);
+    }
+    if (!fits) {
+      const m = document.createElement('div');
+      m.className = 'roll-more';
+      m.textContent = '+' + (total - shown);
+      row.appendChild(m);
+    }
+    el.appendChild(row);
+  });
+</script>
+</body></html>

@@ -420,18 +420,19 @@
 .kluvs-avatar--hue-10 { background-color: var(--kluvs-avatar-hue-10); }
 .kluvs-avatar--hue-11 { background-color: var(--kluvs-avatar-hue-11); }
 
-.kluvs-avatar-stack { display: flex; }
+.kluvs-avatar-stack { display: flex; --kluvs-stack-size: 24px; }
 .kluvs-avatar-stack > * {
   position: relative;
   flex-shrink: 0;
 }
 /* Ring is a transparent cutout (not a colored stroke): each avatar is masked where the one above it overlaps,
-   so whatever background sits behind shows through. Values are for the 24px (md) stack: the previous avatar's
-   centre is 4px left of this one's left edge, and the cutout radius is 12px + the 1px ring. */
+   so whatever background sits behind shows through. With the 8px overlap, the previous avatar's centre is
+   (8px - size/2) from this one's left edge, and the cutout radius is size/2 + the 1px ring.
+   For the 24px (md) stack that is -4px and 13px. */
 .kluvs-avatar-stack > *:not(:first-child) {
   margin-left: -8px;
-  -webkit-mask: radial-gradient(circle at -4px 50%, transparent 12.5px, #000 13px);
-  mask: radial-gradient(circle at -4px 50%, transparent 12.5px, #000 13px);
+  -webkit-mask: radial-gradient(circle at calc(8px - var(--kluvs-stack-size) / 2) 50%, transparent calc(var(--kluvs-stack-size) / 2 + 0.5px), #000 calc(var(--kluvs-stack-size) / 2 + 1px));
+  mask: radial-gradient(circle at calc(8px - var(--kluvs-stack-size) / 2) 50%, transparent calc(var(--kluvs-stack-size) / 2 + 0.5px), #000 calc(var(--kluvs-stack-size) / 2 + 1px));
 }
 .kluvs-avatar-stack > *:nth-child(1) { z-index: 4; }
 .kluvs-avatar-stack > *:nth-child(2) { z-index: 3; }
@@ -449,6 +450,11 @@
   background: var(--kluvs-warm-dark-card-2);
   color: var(--kluvs-warm-fg-primary);
 }
+/* Fill mode: lg avatars, one centered row, as many as fit the width (component.avatar-stack.fill).
+   How many fit is computed by the caller (see docs/avatars.md § Fill mode); CSS only draws them. */
+.kluvs-avatar-stack--fill { --kluvs-stack-size: 40px; justify-content: center; }
+.kluvs-avatar-stack--fill > .kluvs-avatar { width: 40px; height: 40px; font-size: 16px; }
+.kluvs-avatar-stack--fill > .kluvs-avatar-stack__overflow { width: 40px; height: 40px; font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); }
 
 /* ──── Role eyebrow — uppercase role label + optional dot ──── */
 .kluvs-role-eyebrow {

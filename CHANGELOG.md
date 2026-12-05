@@ -15,6 +15,16 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Added — Avatar Stack fill mode
+
+- **Fill mode** (`docs/avatars.md` § Fill mode, `component.avatar-stack.fill`, `.kluvs-avatar-stack--fill`): one centered row of `lg` avatars, as many as fit the width, ending in `+N` when not everyone fits. N counts from the member total, not from the avatars sent. For showing a club's size, starting with the Join screen.
+- The stack's overlap (8) and 1px cutout ring now hold at any avatar size; the overflow chip matches the stack's avatar size. The `md` stack renders as before.
+
+### Added — Join screen
+
+- `docs/screens/join.md`: the Join screen on mobile and web. Code entry with no Preview button, the invitation (club name, member row in fill mode, count and "since" line, Now reading card with the next discussion), a plain "Join" button, and its states (loading, between books, no discussion, one member, invite that doesn't work, connection error, joining). New `screen.join` tokens.
+- Mocks: `preview/screens-join.html`, `-states.html`, `-web.html`.
+
 ### Changed — Book Cover
 
 - **Corner** replaces the Read Ribbon: a copper triangle in the cover's top-right corner, carrying the mark, cornered (its single hexagon points into the corner). It means the book was read, or is being read, with Kluvs, not just "read". The mark is the page color of the surface, punched through the copper. New `assets/book-cover-corner.svg` (mark fill `currentColor`), `component.book-cover.corner` tokens and `.kluvs-cover-corner` class. Removed `component.read-ribbon` and `.kluvs-read-ribbon`.
@@ -23,6 +33,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 ### Added — illustrations
 
 - `assets/illustrations/no-cover-dark.png` and `no-cover-light.png` (the book cover fallback), with the generated source `assets/illustrations/source/no-cover.jpg`. `docs/illustrations.md` § Book cover fallback records its exceptions to the illustration rules: 2:3, full bleed, one image per surface, the stamped mark, no accent.
+- `assets/illustrations/invite-invalid.png` (Join, invite that doesn't work), with the generated source `assets/illustrations/source/invite-invalid.jpg`: an opened, empty envelope on a writing table, its seal cracked. The accent is on the cracked seal, the one exception to the error-screen accent rule. `docs/illustrations.md` now allows no accent only on the book cover fallback.
 - `scripts/export-illustration.py --cover --crop=…`: exports a cover illustration at 2:3 with its background, stamps the mark from the Corner's geometry, writes the dark and light PNGs and `assets/book-cover-corner.svg` from the same numbers.
 
 ## [2.14.0] — 2026-12-02

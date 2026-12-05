@@ -52,8 +52,9 @@ that detail, at small scale.
 - The accent is not decoration. Don't use it on plants, borders or background objects
   unless that object *is* the focal detail.
 - On error screens, the accent goes on the hopeful or next-step element, never on the
-  broken thing: `secondary` reads as success in the rest of the UI.
-- An illustration may have no accent at all.
+  broken thing: `secondary` reads as success in the rest of the UI. The one exception is
+  `invite-invalid`, whose scene has no next-step element: the accent goes on the cracked seal.
+- Every illustration has an accent, except the book cover fallback (§ Book cover fallback).
 
 ## Hexagons
 
@@ -112,6 +113,7 @@ One illustration per screen. "Something went wrong" and 404 share one.
 | `empty-members` | No other members yet | A carved wooden key rack with a row of empty hooks and a single old key hanging from the first one: one member so far, room for more | The key | default |
 | `error` | Something went wrong / 404 | A bookshelf knocked over by a library ladder, books spilled across the floor: something fell, and the ladder is how it gets put back | The ladder | `--loose-strokes` |
 | `connection-error` | Full-screen load failure with no connection | A wooden signpost on a grassy mound beside a winding dirt path, its blank arms angled off one side: you're out of reach for now, and one arm points the way back | The arm pointing down the path | `--loose-strokes` |
+| `invite-invalid` | Join: invite that doesn't work (wrong, expired or used up) | A small wooden writing table with a large envelope lying open on it, flap lifted and empty inside, its wax seal cracked in two: the invitation was opened, and there's nothing left in it | The cracked seal | default |
 | `book-search` | Book search, before typing | A wooden lectern with a closed book on it and a magnifying glass resting across the cover, ready to be picked up | The magnifying glass, rim and handle | default |
 | `no-session` | Club overview with no active session | A book wrapped in plain paper and tied with string, resting on a small wooden side table: the next read has arrived but hasn't been opened | The string and its bow | default |
 | `empty-tracking` | Me screen with nothing to track | A closed leather reading journal with a strap clasp and a fountain pen lying across the cover, ready for the first entry; the cover carries the embossed three-hex mark | The pen | default |
