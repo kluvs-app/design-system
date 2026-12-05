@@ -223,19 +223,19 @@
 .kluvs-btn-secondary:hover  { background: var(--kluvs-surface-dark-elevated); }
 .kluvs-btn-secondary:active { transform: scale(0.97); }
 
-/* ──── Read status indicators — corner ribbon and circular badge ──── */
-/* Marks a book cover as "read" / finished. Two variants for different cover sizes. */
-.kluvs-read-ribbon {
+/* ──── Read status indicators — cover Corner and circular badge ──── */
+/* Corner: copper triangle in a cover's top-right, carrying the mark — read or reading with
+   Kluvs. Inline assets/book-cover-corner.svg with this class inside a .kluvs-book-cover; the
+   mark is currentColor, set here to the page color. See docs/book-cover.md. */
+.kluvs-cover-corner {
   position: absolute;
   top: 0;
-  background: var(--kluvs-primary);
-  clip-path: polygon(18% 0, 82% 0, 82% 50%, 100% 75%, 82% 100%, 18% 100%, 0% 75%, 18% 50%);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  right: 0;
+  width: 40%;   /* component.book-cover.corner.size */
+  height: auto;
+  color: var(--kluvs-warm-dark-base);
 }
-/* Scaled to be ~15-20% of the book cover width, acting as a proportional bookmark */
-.kluvs-read-ribbon--sm { width: 12px; height: 21px; right: 6px; }  /* For 56x84 cover */
-.kluvs-read-ribbon--md { width: 16px; height: 28px; right: 8px; }  /* For 80x120 cover */
-.kluvs-read-ribbon--lg { width: 24px; height: 42px; right: 12px; } /* For 128x192 cover */
+[data-surface="light"] .kluvs-cover-corner { color: var(--kluvs-surface-light); }
 
 .kluvs-read-badge {
   display: inline-flex;
@@ -524,21 +524,14 @@
 .kluvs-book-cover--lg { width: 128px; height: 192px; }
 .kluvs-book-cover--shadow { box-shadow: 0 3px 8px rgba(0,0,0,0.35); }
 
-/* ──── Book cover placeholder — "no cover" fallback fill ──── */
-.kluvs-cover-placeholder {
-  background-color: var(--kluvs-warm-dark-bar);
-  color: var(--kluvs-warm-dark-card-2);
+/* ──── No cover — fallback when a book has no cover image ──── */
+/* The no-cover woodcut, full bleed, one image per surface. See docs/book-cover.md. */
+.kluvs-no-cover {
+  background: var(--kluvs-warm-dark-base) url("assets/illustrations/no-cover-dark.png") center / cover no-repeat;
+  border: 0;
 }
-[data-surface="light"] .kluvs-cover-placeholder {
-  background-color: var(--kluvs-surface-muted);
-  color: var(--kluvs-divider-light);
-}
-.kluvs-cover-placeholder__label {
-  font: 400 8px/1 ui-monospace, monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--kluvs-warm-fg-tertiary);
-  opacity: 0.7;
+[data-surface="light"] .kluvs-no-cover {
+  background-image: url("assets/illustrations/no-cover-light.png");
 }
 
 /* ──── Light-surface overrides for composite components ──── */

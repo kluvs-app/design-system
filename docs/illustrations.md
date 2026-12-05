@@ -116,8 +116,31 @@ One illustration per screen. "Something went wrong" and 404 share one.
 | `no-session` | Club overview with no active session | A book wrapped in plain paper and tied with string, resting on a small wooden side table: the next read has arrived but hasn't been opened | The string and its bow | default |
 | `empty-tracking` | Me screen with nothing to track | A closed leather reading journal with a strap clasp and a fountain pen lying across the cover, ready for the first entry; the cover carries the embossed three-hex mark | The pen | default |
 | `empty-board` | Discussion Board with no posts yet (shown inline, under the composer) | A wooden writing slope with a quill standing in a full inkwell on its flat top and a blank sheet of paper resting on the slope against the ledge: the first post is about to be written | The whole quill, vane and shaft | default |
+| `no-cover` | Any book without a cover image, at every cover size (see § Book cover fallback) | A single wooden board seen straight on as a closed book, bold vertical grain, one small metal clasp on the right edge; the mark is stamped by the export, not drawn | None | `--cover --crop=269,85,812,900` |
 
 The offline state is a bar (`docs/states.md`), not an illustrated screen.
+
+## Book cover fallback
+
+`no-cover` is the one illustration that isn't a spot on a screen: it stands in for a missing
+book cover inside the cover slot (`docs/book-cover.md` § No Cover). It follows the style, inks
+and "never appears" rules above, with these exceptions:
+
+- **2:3 and full bleed.** It fills the cover slot edge to edge and keeps its background; nothing
+  is transparent.
+- **One image per surface.** Dark prints the wood in ink as usual. Light reprints the same
+  drawing with dark wood (`component.book-cover.no-cover.light-surface.wood`), because cream
+  wood on a cream page reads as a photo negative. Lines and soft ink stay the same.
+- **The mark, not hidden hexagons.** The export stamps the mark from `assets/kluvs-mark.svg` in
+  woodcut inks, at the exact place, size and rotation of the Corner's mark, so the Corner always
+  covers it. The generated drawing carries no hexagons of its own.
+- **No accent.**
+
+To reproduce it: generate the concept, remove every hexagon the model drew with `edit_draft`
+(the locked prompt always asks for some), keep that image as the source, and export with
+`--cover --crop=<left>,<top>,<right>,<bottom>`, the crop being the cover's face at 2:3. The
+export also rewrites `assets/book-cover-corner.svg`, so re-run it whenever
+`component.book-cover.corner` changes.
 
 Every empty and error screen uses an illustration from this catalog, picked by what the screen
 or section lists, not by why it's empty. The only text-only empty state is search with no
