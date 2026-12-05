@@ -58,13 +58,12 @@ shelf,bookshelf,novel,reader,bookworm,tbr,library,discussion,group,friends,notes
 
 ## What's new
 
-Release 0.1.1:
+Release 0.2.0:
 
 ```
-• Tap a discussion to open its own screen, from your club or from Up Next on Me.
-• Say whether you're coming, and see who else has answered.
-• Your discussion notes now save on their own as you write.
-• New illustrations when a screen is empty or something goes wrong.
+• Discussions now have a Board. Share your thoughts with the club, and cover spoilers until someone chooses to see them.
+• Let your club know you're ready for the discussion with one tap.
+• Refreshed icons throughout the app.
 ```
 
 ## Assets
