@@ -29,7 +29,7 @@ Load these files in order — stop when you have enough context for the task:
   - `docs/attendance.md` — attendance card, roster (sheet/dialog), and the web attendance column
   - `docs/posts.md` — Board feed parts: Post, Spoiler cover, Ready entry, Composer (sheet on mobile, inline on web)
   - `docs/avatars.md` — Avatar and Avatar Stack sizes and the 12-hue palette rules
-  - `docs/book-cover.md` — Book Cover sizes, scaled ribbons, and the hexagon hive grid fallback
+  - `docs/book-cover.md` — Book Cover sizes, the no-cover woodcut fallback, and the Corner
   - `docs/members.md` — member rows and Role Eyebrow identification
 
 **Do not read:** `index.html` (site entry point), `preview/` (token swatches for the hosted style guide), `store/` (store listing graphics — raster captures and exports), `CHANGELOG.md`, or `VERSION`. Read `docs/<component>.md` only when implementing that specific component (see step 4a above).

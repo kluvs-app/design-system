@@ -15,6 +15,16 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Changed — Book Cover
+
+- **Corner** replaces the Read Ribbon: a copper triangle in the cover's top-right corner, carrying the mark, cornered (its single hexagon points into the corner). It means the book was read, or is being read, with Kluvs, not just "read". The mark is the page color of the surface, punched through the copper. New `assets/book-cover-corner.svg` (mark fill `currentColor`), `component.book-cover.corner` tokens and `.kluvs-cover-corner` class. Removed `component.read-ribbon` and `.kluvs-read-ribbon`.
+- **No Cover** replaces the hexagon "hive" placeholder: the new `no-cover` woodcut, a carved wooden board with the mark stamped exactly where the Corner's mark sits, full bleed in the slot, one image per surface (dark wood on light). No "No cover" label. New `component.book-cover.no-cover` tokens and `.kluvs-no-cover` class. Removed `component.book-cover-placeholder` and `.kluvs-cover-placeholder`.
+
+### Added — illustrations
+
+- `assets/illustrations/no-cover-dark.png` and `no-cover-light.png` (the book cover fallback), with the generated source `assets/illustrations/source/no-cover.jpg`. `docs/illustrations.md` § Book cover fallback records its exceptions to the illustration rules: 2:3, full bleed, one image per surface, the stamped mark, no accent.
+- `scripts/export-illustration.py --cover --crop=…`: exports a cover illustration at 2:3 with its background, stamps the mark from the Corner's geometry, writes the dark and light PNGs and `assets/book-cover-corner.svg` from the same numbers.
+
 ## [2.14.0] — 2026-12-02
 
 ### Changed — Icons

@@ -17,41 +17,55 @@ A strict 2:3 aspect ratio container for cover imagery.
 
 ---
 
-## 2. No-Cover Fallback (`.kluvs-cover-placeholder`)
+## 2. No Cover (`.kluvs-no-cover`)
 
-The "hive" pattern used when no cover image is available. 
+Shown when a book has no cover image, and while a cover image is still loading. It is the
+`no-cover` woodcut (`docs/illustrations.md` § Book cover fallback): a carved wooden board with
+the mark stamped in its top-right corner, filling the slot edge to edge.
 
-- **Pattern:** A mathematically precise, tessellating hexagon grid.
-- **Implementation:** Use the inline SVG pattern defined in the design system to ensure perfect scaling.
-- **Colors:** Strokes use `currentColor` (mapped to `card-2` on dark, `divider` on light).
+- **One image per surface:** `assets/illustrations/no-cover-dark.png` on dark,
+  `assets/illustrations/no-cover-light.png` on light. Both are 2:3 at
+  `component.book-cover.no-cover.export-size`; scale them down to the slot, never up.
+- **Full bleed:** the image is the whole cover, so the slot's own background and border don't
+  show.
+- **No label.** The board reads as a book without a cover; don't add "No cover" text on it.
+- **The stamped mark sits exactly where the Corner's mark sits** (§3). When a book has no cover
+  and has the Corner, the Corner covers the stamp completely. Don't move or resize either one
+  on its own.
 
 ```html
-<div class="kluvs-book-cover kluvs-book-cover--md kluvs-cover-placeholder">
-  <svg width="100%" height="100%">
-    <defs>
-      <pattern id="honeycomb" width="28" height="48.4974" patternUnits="userSpaceOnUse" viewBox="0 0 28 48.4974">
-        <path d="M14 0 l14 8.0829 v16.1645 l-14 8.0829 l-14 -8.0829 v-16.1645 z M0 24.2487 l14 8.0829 v16.1645 l-14 8.0829 l-14 -8.0829 v-16.1645 z M28 24.2487 l14 8.0829 v16.1645 l-14 8.0829 l-14 -8.0829 v-16.1645 z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#honeycomb)" />
-  </svg>
-  <span class="kluvs-cover-placeholder__label">No cover</span>
-</div>
+<div class="kluvs-book-cover kluvs-book-cover--md kluvs-no-cover" role="img" aria-label="No cover"></div>
 ```
 
 ---
 
-## 3. Read Ribbon (`.kluvs-read-ribbon`)
+## 3. Corner (`.kluvs-cover-corner`)
 
-A corner "bookmark" overlaid on a cover to mark it as read.
+A copper triangle in the cover's top-right corner, carrying the mark. It means the book was
+read, or is being read, **with Kluvs** (in a club). Books read outside Kluvs don't get it.
 
-| Variant | Width | Height | Offset (`right`) |
-|---|---|---|---|
-| `sm` | 12px | 21px | 6px |
-| `md` | 16px | 28px | 8px |
-| `lg` | 24px | 42px | 12px |
+- **Asset:** `assets/book-cover-corner.svg`, the triangle and the mark in their own square box.
+  It is written by `scripts/export-illustration.py --cover` from `component.book-cover.corner`;
+  don't edit it by hand.
+- **Size and position:** the box's width and height are `component.book-cover.corner.size` of
+  the cover's width, pinned to the top-right corner with no offset, at every cover size. It sits
+  inside the cover's rounded clip.
+- **Colors:** the triangle is `component.book-cover.corner.background`. The mark is the
+  `background` role (`docs/colors.md`), the page color of the surface, so it reads as punched
+  through the copper. The asset's mark is `currentColor`; set it per surface.
+- **Mark:** cornered, its single hexagon pointing into the corner along the diagonal
+  (`component.book-cover.corner.mark-rotation`). Use the asset as is; don't swap in the upright
+  mark.
+- **On every cover the same:** real covers and the no-cover (§2) get the same Corner. No shadow,
+  no border.
 
-- **Style:** Copper fill, notched bottom, `drop-shadow(0 2px 4px rgba(0,0,0,0.35))`.
+```html
+<div class="kluvs-book-cover kluvs-book-cover--md">
+  <img src="cover.jpg" alt="">
+  <!-- assets/book-cover-corner.svg, inlined -->
+  <svg class="kluvs-cover-corner" viewBox="0 0 100 100" role="img" aria-label="Read with Kluvs">…</svg>
+</div>
+```
 
 ---
 

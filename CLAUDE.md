@@ -12,14 +12,14 @@ A **static design system** for Kluvs — a dark-themed book-club mobile app. No 
 | `SKILL.md` | Claude Code skill front-matter for the `/kluvs-design` skill. |
 | `colors_and_type.css` | **Single token source.** CSS custom properties for all color, spacing, radius, motion, and type. Import this before anything else. |
 | `tokens.json` | **Platform-agnostic token source.** W3C/Style Dictionary compatible. Read this from any client repo to sync token values. |
-| `assets/` | Brand marks, role badges and the loading spinner — all SVG. Drop-in, no processing needed. |
+| `assets/` | Brand marks, role badges, the loading spinner and the book cover Corner (`book-cover-corner.svg`, written by the cover export) — all SVG. Drop-in, no processing needed. |
 | `assets/icons/` | Every Kluvs icon (`ic_<name>.svg`), written by `scripts/export-icons.py` from the registry in `docs/icons.md`. Don't edit by hand. |
 | `assets/brands/` | Other companies' marks (`brand_<name>.svg`): OAuth providers and social links. See `docs/icons.md` § Brand marks. |
 | `assets/spinner-kluvs.svg` | **Loading spinner** — Breathe·Tidal animated SVG. Use as `<img>` or inline. |
 | `assets/android/` | Android AVD files (5 XML files). See `docs/spinner-kluvs.md` for import instructions. |
 | `assets/ios/KluvsSpinner.swift` | SwiftUI loading spinner view (iOS 17+). |
 | `docs/avatars.md` | Avatar and Avatar Stack specifications — sizes and 12-hue palette rules. |
-| `docs/book-cover.md` | Book Cover components — sizes, scaled ribbons, and the hexagon hive grid fallback. |
+| `docs/book-cover.md` | Book Cover components — slot sizes, the no-cover woodcut fallback, the Corner, and the read badge. |
 | `docs/buttons.md` | Button hierarchy — Primary, Secondary, Pill, and Segmented controls. |
 | `docs/cards.md` | Card containers — Standard and Highlighted variants. |
 | `docs/colors.md` | Semantic color-role layer — role names (`card`, `bar`, `divider`, etc.) mapped to raw tokens per platform. |
@@ -87,6 +87,7 @@ These are confirmed design system decisions that have not yet been applied to `k
 - **Pills (2026-11-28)** — Mobile and web: the success label is "Copied" (no "!"); the icon-only TogglePill outline is 1px, not 1.5; labelled pills keep one width across states (widest state, centered). The labelled TogglePill (Ready on the Board) is new and not built anywhere.
 - **Board drafts and motion (2026-12-01)** — Mobile and web: drop the "Discard this post?" dialog; closing a new post keeps an in-memory draft (text + spoiler switch) shown on the trigger; the composer's text button is "Close"; feed entries added or removed by the reader animate (`docs/posts.md` § Composer, § Feed).
 - **Icons (2026-12-02)** — Mobile and web: every icon comes from `assets/icons/ic_<name>.svg` per `docs/icons.md`, under the same name; no system sets (Compose `Icons.*`, SF Symbols), no icon font, no inline Heroicons/Feather SVGs. Brand marks from `assets/brands/`. Collapse duplicate `IconType` entries (back/arrowBack, check/checkmark); vertical `ic_more` everywhere; skipping shows `ic_reading_off`; the offline banner gains a leading `ic_offline`; nav, like and shelf use the `_outlined` pair when unselected; remove icons no longer in the registry. Web drops the Material Symbols font.
+- **Book Cover (2026-12-04)** — Mobile and web: the Read Ribbon becomes the Corner (`assets/book-cover-corner.svg`, top-right, sized by `component.book-cover.corner`, mark in the `background` role), shown only on books read or being read with Kluvs; the hive placeholder and its "No cover" label become the `no-cover` PNGs (`no-cover-dark.png` / `no-cover-light.png`, by surface), also while a cover loads (`docs/book-cover.md`).
 - **Frontend color roles (2026-11-20)** — accent/status roles still read Tailwind statics; `bg-raised` doesn't map to the DS `bar` role in light (modal, top bar, bottom nav).
 
 ## Working with this system
