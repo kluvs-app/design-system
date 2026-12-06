@@ -56,6 +56,9 @@
   .btn-google{background:var(--kluvs-google-bg);color:var(--kluvs-google-text);border:1px solid var(--kluvs-google-stroke)}
   .btn-primary{background:var(--kluvs-primary);color:var(--kluvs-on-primary)}
   .btn-primary.focus{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--kluvs-primary)}
+  .btn-text{display:inline-flex;margin-top:8px;padding:0 12px;color:var(--fg2)}
+  .site-h{justify-content:space-between}
+  .btn-outlined{padding:0 16px;border:1px solid var(--div);color:var(--fg)}
   .fine{margin-top:16px;font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);color:var(--muted)}
 </style></head>
 <body><div class="page">
@@ -92,6 +95,7 @@
             <div class="btn btn-google"><img src="../assets/brands/brand_google.svg" width="18" height="18" alt=""/>Continue with Google</div>
           </div>
           <div class="fine">Sign in and you'll join Book Lovers right away.</div>
+          <div class="btn btn-text">Not now</div>
         </div>
       </main>
       <div class="site-f">© 2026 Kluvs</div>
@@ -101,6 +105,7 @@
     <li><b>Same parts as mobile, set in one card:</b> eyebrow, club name (Headline L on web), member roll, count line, then the current read under a hairline. The card is 520 wide, so the roll has 13 slots (twice what most clubs need today).</li>
     <li><b>Eyebrow goes neutral</b> (today it's copper). Copper stays off this page when signed out: the sign-in buttons are the actions, and they carry their brand fills.</li>
     <li><b>Sign-in joins in one go</b>, as today: OAuth returns to <code>/join/:token</code> and the join runs. The fine print now says so instead of "You'll be asked to sign in".</li>
+    <li><b>"Not now"</b> (grey Text button) leaves without joining: it goes to <code>/</code>, which is Login signed out and Me signed in. Browser back can't be relied on: from a chat or email it leaves Kluvs, and after signing in it walks back through the provider's pages.</li>
     <li>Below 600 wide the card drops its border and fills the width (24 side padding); nothing else changes.</li>
   </ul>
 </div>
@@ -111,7 +116,7 @@
   <div class="browser" data-surface="light">
     <div class="chrome"><i></i><i></i><i></i><div class="url">kluvs.com/join/152b059d-822b-4450-b402-9b798f6c7652</div></div>
     <div class="viewport">
-      <div class="site-h"><img src="../assets/kluvs-lockup-dark.svg" alt="Kluvs"/></div>
+      <div class="site-h"><img src="../assets/kluvs-lockup-dark.svg" alt="Kluvs"/><div class="btn btn-outlined">Open Kluvs</div></div>
       <main>
         <div class="invite-card">
           <span class="kluvs-eyebrow">You're invited to</span>
@@ -130,6 +135,7 @@
           <div class="actions">
             <div class="btn btn-primary focus">Join</div>
           </div>
+          <div class="btn btn-text">Not now</div>
         </div>
       </main>
       <div class="site-f">© 2026 Kluvs</div>
@@ -137,6 +143,7 @@
   </div>
   <ul class="notes">
     <li><b>Signed in:</b> one copper "Join" replaces the sign-in buttons; same label as mobile.</li>
+    <li><b>Header:</b> "Open Kluvs" comes back once signed in, as on the marketing pages. "Not now" under Join goes to the same place.</li>
     <li><b>Keyboard:</b> Join takes focus when the preview loads, so Enter joins. Focus ring is the standard 2px copper with a gap.</li>
     <li><b>Joining fails</b> (already a member included): the page stays and an error snackbar says why.</li>
     <li>Long name wraps, centered. Full roll: 12 circles and "+30". No-cover woodcut on light.</li>

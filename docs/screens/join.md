@@ -35,7 +35,8 @@ Gutters are `spacing.5`. Inside the invitation: name to member row `spacing.6`, 
 
 - One card on the page, centered both ways (`screen.join.web-card`): the same parts as mobile, in the same order, with the club's name in Headline L. The current read sits under a divider inside the card, not in a card of its own, with a Book Cover `sm`; the next discussion is one line under the author.
 - **Signed out:** under the read, the social sign-in buttons (`docs/buttons.md` § Social / OAuth), then Fine print "Sign in and you'll join {club} right away." Signing in comes back to the page and joins. No copper on the page besides the brand mark.
-- **Signed in:** one Primary "Join" in place of the sign-in buttons. It takes focus when the preview loads, so Enter joins.
+- **Signed in:** one Primary "Join" in place of the sign-in buttons. It takes focus when the preview loads, so Enter joins. The header shows "Open Kluvs", as on the marketing pages.
+- **Leaving without joining:** a grey Text button "Not now" closes the card, under the fine print when signed out and under Join when signed in. It goes to `/`, which is Login when signed out and Me when signed in. Browser back can't be the way out: from a chat or email it leaves Kluvs, and after signing in it walks back through the provider's pages.
 - Below 600 wide the card drops its border and background and fills the width with `spacing.6` side padding.
 
 ## States
@@ -45,7 +46,7 @@ Gutters are `spacing.5`. Inside the invitation: name to member row `spacing.6`, 
 - **No upcoming discussion:** the divider and the discussion line are left out. Nothing replaces them.
 - **No author:** the author line is left out.
 - **One member:** one avatar, "1 member". No special copy.
-- **Invite doesn't work** (wrong, expired or used up; the server doesn't say which): a full-screen state (`docs/states.md` § 3) with the `invite-invalid` illustration (`docs/illustrations.md`) at the full size, "This invite doesn't open." and "It may have expired or been used up. Ask the club for a fresh link." Mobile shows a Secondary "Try another code" that goes back to phase 1 with the field cleared, and no Join. On web there is no button.
+- **Invite doesn't work** (wrong, expired or used up; the server doesn't say which): a full-screen state (`docs/states.md` § 3) with the `invite-invalid` illustration (`docs/illustrations.md`) at the full size, "This invite doesn't open." and "It may have expired or been used up. Ask the club for a fresh link." Mobile shows a Secondary "Try another code" that goes back to phase 1 with the field cleared, and no Join. On web it's a Secondary "Go to Kluvs", which goes to `/` like "Not now".
 - **Couldn't load (connection):** a section error in place of the invitation (`docs/states.md` § 2), `connection-error` at the inline size, "Can't reach the club." / "Check your connection and try again.", and Retry. The code line and the disabled Join stay.
 - **Joining:** Join shows "Joining…" and is disabled; "Change" is hidden. On success the club opens with the snackbar "Welcome to {club}" (`docs/states.md` § 4).
 - **Joining fails**, for any reason including already being a member: the screen stays, Join comes back, and an error snackbar says why (`docs/states.md` § 4), e.g. "You're already in {club}." Same on web.
