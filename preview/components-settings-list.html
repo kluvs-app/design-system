@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; padding: 0; background: transparent; font-family: var(--kluvs-font-sans); -webkit-font-smoothing: antialiased; }
+.canvas { display: flex; gap: 24px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
+
+/* Surface roles (docs/colors.md). The panel is the page background; the group is a card on it. */
+.panel { --bg: var(--kluvs-warm-dark-base); --card: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2);
+         --fg: var(--kluvs-content-dark-primary); --fg2: var(--kluvs-content-dark-secondary); --muted: var(--kluvs-warm-fg-tertiary);
+         --lv: var(--kluvs-warm-fg-primary); --dis: var(--kluvs-warm-fg-disabled); --hover: var(--kluvs-warm-dark-card-2);
+         background: var(--bg); color: var(--fg); border-radius: 12px; padding: 20px; box-sizing: border-box; width: 390px; }
+[data-surface="light"].panel { --bg: var(--kluvs-surface-light); --card: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light);
+         --fg: var(--kluvs-content-light-primary); --fg2: var(--kluvs-content-light-secondary); --muted: var(--kluvs-content-light-tertiary);
+         --lv: var(--kluvs-warm-dark-base); --dis: var(--kluvs-content-light-disabled); --hover: var(--kluvs-surface-light-deep);
+         border: 1px solid var(--kluvs-divider-light); }
+
+.title { font: 600 10px/1 var(--kluvs-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+
+.ic { display: inline-block; flex-shrink: 0; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.ic.s16 { width: 16px; height: 16px; }
+
+/* ── Settings group ── */
+.sec + .sec { margin-top: 24px; }
+.sec > .kluvs-eyebrow { display: block; color: var(--muted); padding: 0 4px 8px; }
+.group { background: var(--card); border-radius: var(--kluvs-radius-card); overflow: hidden; }
+[data-surface="light"] .group { border: 1px solid var(--div); box-shadow: var(--kluvs-shadow-card); }
+.after { margin: 8px 4px 0; font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-caption-tracking); color: var(--muted); }
+
+/* ── Settings row ── */
+.item { position: relative; min-height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 10px 16px; }
+.item + .item::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--div); }
+.item .lead { width: 20px; height: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.item .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.item .t { font: 500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-label-tracking); color: var(--fg); }
+.item .c { font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-caption-tracking); color: var(--muted); }
+.item .val { font: 400 var(--kluvs-caption-size)/1 var(--kluvs-font-sans); color: var(--muted); white-space: nowrap; }
+.item .mark { color: var(--muted); }
+.item.dis .t, .item.dis .c { color: var(--dis); }
+/* web only: hover and keyboard focus */
+.item.hover { background: var(--hover); }
+.item.focus { box-shadow: inset 0 0 0 2px var(--kluvs-primary); border-radius: var(--kluvs-radius-card); }
+.item.hover::before, .item.focus::before, .item.hover + .item::before, .item.focus + .item::before { display: none; }
+
+/* trailing controls */
+.sw { position: relative; flex-shrink: 0; width: 48px; height: 28px; border-radius: 9999px; background: var(--div); }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); }
+.sw.on { background: var(--lv); } .sw.on::after { left: 23px; background: var(--bg); }
+.sw.dis::after { background: var(--dis); }
+.pill { height: 32px; box-sizing: border-box; display: flex; align-items: center; padding: 0 12px; border: 1px solid var(--div); border-radius: 9999px; font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); color: var(--fg); }
+.tbtn { height: 40px; display: flex; align-items: center; padding: 0 12px; margin-right: -12px; font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); color: var(--fg2); }
+
+/* ── Settings notice: a condition that stops the page's settings from working ── */
+/* Highlighted card (docs/cards.md): accent fill + 1.5px copper border */
+.notice { display: flex; gap: 12px; padding: 16px; border-radius: var(--kluvs-radius-card); background: var(--kluvs-warm-dark-accent); border: 1.5px solid var(--kluvs-primary); }
+[data-surface="light"] .notice { background: var(--kluvs-primary-subtle); }
+.notice .ic { width: 20px; height: 20px; color: var(--kluvs-primary); margin-top: 1px; }
+.notice .t { font: 500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans); color: var(--fg); }
+.notice .c { font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); color: var(--fg2); margin: 2px 0 12px; }
+.notice .primary { display: inline-flex; align-items: center; height: 40px; padding: 0 24px; border-radius: var(--kluvs-radius-btn); background: var(--kluvs-primary); color: var(--kluvs-on-primary); font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); }
+
+.spec { width: 100%; font: 400 11px/1.6 var(--kluvs-font-sans); color: #666; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 804px; }
+.spec b { display: block; color: #1A1A1A; font-weight: 600; }
+</style></head>
+<body><div class="canvas">
+
+<!-- ═════ dark ═════ -->
+<div class="panel">
+  <div class="title">Settings List · dark</div>
+
+  <div class="sec">
+    <span class="kluvs-eyebrow">Trailing marks</span>
+    <div class="group">
+      <div class="item"><div class="text"><span class="t">Push notifications</span></div><span class="val">All on</span><span class="ic mark" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span></div>
+      <div class="item"><div class="text"><span class="t">Help &amp; FAQ</span></div><span class="ic s16 mark" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+      <div class="item"><div class="text"><span class="t">Data Deletion</span><span class="c">How we delete your data, and how to ask</span></div><span class="ic s16 mark" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+      <div class="item"><div class="text"><span class="t">Credits</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="kluvs-eyebrow">Leading and controls</span>
+    <div class="group">
+      <div class="item"><span class="lead"><span class="ic" style="--i:url(../assets/icons/ic_email.svg)"></span></span><div class="text"><span class="t">Email</span><span class="c">Add a password to sign in with your email</span></div><span class="pill">Add</span></div>
+      <div class="item"><span class="lead"><img src="../assets/brands/brand_google.svg" width="18" height="18" alt=""></span><div class="text"><span class="t">Google</span><span class="c">maya.ruiz@gmail.com</span></div><span class="tbtn">Unlink</span></div>
+      <div class="item"><div class="text"><span class="t">New book</span><span class="c">When a club starts reading its next book</span></div><span class="sw on"></span></div>
+      <div class="item dis"><div class="text"><span class="t">New members</span><span class="c">When someone joins a club you run</span></div><span class="sw dis"></span></div>
+    </div>
+    <p class="after">Sign in with any of these. The last one can't be unlinked.</p>
+  </div>
+</div>
+
+<!-- ═════ light ═════ -->
+<div class="panel" data-surface="light">
+  <div class="title">Settings List · light · web hover and focus</div>
+
+  <div class="sec">
+    <span class="kluvs-eyebrow">Trailing marks</span>
+    <div class="group">
+      <div class="item hover"><div class="text"><span class="t">Push notifications</span></div><span class="val">All on</span><span class="ic mark" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span></div>
+      <div class="item"><div class="text"><span class="t">Help &amp; FAQ</span></div><span class="ic s16 mark" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+      <div class="item focus"><div class="text"><span class="t">Data Deletion</span><span class="c">How we delete your data, and how to ask</span></div><span class="ic s16 mark" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+      <div class="item"><div class="text"><span class="t">Credits</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="kluvs-eyebrow">Leading and controls</span>
+    <div class="group">
+      <div class="item"><span class="lead"><span class="ic" style="--i:url(../assets/icons/ic_email.svg)"></span></span><div class="text"><span class="t">Email</span><span class="c">Add a password to sign in with your email</span></div><span class="pill">Add</span></div>
+      <div class="item"><span class="lead"><img src="../assets/brands/brand_google.svg" width="18" height="18" alt=""></span><div class="text"><span class="t">Google</span><span class="c">maya.ruiz@gmail.com</span></div><span class="tbtn">Unlink</span></div>
+      <div class="item"><div class="text"><span class="t">New book</span><span class="c">When a club starts reading its next book</span></div><span class="sw on"></span></div>
+      <div class="item dis"><div class="text"><span class="t">New members</span><span class="c">When someone joins a club you run</span></div><span class="sw dis"></span></div>
+    </div>
+    <p class="after">Sign in with any of these. The last one can't be unlinked.</p>
+  </div>
+</div>
+
+<div class="spec">
+  <div><b>Group</b>Optional Eyebrow heading (<code>contentMuted</code>) over a Standard card: <code>card</code> role, card radius; on light, a <code>divider</code> border and the card shadow. Optional Caption note under it. 24 between groups.</div>
+  <div><b>Row</b>52 min height, 16 side padding, 12 gap. Label text, optional Caption under it. Hairline <code>divider</code> between rows, inset 16 from the start. The whole row is the target, except when it ends in a button (pill, Text button): then only the button is.</div>
+  <div><b>Trailing</b>Chevron: opens a page. External-link: opens the browser. Nothing: opens a sheet or dialog in place. Or one control (Switch, Segmented, Outlined pill, Text button); an optional Caption value before a chevron.</div>
+  <div><b>States</b>Disabled: text drops to <code>disabled</code>. Web: hover fills the row with <code>cardAlt</code>; keyboard focus is the 2px copper ring inside the row. No pressed color on mobile beyond the platform ripple/highlight.</div>
+</div>
+
+<!-- ═════ notice ═════ -->
+<div class="panel">
+  <div class="title">Settings Notice · dark · blocked</div>
+  <div class="notice">
+    <span class="ic" style="--i:url(../assets/icons/ic_info.svg)"></span>
+    <div>
+      <div class="t">Notifications are off for Kluvs</div>
+      <div class="c">Turn them on in your phone's settings to get any of these.</div>
+      <span class="primary">Open Phone Settings</span>
+    </div>
+  </div>
+</div>
+
+<div class="panel" data-surface="light">
+  <div class="title">Settings Notice · light · not asked yet</div>
+  <div class="notice">
+    <span class="ic" style="--i:url(../assets/icons/ic_info.svg)"></span>
+    <div>
+      <div class="t">Notifications aren't on yet</div>
+      <div class="c">Allow them to get any of these.</div>
+      <span class="primary">Turn On</span>
+    </div>
+  </div>
+</div>
+
+<div class="spec">
+  <div><b>Notice</b>Highlighted card (<code>docs/cards.md</code>): copper-tinted fill, 1.5px copper border, 16 padding, at the top of the page, 24 above the first group.</div>
+  <div><b>Content</b><code>ic_info</code> 20 in <code>accent</code>; Label title; Caption body; one Primary button. It is the page's one accent: nothing else on the page works until it's dealt with.</div>
+  <div><b>When</b>A condition outside the app stops the page's settings from working. The rows below stay, disabled, showing their values.</div>
+  <div><b>Not</b>An error, an offline state or a Snackbar. It never shows on a page whose settings still work.</div>
+</div>
+
+</div></body></html>
