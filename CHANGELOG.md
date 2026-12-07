@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Added — Push notifications
+
+- `docs/notifications.md`: the wording of the five push types (reminders at 24 hours and 1 hour, new discussion, session started, member joined), with fallbacks for a missing member name or book title, the no-times rule, who receives each type, and the Android channel name "Book club activity". The title is always the club's name.
+
 ### Added — Avatar Stack fill mode
 
 - **Fill mode** (`docs/avatars.md` § Fill mode, `component.avatar-stack.fill`, `.kluvs-avatar-stack--fill`): one centered row of `lg` avatars, as many as fit the width, ending in `+N` when not everyone fits. N counts from the member total, not from the avatars sent. For showing a club's size, starting with the Join screen.

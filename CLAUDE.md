@@ -27,6 +27,7 @@ A **static design system** for Kluvs — a dark-themed book-club mobile app. No 
 | `docs/illustrations.md` | Woodcut spot illustrations — style, inks, accent rule, layout, catalog, and the locked generation prompt. |
 | `docs/icons.md` | Icon registry (Kluvs name → Material Symbol, fill, use), naming, fill rule, brand marks, export. |
 | `docs/inputs.md` | Form field states and anatomy. |
+| `docs/notifications.md` | Push notification wording — titles, bodies, fallbacks, recipients, Android channel name. |
 | `docs/members.md` | Member rows and Role Eyebrow identification. |
 | `docs/modal.md` | Modal anatomy spec — three-zone layout and platform notes. |
 | `docs/navigation.md` | App shell navigation — TopBar, Tabs, and BottomNav. |
