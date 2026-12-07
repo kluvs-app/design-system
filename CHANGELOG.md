@@ -15,6 +15,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+## [2.15.0] — 2026-12-06
+
 ### Added — Settings
 
 - `docs/settings-list.md`: the **Settings List**, grouped rows for Settings and its pages. A row's trailing mark says where it goes (chevron: a page; external-link: the browser; nothing: a sheet or dialog), or it ends in one control (Switch, Segmented Control, Outlined pill, Text button). Rows ending in a button are tappable only on the button. Web hover and focus. Plus the **Settings Notice**, a Highlighted card with a Primary button for a condition outside the app that stops a page's settings from working (notifications off or not allowed yet). New `component.settings-list` tokens. Only for Settings; other lists keep their own specs.
