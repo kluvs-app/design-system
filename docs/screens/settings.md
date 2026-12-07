@@ -1,0 +1,72 @@
+# Settings screen
+
+Where a member manages their profile, notifications, theme and account, and signs out. Settings is a short index: one row or control per area, and anything longer moves to its own page or opens in a sheet. This doc covers **composition only**: which parts go where, on each page and in each state. Every part's own look lives in its component doc, linked below; values live in `tokens.json`.
+
+Mobile only for now; web has no Settings page yet.
+
+Mock: `preview/screens-settings.html`.
+
+## Entry and navigation
+
+- Opened from the Me screen. Settings and its pages stay inside the tab shell: the bottom nav stays, with Me selected (`docs/navigation.md` § 5).
+- Each page's top bar has the back arrow and an Eyebrow naming the page ("Settings", "Notifications", "Account"), nothing else (`docs/navigation.md` § 1).
+- Every list on these pages is a Settings List (`docs/settings-list.md`); its trailing marks say where each row goes.
+
+## Settings, top to bottom
+
+1. **Profile row**, a group of its own with no heading: the member's own avatar, `lg` (`docs/avatars.md`; their photo, else the own-user color), the member's name in Title M, their handle in Caption, and the value "Edit". Opens the Edit Profile sheet.
+2. **Notifications:** one row, "Push notifications", with a value summarizing the Notifications page and a chevron. The value is "All on", "N on", "Off", or "Off in phone settings" when the system blocks Kluvs.
+3. **Appearance:** one row, "Theme", with a Segmented Control (`docs/buttons.md`): System / Dark / Light. The change applies at once.
+4. **Account:** one row with the account's email as the label and, as the caption, the sign-in methods it has, in the fixed order below ("Email, Google, Discord and Apple"; "Google"). Opens the Account page.
+5. **About:** "Help & FAQ" (opens the FAQ in the browser) and "Credits" (opens the Credits sheet).
+6. **Legal:** "Privacy Policy", "Terms of Use" and "Data Deletion", all opening in the browser. Data Deletion has the caption "How we delete your data, and how to ask", so it doesn't read as a second Delete Account.
+7. **Sign Out**, an Outlined button (`docs/buttons.md`) with `ic_sign_out`, full width, `spacing.8` below the last group.
+8. **Version:** "Version: x.y.z" in the Mono family, `contentMuted`, right-aligned, `spacing.4` under Sign Out. Not italic.
+
+Gutters are `spacing.5`.
+
+## Notifications page
+
+Two groups, each row a Switch (`docs/switch.md`) with a caption saying what it covers. The wording matches who receives each push (`docs/notifications.md`).
+
+| Group | Label | Caption | Push types |
+|---|---|---|---|
+| Discussions | Reminders | A day and an hour before discussions you're going to | `discussion_reminder_24h`, `discussion_reminder_1h` |
+| Discussions | New discussions | When one is scheduled in your clubs | `new_discussion` |
+| Clubs | New book | When a club starts reading its next book | `session_started` |
+| Clubs | New members | When someone joins a club you run | `member_joined` |
+
+- **New members** is shown only to members who own or run at least one club; nobody else receives it.
+- The Clubs group has the note "These apply to every club you're in."
+- **Blocked by the system** (permission denied, or the channel turned off): the Settings Notice (`docs/settings-list.md` § Notice) sits on top, "Notifications are off for Kluvs" / "Turn them on in your phone's settings to get any of these." with "Open Phone Settings". The switches go disabled and keep their values.
+- **Not asked yet** (first run on Android 13+, not determined on iOS): the same notice, "Notifications aren't on yet" / "Allow them to get any of these." with "Turn On", which asks for the permission.
+
+## Account page
+
+1. **Sign-in methods** group: always all four rows, in this order, each with its mark as the leading icon (`ic_email`, then the brand marks from `assets/brands/`):
+
+   | Method | Linked: caption | Linked: action | Not linked: caption | Not linked: action |
+   |---|---|---|---|---|
+   | Email | The address | None | "Add a password to sign in with your email" | "Add" (opens the password sheet, titled "Add Password") |
+   | Google | The Google address | "Unlink" | "Not linked" | "Link" |
+   | Discord | The Discord handle | "Unlink" | "Also connects you to the Kluvs bot" | "Link" |
+   | Apple | The Apple address (a private relay address as is) | "Unlink" | "Not linked" | "Link" |
+
+   "Link" and "Add" are Outlined pills; "Unlink" is a grey Text button and confirms first. **The last linked method has no Unlink**, so nobody locks themselves out. The group's note reads "Sign in with any of these. The last one can't be unlinked."
+2. **Change Password**, a group of its own with no heading, only when the account has a password. Opens the Change Password sheet.
+3. **Delete Account**, a Text button in `danger`, centered at the bottom of the page, apart from everything else. Opens the Delete Account dialog.
+
+## Sheets and dialogs
+
+All follow `docs/modal.md`: bottom sheets for forms, centered dialogs for confirmations, neutral titles.
+
+- **Edit Profile** (sheet): the own avatar, `xl`, with a Text button "Change Photo" under it, then Name and Handle fields (`docs/inputs.md`; the handle with its "@" prefix and the helper "How people find and mention you."). Footer: Cancel and Save; Save is disabled until something changes.
+- **Change Password / Add Password** (sheet): New password and Confirm password fields. Footer: Cancel and Update. Success closes the sheet with the snackbar "Password updated" (`docs/states.md` § 4).
+- **Credits** (sheet): unchanged.
+- **Sign Out** (dialog): "Are you sure you want to sign out?", Cancel and "Sign Out" in `accent`. Signing out isn't destructive.
+- **Delete Account** (dialog): "This will permanently delete your account. This action is immediate and cannot be undone. If you're the sole admin of a club, ownership will automatically transfer to another member — or the club will be deleted if you're its only member." Cancel and "Delete Account" in `danger`.
+- **Unlink** (dialog): "Unlink {Provider}?" / "You won't be able to sign in with {Provider} any more." For Discord it adds "The Kluvs bot won't know you either." Cancel and "Unlink" in `danger`.
+
+## Sign Out lives here only
+
+Sign Out is on Settings and nowhere else; the Me screen's overflow menu no longer has it.

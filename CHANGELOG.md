@@ -15,6 +15,13 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Added — Settings
+
+- `docs/settings-list.md`: the **Settings List**, grouped rows for Settings and its pages. A row's trailing mark says where it goes (chevron: a page; external-link: the browser; nothing: a sheet or dialog), or it ends in one control (Switch, Segmented Control, Outlined pill, Text button). Rows ending in a button are tappable only on the button. Web hover and focus. Plus the **Settings Notice**, a Highlighted card with a Primary button for a condition outside the app that stops a page's settings from working (notifications off or not allowed yet). New `component.settings-list` tokens. Only for Settings; other lists keep their own specs.
+- `docs/screens/settings.md`: the Settings screen on mobile. A short index (profile row, Push notifications, Theme, Account, About, Legal, Sign Out, version), a Notifications page (switches with captions, two groups, New members only for owners and admins, the notice), and an Account page listing all four sign-in methods (Email, Google, Discord, Apple) with Link, Unlink and Add, never unlinking the last one. Edit Profile and Change Password move into sheets; Legal is flat on the main page. Sign Out moves here from the Me menu. Delete Account is a red Text button at the bottom of Account. The version line is Mono, right-aligned.
+- Notification labels: "Discussion reminders" → "Reminders", "Session started" → "New book". Push types keep their names.
+- Mocks: `preview/screens-settings.html`, `preview/components-settings-list.html`. No web Settings page yet.
+
 ### Added — Push notifications
 
 - `docs/notifications.md`: the wording of the five push types (reminders at 24 hours and 1 hour, new discussion, session started, member joined), with fallbacks for a missing member name or book title, the no-times rule, who receives each type, and the Android channel name "Book club activity". The title is always the club's name.

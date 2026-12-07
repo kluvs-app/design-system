@@ -1,0 +1,581 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Settings — mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
+  .page{box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:24px}
+  .page-head h1{font:500 24px/30px var(--kluvs-font-serif);margin:0 0 4px}
+  .page-head p{margin:0;font-size:13px;color:#666;max-width:900px;line-height:1.5}
+  .page h2.part{font:500 19px/24px var(--kluvs-font-serif);margin:16px 0 0}
+  .row{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}
+  .col{width:390px;display:flex;flex-direction:column;gap:12px}
+  .label{font-size:11px;font-weight:600;color:#666;letter-spacing:.04em;text-transform:uppercase}
+  .notes{font-size:12px;line-height:1.55;color:#444;margin:0;padding-left:18px}
+  .notes li{margin-bottom:6px}
+  .notes b{color:#1A1A1A}
+
+  /* ── surface roles (docs/colors.md), dark default, light via data-surface ── */
+  .phone{--bg:var(--kluvs-warm-dark-base);--card:var(--kluvs-warm-dark-card);--div:var(--kluvs-warm-dark-card-2);--bar:var(--kluvs-warm-dark-bar);--nav:var(--kluvs-warm-dark-nav);
+         --fg:var(--kluvs-content-dark-primary);--fg2:var(--kluvs-content-dark-secondary);--muted:var(--kluvs-warm-fg-tertiary);--ph:var(--kluvs-warm-fg-placeholder);--lv:var(--kluvs-warm-fg-primary);--dis:var(--kluvs-warm-fg-disabled);--scrim:rgba(0,0,0,.70)}
+  .phone[data-surface="light"]{--bg:var(--kluvs-surface-light);--card:var(--kluvs-surface-light-raised);--div:var(--kluvs-divider-light);--bar:var(--kluvs-surface-light-bar);--nav:var(--kluvs-surface-light-raised);
+         --fg:var(--kluvs-content-light-primary);--fg2:var(--kluvs-content-light-secondary);--muted:var(--kluvs-content-light-tertiary);--ph:var(--kluvs-content-light-placeholder);--lv:var(--kluvs-warm-dark-base);--dis:var(--kluvs-content-light-disabled);--scrim:rgba(0,0,0,.50)}
+
+  .phone{position:relative;width:390px;height:844px;border-radius:28px;overflow:hidden;background:var(--bg);color:var(--fg);border:1px solid var(--bar);display:flex;flex-direction:column}
+  .phone.tall{height:auto}
+  .phone[data-surface="light"]{border-color:#E0D8CB}
+  .status{height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:500 13px/1 var(--kluvs-font-sans);color:var(--lv)}
+
+  .ic{display:inline-block;flex-shrink:0;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .ic.s16{width:16px;height:16px}.ic.s18{width:18px;height:18px}.ic.s20{width:20px;height:20px}
+
+  .appbar{height:56px;flex-shrink:0;display:flex;align-items:center;padding:0 4px 0 8px;gap:4px}
+  .iconbtn{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--lv)}
+  .appbar .kluvs-eyebrow{flex:1;color:var(--muted)}
+
+  .body{flex:1;display:flex;flex-direction:column;padding:8px 20px 24px;min-height:0}
+
+  /* ── settings groups: eyebrow over a card of rows ── */
+  .sec{margin-top:24px}
+  .sec:first-child{margin-top:0}
+  .sec > .kluvs-eyebrow{display:block;color:var(--muted);padding:0 4px 8px}
+  .group{background:var(--card);border-radius:var(--kluvs-radius-card);overflow:hidden}
+  .phone[data-surface="light"] .group{border:1px solid var(--div);box-shadow:var(--kluvs-shadow-card)}
+  .item{position:relative;min-height:52px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:10px 16px}
+  .item + .item::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--div)}
+  .item .text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .item .t{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-label-tracking);color:var(--fg)}
+  .item .c{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--muted)}
+  .item .val{font:400 var(--kluvs-caption-size)/1 var(--kluvs-font-sans);color:var(--muted);white-space:nowrap}
+  .item .chev{color:var(--muted)}
+  .item.dis .t,.item.dis .c{color:var(--dis)}
+  .item .brand{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .item .brand.discord{color:var(--kluvs-discord)}
+  .item .brand.apple{color:var(--fg)}
+
+  /* profile row */
+  .profile{padding:14px 16px;gap:14px}
+  .profile .kluvs-avatar{width:40px;height:40px;font-size:16px}
+  .profile .name{font:500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif);color:var(--fg)}
+
+  /* appearance row: label left, segmented right */
+  .appearance{justify-content:space-between}
+  .seg{display:flex;border:1px solid var(--div);border-radius:var(--kluvs-radius-pill);overflow:hidden;height:34px;box-sizing:border-box}
+  .seg span{display:flex;align-items:center;justify-content:center;padding:0 14px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--fg2);border-left:1px solid var(--div)}
+  .seg span:first-child{border-left:none}
+  .seg span.on{background:var(--kluvs-primary);color:var(--kluvs-on-primary)}
+
+  /* switch (docs/switch.md) */
+  .sw{position:relative;flex-shrink:0;width:48px;height:28px;border-radius:var(--kluvs-radius-pill);background:var(--div)}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--muted)}
+  .sw.on{background:var(--lv)}
+  .sw.on::after{left:23px;background:var(--bg)}
+  .sw.dis{background:var(--div)}.sw.dis::after{background:var(--dis)}
+  .sw.on.dis{background:var(--dis)}.sw.on.dis::after{background:var(--div)}
+
+  /* buttons */
+  .btn{height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--kluvs-radius-btn);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);white-space:nowrap}
+  .btn-outlined{border:1px solid var(--div);color:var(--fg);padding:0 24px}
+  .btn-outlined.sm{height:32px;padding:0 12px;border-radius:var(--kluvs-radius-pill)}
+  .btn-text{color:var(--fg2);padding:0 12px}
+  .btn-primary{background:var(--kluvs-primary);color:var(--kluvs-on-primary);padding:0 20px}
+  .btn-primary.off{background:var(--div);color:var(--ph)}
+
+  .foot-block{margin-top:32px;display:flex;flex-direction:column;gap:16px}
+  .version{align-self:flex-end;padding-right:4px;font:400 var(--kluvs-mono-size)/var(--kluvs-mono-line) var(--kluvs-font-mono);letter-spacing:var(--kluvs-mono-tracking);color:var(--muted)}
+  .btn-text.danger{color:var(--kluvs-danger)}
+  .after{margin:8px 4px 0;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+
+  /* notice card (system notifications off) */
+  .notice{display:flex;gap:12px;padding:16px;border-radius:var(--kluvs-radius-card);background:var(--kluvs-warm-dark-accent);border:1.5px solid var(--kluvs-primary);margin-bottom:24px}
+  .phone[data-surface="light"] .notice{background:var(--kluvs-primary-subtle)}
+  .notice .ic{color:var(--kluvs-primary);margin-top:1px}
+  .notice .t{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);color:var(--fg)}
+  .notice .c{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg2);margin:2px 0 12px}
+  .notice .btn{display:inline-flex}
+
+  .delete-link{margin-top:auto;padding-top:32px;display:flex;justify-content:center}
+
+  /* bottom nav (docs/navigation.md §5) */
+  .bnav{height:80px;flex-shrink:0;background:var(--nav);display:flex;align-items:flex-start;justify-content:space-around;padding-top:12px;box-sizing:border-box}
+  .bnav .tab{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 12px/16px var(--kluvs-font-sans);color:var(--muted)}
+  .bnav .pill{width:64px;height:32px;border-radius:var(--kluvs-radius-pill);display:flex;align-items:center;justify-content:center}
+  .bnav .tab.on{color:var(--kluvs-primary)}
+  .bnav .tab.on .pill{background:var(--kluvs-primary-subtle)}
+
+  /* sheets and dialogs (docs/modal.md) */
+  .scrim{position:absolute;inset:0;background:var(--scrim)}
+  .ghost{opacity:1}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bar);border-radius:var(--kluvs-radius-modal) var(--kluvs-radius-modal) 0 0;border-top:1px solid var(--div)}
+  .handle{width:32px;height:4px;border-radius:2px;background:var(--div);margin:10px auto 0}
+  .m-head{padding:16px 24px;border-bottom:1px solid var(--div)}
+  .m-head .kluvs-eyebrow{color:var(--fg2)}
+  .m-body{padding:24px;display:flex;flex-direction:column;gap:20px}
+  .m-foot{padding:12px 24px 34px;border-top:1px solid var(--div);display:flex;justify-content:space-between;align-items:center}
+  .dialog{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:var(--bar);border-radius:var(--kluvs-radius-modal);border:1px solid var(--div)}
+  .dialog .m-body{padding:20px 24px 8px;font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .dialog .m-body{padding:24px}
+  .dialog .m-foot{padding:8px 16px}
+  .tbtn{height:40px;display:flex;align-items:center;padding:0 12px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--fg2)}
+  .tbtn.copper{color:var(--kluvs-primary)}
+  .tbtn.danger{color:var(--kluvs-danger)}
+  .dz{padding:12px 14px;border-radius:var(--kluvs-radius-input);background:var(--kluvs-danger-subtle);border:1px solid var(--kluvs-danger-border-soft);font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg2)}
+
+  /* input field (docs/inputs.md) */
+  .field{position:relative}
+  .field .box{box-sizing:border-box;height:56px;display:flex;align-items:center;padding:0 16px;border-radius:var(--kluvs-radius-input);border:1px solid var(--div);background:var(--card);font:400 var(--kluvs-body-l-size)/1 var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-l-tracking);color:var(--fg)}
+  .field .box .pre{color:var(--muted)}
+  .field .box.focus{border:2px solid var(--kluvs-primary);padding:0 15px}
+  .field .box .ph{color:var(--ph)}
+  .field .lbl{position:absolute;top:-8px;left:12px;padding:0 4px;background:var(--bar);font:500 12px/16px var(--kluvs-font-sans);color:var(--muted)}
+  .field .lbl.focus{color:var(--kluvs-primary)}
+  .field .help{margin:6px 16px 0;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .photo{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .photo .kluvs-avatar{width:88px;height:88px;font-size:35px}
+</style></head>
+<body><div class="page">
+
+<div class="page-head">
+  <h1>Settings · mock v1</h1>
+  <p>Mobile. Settings becomes a short index: who you are, then one row or control per area, then Sign Out. Notifications and Account move to their own pages; About and Legal stay flat on the main page; profile editing, password and Credits open as bottom sheets; Sign Out and Delete Account confirm in centered dialogs (<code>docs/modal.md</code>). Rows are neutral, grouped on cards; copper is left for the one active state on each view. Web has no Settings page yet; that's a follow-up.</p>
+</div>
+
+<h2 class="part">Pages</h2>
+<div class="row">
+
+<!-- ═════════════ A · Settings (dark) ═════════════ -->
+<div class="col">
+  <div class="label">A · Settings · dark · full length</div>
+  <div class="phone tall">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Settings</span>
+    </div>
+    <div class="body">
+      <div class="sec">
+        <div class="group">
+          <div class="item profile">
+            <div class="kluvs-avatar kluvs-avatar--primary">MR</div>
+            <div class="text"><span class="name">Maya Ruiz</span><span class="c">@mayareads</span></div>
+            <span class="val">Edit</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <span class="kluvs-eyebrow">Notifications</span>
+        <div class="group">
+          <div class="item"><div class="text"><span class="t">Push notifications</span></div><span class="val">All on</span><span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <span class="kluvs-eyebrow">Appearance</span>
+        <div class="group">
+          <div class="item appearance"><span class="t">Theme</span><div class="seg"><span class="on">System</span><span>Dark</span><span>Light</span></div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <span class="kluvs-eyebrow">Account</span>
+        <div class="group">
+          <div class="item">
+            <div class="text"><span class="t">maya.ruiz@hey.com</span><span class="c">Email, Google, Discord and Apple</span></div>
+            <span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <span class="kluvs-eyebrow">About</span>
+        <div class="group">
+          <div class="item"><div class="text"><span class="t">Help &amp; FAQ</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+          <div class="item"><div class="text"><span class="t">Credits</span></div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <span class="kluvs-eyebrow">Legal</span>
+        <div class="group">
+          <div class="item"><div class="text"><span class="t">Privacy Policy</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+          <div class="item"><div class="text"><span class="t">Terms of Use</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+          <div class="item"><div class="text"><span class="t">Data Deletion</span><span class="c">How we delete your data, and how to ask</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+        </div>
+      </div>
+
+      <div class="foot-block">
+        <div class="btn btn-outlined"><span class="ic s18" style="--i:url(../assets/icons/ic_sign_out.svg)"></span>Sign Out</div>
+        <span class="version">Version: 0.2.0</span>
+      </div>
+    </div>
+    <div class="bnav">
+      <div class="tab on"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_profile.svg)"></span></span>Me</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_club_outlined.svg)"></span></span>Kluvs</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_book_outlined.svg)"></span></span>Books</div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>About one screen long</b> instead of three: the form, the four switches and the five link rows are gone from this page.</li>
+    <li><b>Profile row</b> (own avatar <code>lg</code>, copper without a photo, name in Title M serif, @handle) opens the Edit Profile sheet (G). The whole row is the target; "Edit" is a hint, not a button. No copper pencil on the avatar.</li>
+    <li><b>Groups:</b> Eyebrow over a Standard card; rows are Label text, 52 min height, inset hairlines. The trailing mark says where a row goes: chevron = a page, external-link = the browser, nothing = a sheet or dialog over this page (Credits).</li>
+    <li><b>Notifications</b> is one row with a summary: "All on", "3 on", "Off", or "Off in phone settings" when the OS blocks them.</li>
+    <li><b>Theme</b> is set in place with the Segmented control (System / Dark / Light). It's the only copper on the page besides the nav's active tab.</li>
+    <li><b>Account</b> row: the account's email, and under it every sign-in method it has, in a fixed order (Email, Google, Discord, Apple).</li>
+    <li><b>About and Legal</b> are flat on this page: every row opens straight to its target. No Legal sub-page. Data Deletion gets a caption so it doesn't read as a second Delete Account.</li>
+    <li><b>Sign Out</b> (Outlined, full width, neutral) confirms first (I). It leaves the Me overflow menu.</li>
+    <li><b>Version: 0.2.0</b> right-aligned, Mono family.</li>
+  </ul>
+</div>
+
+<!-- ═════════════ A2 · Settings (light) ═════════════ -->
+<div class="col">
+  <div class="label">A2 · Settings · light · Google only</div>
+  <div class="phone tall" data-surface="light">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Settings</span>
+    </div>
+    <div class="body">
+      <div class="sec">
+        <div class="group">
+          <div class="item profile">
+            <div class="kluvs-avatar kluvs-avatar--primary">MR</div>
+            <div class="text"><span class="name">Maya Ruiz</span><span class="c">@mayareads</span></div>
+            <span class="val">Edit</span>
+          </div>
+        </div>
+      </div>
+      <div class="sec">
+        <span class="kluvs-eyebrow">Notifications</span>
+        <div class="group">
+          <div class="item"><div class="text"><span class="t">Push notifications</span></div><span class="val">3 on</span><span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span></div>
+        </div>
+      </div>
+      <div class="sec">
+        <span class="kluvs-eyebrow">Appearance</span>
+        <div class="group">
+          <div class="item appearance"><span class="t">Theme</span><div class="seg"><span>System</span><span>Dark</span><span class="on">Light</span></div></div>
+        </div>
+      </div>
+      <div class="sec">
+        <span class="kluvs-eyebrow">Account</span>
+        <div class="group">
+          <div class="item">
+            <div class="text"><span class="t">maya.ruiz@gmail.com</span><span class="c">Google</span></div>
+            <span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span>
+          </div>
+        </div>
+      </div>
+      <div class="sec">
+        <span class="kluvs-eyebrow">About</span>
+        <div class="group">
+          <div class="item"><div class="text"><span class="t">Help &amp; FAQ</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+          <div class="item"><div class="text"><span class="t">Credits</span></div></div>
+        </div>
+      </div>
+      <div class="sec">
+        <span class="kluvs-eyebrow">Legal</span>
+        <div class="group">
+          <div class="item"><div class="text"><span class="t">Privacy Policy</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+          <div class="item"><div class="text"><span class="t">Terms of Use</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+          <div class="item"><div class="text"><span class="t">Data Deletion</span><span class="c">How we delete your data, and how to ask</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div>
+        </div>
+      </div>
+      <div class="foot-block">
+        <div class="btn btn-outlined"><span class="ic s18" style="--i:url(../assets/icons/ic_sign_out.svg)"></span>Sign Out</div>
+        <span class="version">Version: 0.2.0</span>
+      </div>
+    </div>
+    <div class="bnav">
+      <div class="tab on"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_profile.svg)"></span></span>Me</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_club_outlined.svg)"></span></span>Kluvs</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_book_outlined.svg)"></span></span>Books</div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li>Same page on light, for someone with only Google and one notification type off.</li>
+    <li>Picking Light here switches the app at once; the segmented control is the only place theme is set on mobile.</li>
+  </ul>
+</div>
+
+<!-- ═════════════ B · Notifications ═════════════ -->
+<div class="col">
+  <div class="label">B · Notifications</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Notifications</span>
+    </div>
+    <div class="body">
+      <div class="sec">
+        <span class="kluvs-eyebrow">Discussions</span>
+        <div class="group">
+          <div class="item"><div class="text"><span class="t">Reminders</span><span class="c">A day and an hour before discussions you're going to</span></div><span class="sw on"></span></div>
+          <div class="item"><div class="text"><span class="t">New discussions</span><span class="c">When one is scheduled in your clubs</span></div><span class="sw on"></span></div>
+        </div>
+      </div>
+      <div class="sec">
+        <span class="kluvs-eyebrow">Clubs</span>
+        <div class="group">
+          <div class="item"><div class="text"><span class="t">New book</span><span class="c">When a club starts reading its next book</span></div><span class="sw on"></span></div>
+          <div class="item"><div class="text"><span class="t">New members</span><span class="c">When someone joins a club you run</span></div><span class="sw"></span></div>
+        </div>
+        <p class="after">These apply to every club you're in.</p>
+      </div>
+    </div>
+    <div class="bnav">
+      <div class="tab on"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_profile.svg)"></span></span>Me</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_club_outlined.svg)"></span></span>Kluvs</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_book_outlined.svg)"></span></span>Books</div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>Every switch says what it covers</b> in a caption, taken from who receives each push (<code>docs/notifications.md</code>). Rows toggle on tap and save at once.</li>
+    <li><b>Two groups</b>: Discussions (reminders, new) and Clubs (new book, new members).</li>
+    <li><b>Relabelled:</b> "Discussion reminders" → "Reminders" (the group names it), "Session started" → "New book" (members don't think in sessions; the push itself says "Now reading: …"). Labels only; the <code>session_started</code> type keeps its name.</li>
+    <li><b>New members</b> only appears for people who own or run at least one club, since nobody else ever receives it.</li>
+  </ul>
+</div>
+
+<!-- ═════════════ C · Notifications blocked by the OS ═════════════ -->
+<div class="col">
+  <div class="label">C · Notifications · off in phone settings</div>
+  <div class="phone" data-surface="light">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Notifications</span>
+    </div>
+    <div class="body">
+      <div class="notice">
+        <span class="ic s20" style="--i:url(../assets/icons/ic_info.svg)"></span>
+        <div>
+          <div class="t">Notifications are off for Kluvs</div>
+          <div class="c">Turn them on in your phone's settings to get any of these.</div>
+          <div class="btn btn-primary">Open Phone Settings</div>
+        </div>
+      </div>
+      <div class="sec">
+        <span class="kluvs-eyebrow">Discussions</span>
+        <div class="group">
+          <div class="item dis"><div class="text"><span class="t">Reminders</span><span class="c">A day and an hour before discussions you're going to</span></div><span class="sw on dis"></span></div>
+          <div class="item dis"><div class="text"><span class="t">New discussions</span><span class="c">When one is scheduled in your clubs</span></div><span class="sw on dis"></span></div>
+        </div>
+      </div>
+      <div class="sec">
+        <span class="kluvs-eyebrow">Clubs</span>
+        <div class="group">
+          <div class="item dis"><div class="text"><span class="t">New book</span><span class="c">When a club starts reading its next book</span></div><span class="sw on dis"></span></div>
+          <div class="item dis"><div class="text"><span class="t">New members</span><span class="c">When someone joins a club you run</span></div><span class="sw dis"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="bnav">
+      <div class="tab on"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_profile.svg)"></span></span>Me</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_club_outlined.svg)"></span></span>Kluvs</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_book_outlined.svg)"></span></span>Books</div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>When the OS blocks Kluvs</b> (permission denied, or the channel turned off), a Highlighted notice sits on top with a copper Primary button to the system settings: the page's one accent, because nothing else here works until it's fixed. The switches go disabled but keep showing their values, so nothing looks lost.</li>
+    <li>Checked again whenever the page comes back into view, so returning from system settings updates it.</li>
+    <li>Not yet asked (Android 13+ first run, iOS not determined): the same notice with "Turn On", which asks for the permission instead.</li>
+  </ul>
+</div>
+
+<!-- ═════════════ D · Account ═════════════ -->
+<div class="col">
+  <div class="label">D · Account · every sign-in method</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Account</span>
+    </div>
+    <div class="body">
+      <div class="sec">
+        <span class="kluvs-eyebrow">Sign-in methods</span>
+        <div class="group">
+          <div class="item">
+            <span class="brand"><span class="ic s18" style="--i:url(../assets/icons/ic_email.svg);color:var(--muted)"></span></span>
+            <div class="text"><span class="t">Email</span><span class="c">maya.ruiz@hey.com</span></div>
+          </div>
+          <div class="item">
+            <span class="brand"><img src="../assets/brands/brand_google.svg" width="18" height="18" alt=""/></span>
+            <div class="text"><span class="t">Google</span><span class="c">maya.ruiz@gmail.com</span></div>
+            <div class="btn btn-text">Unlink</div>
+          </div>
+          <div class="item">
+            <span class="brand discord"><span class="ic s18" style="--i:url(../assets/brands/brand_discord.svg)"></span></span>
+            <div class="text"><span class="t">Discord</span><span class="c">@mayareads</span></div>
+            <div class="btn btn-text">Unlink</div>
+          </div>
+          <div class="item">
+            <span class="brand apple"><span class="ic s18" style="--i:url(../assets/brands/brand_apple.svg)"></span></span>
+            <div class="text"><span class="t">Apple</span><span class="c">x7k2p9qd@privaterelay.appleid.com</span></div>
+            <div class="btn btn-text">Unlink</div>
+          </div>
+        </div>
+        <p class="after">Sign in with any of these. The last one can't be unlinked.</p>
+      </div>
+      <div class="sec">
+        <div class="group">
+          <div class="item"><div class="text"><span class="t">Change Password</span></div></div>
+        </div>
+      </div>
+      <div class="delete-link"><div class="btn btn-text danger">Delete Account</div></div>
+    </div>
+    <div class="bnav">
+      <div class="tab on"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_profile.svg)"></span></span>Me</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_club_outlined.svg)"></span></span>Kluvs</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_book_outlined.svg)"></span></span>Books</div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>One list of sign-in methods</b>, always all four, in a fixed order. A linked method shows what it's linked to: the address (Apple's private relay as is) or the Discord handle.</li>
+    <li><b>Unlink</b> (grey Text button) confirms first, and disappears when only one method is left, so nobody locks themselves out. Email has no Unlink; its row carries the password instead.</li>
+    <li><b>Discord</b> is also how the bot knows you (<code>discord_id</code>), so linking it here is the same link the bot needs. To check in the backend.</li>
+    <li><b>Change Password</b> sits apart, under the list, for accounts that have one; it opens a sheet (H).</li>
+    <li><b>Delete Account</b>: red Text button, alone at the very bottom of the page. The dialog's action is red too (J).</li>
+  </ul>
+</div>
+
+<!-- ═════════════ D2 · Account (email, linked) ═════════════ -->
+<div class="col">
+  <div class="label">D2 · Account · Google only · light</div>
+  <div class="phone" data-surface="light">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="appbar">
+      <span class="iconbtn"><span class="ic" style="--i:url(../assets/icons/ic_back.svg)"></span></span>
+      <span class="kluvs-eyebrow">Account</span>
+    </div>
+    <div class="body">
+      <div class="sec">
+        <span class="kluvs-eyebrow">Sign-in methods</span>
+        <div class="group">
+          <div class="item">
+            <span class="brand"><span class="ic s18" style="--i:url(../assets/icons/ic_email.svg);color:var(--muted)"></span></span>
+            <div class="text"><span class="t">Email</span><span class="c">Add a password to sign in with your email</span></div>
+            <div class="btn btn-outlined sm">Add</div>
+          </div>
+          <div class="item">
+            <span class="brand"><img src="../assets/brands/brand_google.svg" width="18" height="18" alt=""/></span>
+            <div class="text"><span class="t">Google</span><span class="c">maya.ruiz@gmail.com</span></div>
+          </div>
+          <div class="item">
+            <span class="brand discord"><span class="ic s18" style="--i:url(../assets/brands/brand_discord.svg)"></span></span>
+            <div class="text"><span class="t">Discord</span><span class="c">Also connects you to the Kluvs bot</span></div>
+            <div class="btn btn-outlined sm">Link</div>
+          </div>
+          <div class="item">
+            <span class="brand apple"><span class="ic s18" style="--i:url(../assets/brands/brand_apple.svg)"></span></span>
+            <div class="text"><span class="t">Apple</span><span class="c">Not linked</span></div>
+            <div class="btn btn-outlined sm">Link</div>
+          </div>
+        </div>
+        <p class="after">Sign in with any of these. The last one can't be unlinked.</p>
+      </div>
+      <div class="delete-link"><div class="btn btn-text danger">Delete Account</div></div>
+    </div>
+    <div class="bnav">
+      <div class="tab on"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_profile.svg)"></span></span>Me</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_club_outlined.svg)"></span></span>Kluvs</div>
+      <div class="tab"><span class="pill"><span class="ic" style="--i:url(../assets/icons/ic_book_outlined.svg)"></span></span>Books</div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>Only Google:</b> no Unlink anywhere (it's the last method), no Change Password (there's no password).</li>
+    <li><b>Unlinked methods</b> get an Outlined pill: "Link" runs that provider's sign-in and attaches it; Email's "Add" opens the password sheet (H) titled "Add Password".</li>
+    <li>Not linked, the caption says what linking gives you (the bot, for Discord), or just "Not linked".</li>
+  </ul>
+</div>
+
+</div>
+
+<h2 class="part">Sheets and dialogs</h2>
+<div class="row">
+
+<!-- ═════════════ G · Edit Profile sheet ═════════════ -->
+<div class="col">
+  <div class="label">G · Edit Profile · sheet · edited</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="m-head"><span class="kluvs-eyebrow">Edit Profile</span></div>
+      <div class="m-body">
+        <div class="photo"><div class="kluvs-avatar kluvs-avatar--primary">MR</div><div class="btn btn-text">Change Photo</div></div>
+        <div class="field"><div class="box focus">Maya Ruíz</div><span class="lbl focus">Name</span></div>
+        <div class="field"><div class="box"><span class="pre">@</span>mayareads</div><span class="lbl">Handle</span><div class="help">How people find and mention you.</div></div>
+      </div>
+      <div class="m-foot"><span class="tbtn">Cancel</span><div class="btn btn-primary">Save</div></div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li>The old inline form moves into a bottom sheet (edit flows are sheets on mobile). Save is copper and disabled until something changes.</li>
+    <li><b>Change Photo</b> (Text button under the avatar) opens the photo picker; a photo already set adds "Remove Photo" to that picker.</li>
+  </ul>
+</div>
+
+<!-- ═════════════ H · Change Password sheet ═════════════ -->
+<div class="col">
+  <div class="label">H · Change Password · sheet · light</div>
+  <div class="phone" data-surface="light">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="m-head"><span class="kluvs-eyebrow">Change Password</span></div>
+      <div class="m-body">
+        <div class="field"><div class="box focus"><span class="ph">At least 8 characters</span></div><span class="lbl focus">New password</span></div>
+        <div class="field"><div class="box"></div><span class="lbl">Confirm password</span></div>
+      </div>
+      <div class="m-foot"><span class="tbtn">Cancel</span><div class="btn btn-primary off">Update</div></div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li>Same rules and errors as today's change-password flow; only the container changes. Success closes the sheet with a snackbar ("Password updated").</li>
+  </ul>
+</div>
+
+<!-- ═════════════ I · Sign Out dialog ═════════════ -->
+<div class="col">
+  <div class="label">I · Sign Out · dialog</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="scrim"></div>
+    <div class="dialog">
+      <div class="m-head"><span class="kluvs-eyebrow">Sign Out</span></div>
+      <div class="m-body">Are you sure you want to sign out?</div>
+      <div class="m-foot"><span class="tbtn">Cancel</span><span class="tbtn copper">Sign Out</span></div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li>Today's <code>ConfirmationDialog</code> and copy, unchanged: Cancel leading, action trailing, hairlines above and below the body. Signing out isn't destructive, so the action is copper.</li>
+  </ul>
+</div>
+
+<!-- ═════════════ J · Delete Account dialog ═════════════ -->
+<div class="col">
+  <div class="label">J · Delete Account · dialog</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
+    <div class="scrim"></div>
+    <div class="dialog">
+      <div class="m-head"><span class="kluvs-eyebrow">Delete Account</span></div>
+      <div class="m-body">This will permanently delete your account. This action is immediate and cannot be undone. If you're the sole admin of a club, ownership will automatically transfer to another member — or the club will be deleted if you're its only member.</div>
+      <div class="m-foot"><span class="tbtn">Cancel</span><span class="tbtn danger">Delete Account</span></div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li>Today's dialog and copy. Neutral title (per the modal rule; the app colors it red today), red action.</li>
+  </ul>
+</div>
+
+</div>
+</div>
+</body></html>
