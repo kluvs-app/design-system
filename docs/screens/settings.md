@@ -16,7 +16,7 @@ Mock: `preview/screens-settings.html`.
 
 1. **Profile row**, a group of its own with no heading: the member's own avatar, `lg` (`docs/avatars.md`; their photo, else the own-user color), the member's name in Title M, their handle in Caption, and the value "Edit". Opens the Edit Profile sheet.
 2. **Notifications:** one row, "Push notifications", with a value summarizing the Notifications page and a chevron. The value is "All on", "N on", "Off", or "Off in phone settings" when the system blocks Kluvs.
-3. **Appearance:** one row, "Theme", with a Segmented Control (`docs/buttons.md`): System / Dark / Light. The change applies at once.
+3. **Appearance:** one row, "Theme", with a Segmented Control (`docs/buttons.md`): Dark / System / Light, System in the middle between the two fixed choices. The change applies at once.
 4. **Account:** one row with the account's email as the label and, as the caption, the sign-in methods it has, in the fixed order below ("Email, Google, Discord and Apple"; "Google"). Opens the Account page.
 5. **About:** "Help & FAQ" (opens the FAQ in the browser) and "Credits" (opens the Credits sheet).
 6. **Legal:** "Privacy Policy", "Terms of Use" and "Data Deletion", all opening in the browser. Data Deletion has the caption "How we delete your data, and how to ask", so it doesn't read as a second Delete Account.
