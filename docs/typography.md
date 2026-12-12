@@ -75,7 +75,7 @@ The canonical role → family map. Clients use this; they do not look at each ot
 | Featured row in a list (member row, own-progress row, "N books in progress", club list row, auth footer link text) | Title S + `feature` |
 | Reading content (account/legal text, member names) | Body L |
 | General supporting text, form and sheet copy | Body M |
-| Metadata (book card author/year, counts, hints, snackbar/error banner text, progress rows, Up Next date) | Caption |
+| Metadata (book card author/year, counts, hints, snackbar and form error text, progress rows, Up Next date) | Caption |
 | Short muted italic note ("Nothing here yet.") | Caption + `feature` |
 | Section headers, menu titles, sheet titles, badges | Eyebrow |
 | Buttons, nav items, dropdown value, offline banner | Label |

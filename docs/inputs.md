@@ -12,7 +12,8 @@ single-purpose fields.
 - **Label:** 12px IBM Plex Sans Medium, copper (focused) or grey (default).
 - **Field:** 48 high, 8px radius, 16px side padding, 14px text (`component.input-field.*`).
 - **Validation:** Red border and label for error states — callers supply the full message,
-  no "Error:" prefix is added by the component itself.
+  no "Error:" prefix is added by the component itself. A failure of the whole
+  submit is not a field error: see `docs/states.md` § 7 Form Error.
 - **Helper text:** muted hint text below the field, distinct from an error message — shown
   only when there's no error.
 

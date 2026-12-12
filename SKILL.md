@@ -18,7 +18,7 @@ Load these files in order — stop when you have enough context for the task:
   - `docs/navigation.md` — top bar contextual modes (root vs. detail), bottom nav destination rules, FAB usage, and screen-level shortcuts that skip a modal entirely (inline edit, OS image picker, OS share sheet)
   - `docs/typography.md` — the family/rung/modifier typography model — read before implementing any text style, not just when "typography" is explicitly the task
   - `docs/colors.md` — the semantic color-role layer (`card`, `bar`, `divider`, `content`, etc.), mapped to raw dark/light tokens per platform — read before implementing any surface/text color, not just when "colors" is explicitly the task
-  - `docs/states.md` — functional states: Loading, Error, Empty State (illustrations), Progress, and Snackbar (Success/Danger variants)
+  - `docs/states.md` — functional states: Loading, Error, Empty State (illustrations), Progress, Snackbar (Success/Danger variants), Form Error and Pull to Refresh
   - `docs/buttons.md` — button hierarchy: Primary, Secondary, Pill, and Segmented controls
   - `docs/cards.md` — Standard and Highlighted card containers
   - `docs/inputs.md` — form field anatomy and states, including PasswordField and InputField keyboard actions

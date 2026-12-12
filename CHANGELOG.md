@@ -15,6 +15,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Added (form errors and pull to refresh)
+
+- `docs/states.md` § 7 Form Error: a plain `ic_error` and Caption line in `danger`, between the last field and the submit button, for a submit that fails while its form stays open. It replaces the snackbar for that case and the inline banners clients shipped. `component.form-error`, `.kluvs-form-error`.
+- `docs/states.md` § 8 Pull to Refresh: mobile uses the Breathe·Tidal spinner in a `card` circle in place of the platform indicator; web has none. `component.pull-to-refresh`.
+
 ### Changed — Status colors
 
 - One red and one green for status, each with a dark and a light value under one name. `danger`: `#EF4444` → `#DB4A41` on dark, `#B0342D` on light. `success`: `#48A480` → `#7A9A48` on dark, `#4F6B2A` on light. Hover, subtle and soft-border variants follow. Light values are in `color.status.light-surface`; on web, `[data-surface="light"]` switches them.

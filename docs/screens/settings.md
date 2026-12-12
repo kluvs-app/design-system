@@ -61,7 +61,7 @@ Two groups, each row a Switch (`docs/switch.md`) with a caption saying what it c
 All follow `docs/modal.md`: bottom sheets for forms, centered dialogs for confirmations, neutral titles.
 
 - **Edit Profile** (sheet): the own avatar, `xl`, with a Text button "Change Photo" under it, then Name and Handle fields (`docs/inputs.md`; the handle with its "@" prefix and the helper "How people find and mention you."). Footer: Cancel and Save; Save is disabled until something changes.
-- **Change Password / Add Password** (sheet): New password and Confirm password fields. Footer: Cancel and Update. Success closes the sheet with the snackbar "Password updated" (`docs/states.md` § 4).
+- **Change Password / Add Password** (sheet): New password and Confirm password fields. Footer: Cancel and Update. A failed update keeps the sheet open with a Form Error (`docs/states.md` § 7). Success closes the sheet with the snackbar "Password updated" (`docs/states.md` § 4).
 - **Credits** (sheet): unchanged.
 - **Sign Out** (dialog): "Are you sure you want to sign out?", Cancel and "Sign Out" in `accent`. Signing out isn't destructive.
 - **Delete Account** (dialog): "This will permanently delete your account. This action is immediate and cannot be undone. If you're the sole admin of a club, ownership will automatically transfer to another member — or the club will be deleted if you're its only member." Cancel and "Delete Account" in `danger`.

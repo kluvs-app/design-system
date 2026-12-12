@@ -335,6 +335,17 @@
   color: var(--kluvs-danger);
 }
 
+/* ──── Form error — why a submitted form failed (docs/states.md) ──── */
+.kluvs-form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--kluvs-danger);
+  font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);
+  letter-spacing: var(--kluvs-caption-tracking);
+}
+.kluvs-form-error > :first-child { flex-shrink: 0; width: 16px; height: 16px; }
+
 /* ──── Snackbar — solid spine with the icon, tinted cover with the message (docs/states.md) ──── */
 .kluvs-snackbar {
   --kluvs-snackbar-spine: var(--kluvs-success);
