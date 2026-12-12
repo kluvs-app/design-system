@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; padding: 0; background: transparent; font-family: var(--kluvs-font-sans); -webkit-font-smoothing: antialiased; }
+.canvas { display: flex; gap: 24px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
+.surface { --bg: var(--kluvs-warm-dark-base); --card: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2); --fg: var(--kluvs-content-dark-primary); --muted: var(--kluvs-warm-fg-tertiary);
+  width: 390px; box-sizing: border-box; padding: 16px; border-radius: 16px; background: var(--bg); color: var(--fg); border: 1px solid var(--div); display: flex; flex-direction: column; gap: 12px; }
+[data-surface="light"].surface { --bg: var(--kluvs-surface-light); --card: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light); --fg: var(--kluvs-content-light-primary); --muted: var(--kluvs-content-light-tertiary); }
+.title { font: 600 10px/1 var(--kluvs-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+.title:first-child { margin-top: 0; }
+.ic { display: inline-block; flex-shrink: 0; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.i-check { --i: url(../assets/icons/ic_check.svg); } .i-error { --i: url(../assets/icons/ic_error.svg); } .i-close { --i: url(../assets/icons/ic_close.svg); }
+.over { position: relative; height: 150px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+.item { background: var(--card); border: 1px solid var(--div); border-radius: 12px; padding: 10px 16px; }
+.item .h { font: italic 500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif); }
+.item .c { font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); color: var(--muted); }
+.over .kluvs-snackbar { position: absolute; left: 0; bottom: 12px; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.text-danger { color: var(--kluvs-danger); font: 500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans); }
+.text-copper { color: var(--kluvs-primary); font: 500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans); }
+.fill { height: 40px; padding: 0 24px; border-radius: 12px; background: var(--kluvs-danger); color: var(--kluvs-on-primary); font: 500 var(--kluvs-label-size)/40px var(--kluvs-font-sans); }
+.fill:hover { background: var(--kluvs-danger-hover); }
+.field { height: 48px; box-sizing: border-box; border: 1px solid var(--kluvs-danger); border-radius: 8px; background: var(--card); padding: 0 16px; font: 400 14px/46px var(--kluvs-font-sans); }
+.err { color: var(--kluvs-danger); font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); margin-top: 6px; }
+.box { background: var(--kluvs-danger-subtle); border: 1px solid var(--kluvs-danger-border-soft); color: var(--kluvs-danger); border-radius: 8px; padding: 11px 14px; font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans); }
+.rsvp { display: flex; gap: 8px; }
+.yes, .no { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.yes { background: var(--kluvs-success-subtle); color: var(--kluvs-success); }
+.no { background: var(--kluvs-danger-subtle); color: var(--kluvs-danger); }
+.ready { display: flex; align-items: center; gap: 8px; font: 400 var(--kluvs-caption-size)/1 var(--kluvs-font-sans); color: var(--muted); }
+.ready .ic { color: var(--kluvs-success); }
+</style></head>
+<body><div class="canvas">
+
+  <div class="surface">
+    <div class="title">Success</div>
+    <div class="kluvs-snackbar"><span class="kluvs-snackbar__spine"><span class="ic i-check"></span></span><span class="kluvs-snackbar__message">Discussion updated</span></div>
+    <div class="title">Danger</div>
+    <div class="kluvs-snackbar kluvs-snackbar--danger"><span class="kluvs-snackbar__spine"><span class="ic i-error"></span></span><span class="kluvs-snackbar__message">Couldn't save changes. Please try again.</span></div>
+    <div class="title">Two lines</div>
+    <div class="kluvs-snackbar kluvs-snackbar--danger"><span class="kluvs-snackbar__spine"><span class="ic i-error"></span></span><span class="kluvs-snackbar__message">You're already in The Thursday Night Fantasy and Science Fiction Book Club.</span></div>
+    <div class="title">Over content</div>
+    <div class="over">
+      <div class="item"><div class="h">Chapters 1–8</div><div class="c">Mar 2 · 5 going</div></div>
+      <div class="item"><div class="h">Chapters 9–16</div><div class="c">Apr 6 · 3 going</div></div>
+      <div class="item"><div class="h">Chapters 17–24</div><div class="c">May 4 · 4 going</div></div>
+      <div class="kluvs-snackbar"><span class="kluvs-snackbar__spine"><span class="ic i-check"></span></span><span class="kluvs-snackbar__message">Discussion updated</span></div>
+    </div>
+    <div class="title">The same red elsewhere, next to copper</div>
+    <div class="line"><span class="text-copper">Copper text</span><span class="text-danger">Delete Account</span><span class="fill">Delete Club</span></div>
+    <div><div class="field">ana@</div><div class="err">Error: enter a valid email address.</div></div>
+    <div class="box">This will permanently delete your account.</div>
+    <div class="title">The same green elsewhere</div>
+    <div class="line"><span class="kluvs-btn-pill kluvs-btn-pill--success" style="gap:6px"><span class="ic i-check"></span>Copied</span><span class="rsvp"><span class="yes"><span class="ic i-check"></span></span><span class="no"><span class="ic i-close"></span></span></span><span class="ready">Ana is ready <span class="ic i-check"></span></span></div>
+  </div>
+
+  <div class="surface" data-surface="light">
+    <div class="title">Success</div>
+    <div class="kluvs-snackbar"><span class="kluvs-snackbar__spine"><span class="ic i-check"></span></span><span class="kluvs-snackbar__message">Discussion updated</span></div>
+    <div class="title">Danger</div>
+    <div class="kluvs-snackbar kluvs-snackbar--danger"><span class="kluvs-snackbar__spine"><span class="ic i-error"></span></span><span class="kluvs-snackbar__message">Couldn't save changes. Please try again.</span></div>
+    <div class="title">Two lines</div>
+    <div class="kluvs-snackbar kluvs-snackbar--danger"><span class="kluvs-snackbar__spine"><span class="ic i-error"></span></span><span class="kluvs-snackbar__message">You're already in The Thursday Night Fantasy and Science Fiction Book Club.</span></div>
+    <div class="title">Over content</div>
+    <div class="over">
+      <div class="item"><div class="h">Chapters 1–8</div><div class="c">Mar 2 · 5 going</div></div>
+      <div class="item"><div class="h">Chapters 9–16</div><div class="c">Apr 6 · 3 going</div></div>
+      <div class="item"><div class="h">Chapters 17–24</div><div class="c">May 4 · 4 going</div></div>
+      <div class="kluvs-snackbar"><span class="kluvs-snackbar__spine"><span class="ic i-check"></span></span><span class="kluvs-snackbar__message">Discussion updated</span></div>
+    </div>
+    <div class="title">The same red elsewhere, next to copper</div>
+    <div class="line"><span class="text-copper">Copper text</span><span class="text-danger">Delete Account</span><span class="fill">Delete Club</span></div>
+    <div><div class="field">ana@</div><div class="err">Error: enter a valid email address.</div></div>
+    <div class="box">This will permanently delete your account.</div>
+    <div class="title">The same green elsewhere</div>
+    <div class="line"><span class="kluvs-btn-pill kluvs-btn-pill--success" style="gap:6px"><span class="ic i-check"></span>Copied</span><span class="rsvp"><span class="yes"><span class="ic i-check"></span></span><span class="no"><span class="ic i-close"></span></span></span><span class="ready">Ana is ready <span class="ic i-check"></span></span></div>
+  </div>
+</div></body></html>

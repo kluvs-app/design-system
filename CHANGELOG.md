@@ -15,6 +15,17 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Changed — Status colors
+
+- One red and one green for status, each with a dark and a light value under one name. `danger`: `#EF4444` → `#DB4A41` on dark, `#B0342D` on light. `success`: `#48A480` → `#7A9A48` on dark, `#4F6B2A` on light. Hover, subtle and soft-border variants follow. Light values are in `color.status.light-surface`; on web, `[data-surface="light"]` switches them.
+- `success` is no longer an alias of `secondary`, which is now only the accent in spot illustrations.
+- `docs/colors.md` § One red, one green: colors are named by meaning, not by component; the accepted contrast misses of `danger` on dark; status never relies on color alone.
+
+### Changed — Snackbar
+
+- New look (`docs/states.md` § 4): a solid spine with the icon and a tinted cover with the message, replacing the solid fill. 40 high (was 48), and messages wrap to a second line (were cut at one). Still full width. `component.snackbar.height` is now `min-height`, with new size tokens for the spine, icon, padding and border. New web class `.kluvs-snackbar`.
+- New preview card: `preview/components-snackbar.html`.
+
 ## [2.15.0] — 2026-12-06
 
 ### Added — Settings

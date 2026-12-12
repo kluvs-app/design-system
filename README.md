@@ -51,7 +51,7 @@ The voice is **plain, warm and a little understated**. Sentences are short. The 
 ### Color
 A **monochrome warm-black scale** (five surfaces from `#0F0D0A` bottom-nav up to `#332B24` cards-2) carries everything in product; **white `#FFFFFF`** is the primary text on dark, with **cream `#F2EDE5`** reserved for label/variant/accent text (wordmark, avatar initials, member role label, input labels); **copper `#D16D30`** is the only chromatic accent. Auth and marketing flip to a light **cream `#F2EDE5`** page with near-black `#1A1A1A` text — cream/dark-chocolate (`#140F0D`) is the inverse pairing for the label/variant/accent role on light surfaces. There is no secondary brand color.
 
-Role accents are rare and reserved: **owner** = mustard `#C9900A` (graphical badge on both surfaces), **admin** = teal `#006781`, **member** = cream on dark / dark chocolate on light (no decoration). Error red `#EF4444` is used only for inline form errors.
+Role accents are rare and reserved: **owner** = mustard `#C9900A` (graphical badge on both surfaces), **admin** = teal `#006781`, **member** = cream on dark / dark chocolate on light (no decoration). Status has one red (`danger`, brick) and one green (`success`, moss), each with a dark and a light value; see `docs/colors.md` § One red, one green.
 
 ### Type
 **Two-register system** — EB Garamond (serif) for literary content, IBM Plex Sans for UI chrome. Three weights each: Regular 400, Medium 500, Bold 700. No other weights.
@@ -161,7 +161,11 @@ Contrast ratios computed against WCAG 2.x relative luminance. Target: **AA (4.5:
 | Tertiary `#8C8073` | Base `#140F0D` | 4.94:1 | AA |
 | Copper `#D16D30` | Base `#140F0D` | 5.38:1 | AA |
 | Copper `#D16D30` | Card `#241C17` | 4.74:1 | AA |
-| Error `#EF4444` | Base `#140F0D` | 5.06:1 | AA |
+| Danger `#DB4A41` | Base `#140F0D` | 4.59:1 | AA |
+| Danger `#DB4A41` | Card `#241C17` | 4.04:1 | **Known exception** |
+| White `#FFFFFF` | Danger `#DB4A41` | 4.14:1 | **Known exception** |
+| Success `#7A9A48` | Base `#140F0D` | 5.93:1 | AA |
+| Success `#7A9A48` | Card `#241C17` | 5.22:1 | AA |
 | Placeholder `#6B5F52` | Base `#140F0D` | 3.07:1 | AA large / UI |
 | Disabled `#4D4033` | Base `#140F0D` | 1.90:1 | Fail — intentional |
 | Admin `#006781` | Base `#140F0D` | 2.95:1 | **Known exception** |
@@ -177,12 +181,14 @@ Contrast ratios computed against WCAG 2.x relative luminance. Target: **AA (4.5:
 | Copper `#D16D30` | White `#FFFFFF` | 3.53:1 | AA large / UI |
 | Copper `#D16D30` | Page `#FAFAFC` | 3.39:1 | AA large / UI |
 | White `#FFFFFF` | Copper `#D16D30` | 3.53:1 | **Known exception** |
-| Error `#EF4444` | White `#FFFFFF` | 3.76:1 | **Known exception** |
+| Danger `#B0342D` | Cream `#F2EDE5` | 5.34:1 | AA |
+| White `#FFFFFF` | Danger `#B0342D` | 6.22:1 | AA |
+| Success `#4F6B2A` | Cream `#F2EDE5` | 5.19:1 | AA |
 | Mustard `#C9900A` | White `#FFFFFF` | ~3:1 | AA large / UI |
 
 ### Known exceptions
 
-Three pairings fall below strict AA for normal text. Each is a deliberate, documented trade-off:
+These pairings fall below strict AA for normal text. Each is a deliberate, documented trade-off:
 
 **White on Copper (3.53:1) — Primary CTA button text**
 The WCAG 2.x luminance formula under-represents perceptual contrast for saturated warm hues. The hue separation between white and copper reads as higher contrast than the ratio suggests. Button text is also rendered in the Label family (14px/500) with clear interactive affordance. This is expected to pass under WCAG 3.0 / APCA. Do not darken copper to chase this number — it would compromise the brand identity.
@@ -190,8 +196,8 @@ The WCAG 2.x luminance formula under-represents perceptual contrast for saturate
 **Admin Teal on Warm Dark Base (2.95:1) — Role badge indicator**
 Admin teal (`#006781`) is used exclusively as a graphical badge indicator on dark surfaces, never as body text. The 3:1 UI component threshold applies; at 2.95:1 it is marginally below. The teal reads clearly against the near-black warm surface in practice. Monitor and revisit if the admin badge ever carries text content.
 
-**Error Red on White (3.76:1) — Inline form error messages**
-Error red (`#EF4444`) passes AA for large/bold text (3:1) but not for normal body text (4.5:1). Inline error messages are always prefixed with "Error:" (per content guidelines), rendered in a context where the red color reinforces the severity — never as the sole indicator. Acceptable as a compound signal; avoid using error red as the only means of conveying state.
+**Danger on dark (4.04:1 as text on cards, 4.14:1 behind white text)**
+One red does both jobs, and no single red reaches 4.5:1 at both. The reasoning, and when to revisit it, is in `docs/colors.md` § One red, one green. On light, `danger` passes AA everywhere.
 
 ## Caveats / open questions
 

@@ -26,11 +26,11 @@ touching call sites.
 | `disabled` | Disabled text/content | `--kluvs-warm-fg-disabled` | `--kluvs-content-light-disabled` |
 | `accent` | Copper — primary CTA, active state (one per view) | `--kluvs-primary` | `--kluvs-primary` |
 | `onAccent` | Text/icon on an `accent` surface | `--kluvs-on-primary` | `--kluvs-on-primary` |
-| `secondary` | Success/"joined" accent | `--kluvs-secondary` | `--kluvs-secondary` |
+| `secondary` | Teal-green accent in spot illustrations (`docs/illustrations.md`). Not for success | `--kluvs-secondary` | `--kluvs-secondary` |
 | `tertiary` | Admin role / info accent | `--kluvs-tertiary` | `--kluvs-tertiary` |
-| `danger` | Destructive actions, error state | `--kluvs-danger` | `--kluvs-danger` |
+| `danger` | Destructive actions, error state: text, icons, borders and fills | `--kluvs-danger` | `--kluvs-danger` |
 | `dangerSubtle` | Danger-tinted fill (destructive warning boxes) | `--kluvs-danger-subtle` | `--kluvs-danger-subtle` |
-| `success` | Success state | `--kluvs-success` | `--kluvs-success` |
+| `success` | Success state: text, icons, borders and the Snackbar spine. No white text on it | `--kluvs-success` | `--kluvs-success` |
 | `offline` | Offline banner fill (deep wine) — a connectivity state, not an error | `--kluvs-wine` | `--kluvs-wine` |
 | `onOffline` | Text on an `offline` surface | `--kluvs-on-wine` | `--kluvs-on-wine` |
 | `successSubtle` | Success-tinted fill (e.g. pressed "yes" RSVP) | `--kluvs-success-subtle` | `--kluvs-success-subtle` |
@@ -41,9 +41,25 @@ light surfaces"). Value is `#140F0D` (same as `--kluvs-warm-dark-base`). Should 
 `--kluvs-content-light-label-variant` custom property next time this file is touched — flagged
 here, not fixed as part of a docs-only pass.
 
-`accent`/`onAccent`/`secondary`/`tertiary`/`danger`/`success`/`offline`/`onOffline` (and the subtle variants) don't
-switch between dark/light — same brand/status values on both surfaces, per the BRAND and
-STATUS blocks in `colors_and_type.css`.
+`accent`/`onAccent`/`secondary`/`tertiary`/`offline`/`onOffline` don't switch between dark/light:
+same values on both surfaces. `danger` and `success`, with their hover and subtle variants, do:
+each has a dark and a light value under one name (`color.status` and
+`color.status.light-surface` in `tokens.json`).
+
+## One red, one green
+
+`danger` is the only red and `success` the only green for status. Name a color by its meaning,
+not by the component using it: no `snackbar-error`, no `button-red`. Hover, subtle fill and soft
+border are variations of the same color, not separate colors.
+
+- **Known trade-off on dark:** one red has to work both behind white text and as text. `danger`
+  is balanced between the two, so white on a `danger` button (4.14:1), `danger` text on a card
+  (4.04:1; 3.73:1 inside a `dangerSubtle` box on a card) sit under AA's 4.5:1. No single red
+  passes all of them. Don't add a second red to fix it. If full AA becomes a requirement, or
+  readers report trouble, add one token for red text and keep `danger` as the fill.
+  `success` text on `successSubtle` on a card is a similar near miss (4.21:1).
+- **Never by color alone:** this red and green can look alike to color-blind readers, so every
+  status color comes with an icon or words that say the same thing.
 
 ## Platform implementations
 

@@ -63,14 +63,8 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
       </div>
       <div class="state-box" style="display:flex;flex-direction:column;gap:10px;padding:16px">
         <div class="t-sub" style="font:500 10px/1 var(--kluvs-font-sans);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Snackbar</div>
-        <div style="display:flex;align-items:center;gap:10px;background:var(--kluvs-success);border-radius:12px;padding:12px 16px">
-          <span style="width:16px;height:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;line-height:1">✓</span>
-          <span style="color:#fff;font:500 13px/1.2 var(--kluvs-font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Invite link copied</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;background:var(--kluvs-danger);border-radius:12px;padding:12px 16px">
-          <span style="width:18px;height:18px;border-radius:50%;border:2px solid #fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;line-height:1">!</span>
-          <span style="color:#fff;font:500 13px/1.2 var(--kluvs-font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Couldn't save changes</span>
-        </div>
+        <div class="kluvs-snackbar"><span class="kluvs-snackbar__spine"><span style="background:currentColor;-webkit-mask:url(../assets/icons/ic_check.svg) center/contain no-repeat;mask:url(../assets/icons/ic_check.svg) center/contain no-repeat"></span></span><span class="kluvs-snackbar__message">Invite link copied</span></div>
+        <div class="kluvs-snackbar kluvs-snackbar--danger"><span class="kluvs-snackbar__spine"><span style="background:currentColor;-webkit-mask:url(../assets/icons/ic_error.svg) center/contain no-repeat;mask:url(../assets/icons/ic_error.svg) center/contain no-repeat"></span></span><span class="kluvs-snackbar__message">Couldn't save changes. Please try again.</span></div>
       </div>
       <div class="state-box" style="display:flex;flex-direction:column;gap:10px;padding:16px">
         <div class="t-sub" style="font:500 10px/1 var(--kluvs-font-sans);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Offline Banner</div>
