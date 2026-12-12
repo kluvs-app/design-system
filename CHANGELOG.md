@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Changed — Avatar Stack order
+
+- Each avatar now sits above the one before it, so the last item (the `+N` chip, when there is one) is on top; it was the first avatar. The 1px cutout moves to the avatar underneath (`docs/avatars.md`, `component.avatar-stack.stack-order`, `.kluvs-avatar-stack`). Applies to the compact stack and fill mode.
+
 ### Changed — Showcase site
 
 - Components are grouped by what they're for: Actions, Forms, Navigation, Containers, Feedback and Book Club, after Foundations. Each section links to its doc. A new Screens group links to the Auth, Discussion, Join and Settings mocks.

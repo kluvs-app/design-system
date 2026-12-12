@@ -478,19 +478,16 @@
   position: relative;
   flex-shrink: 0;
 }
-/* Ring is a transparent cutout (not a colored stroke): each avatar is masked where the one above it overlaps,
-   so whatever background sits behind shows through. With the 8px overlap, the previous avatar's centre is
-   (8px - size/2) from this one's left edge, and the cutout radius is size/2 + the 1px ring.
-   For the 24px (md) stack that is -4px and 13px. */
-.kluvs-avatar-stack > *:not(:first-child) {
-  margin-left: -8px;
-  -webkit-mask: radial-gradient(circle at calc(8px - var(--kluvs-stack-size) / 2) 50%, transparent calc(var(--kluvs-stack-size) / 2 + 0.5px), #000 calc(var(--kluvs-stack-size) / 2 + 1px));
-  mask: radial-gradient(circle at calc(8px - var(--kluvs-stack-size) / 2) 50%, transparent calc(var(--kluvs-stack-size) / 2 + 0.5px), #000 calc(var(--kluvs-stack-size) / 2 + 1px));
+/* Each avatar sits above the one before it: plain DOM order, no z-index.
+   Ring is a transparent cutout (not a colored stroke): each avatar is masked where the next one overlaps it,
+   so whatever background sits behind shows through. With the 8px overlap, the next avatar's centre is
+   (size * 1.5 - 8px) from this one's left edge, and the cutout radius is size/2 + the 1px ring.
+   For the 24px (md) stack that is 28px and 13px. */
+.kluvs-avatar-stack > *:not(:first-child) { margin-left: -8px; }
+.kluvs-avatar-stack > *:not(:last-child) {
+  -webkit-mask: radial-gradient(circle at calc(var(--kluvs-stack-size) * 1.5 - 8px) 50%, transparent calc(var(--kluvs-stack-size) / 2 + 0.5px), #000 calc(var(--kluvs-stack-size) / 2 + 1px));
+  mask: radial-gradient(circle at calc(var(--kluvs-stack-size) * 1.5 - 8px) 50%, transparent calc(var(--kluvs-stack-size) / 2 + 0.5px), #000 calc(var(--kluvs-stack-size) / 2 + 1px));
 }
-.kluvs-avatar-stack > *:nth-child(1) { z-index: 4; }
-.kluvs-avatar-stack > *:nth-child(2) { z-index: 3; }
-.kluvs-avatar-stack > *:nth-child(3) { z-index: 2; }
-.kluvs-avatar-stack > *:nth-child(4) { z-index: 1; }
 .kluvs-avatar-stack__overflow {
   width: 24px;
   height: 24px;

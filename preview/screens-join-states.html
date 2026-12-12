@@ -41,7 +41,8 @@
   .count{margin-top:12px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--muted)}
   .roll-row{display:flex}
   .roll-row > *{position:relative;flex-shrink:0;width:40px;height:40px;font-size:16px}
-  .roll-row > *:not(:first-child){margin-left:-8px;-webkit-mask:radial-gradient(circle at -12px 50%, transparent 21px, #000 21.5px);mask:radial-gradient(circle at -12px 50%, transparent 21px, #000 21.5px)}
+  .roll-row > *:not(:first-child){margin-left:-8px}
+  .roll-row > *:not(:last-child){-webkit-mask:radial-gradient(circle at 52px 50%, transparent 20.5px, #000 21px);mask:radial-gradient(circle at 52px 50%, transparent 20.5px, #000 21px)}
 
   .card{background:var(--card);border-radius:var(--kluvs-radius-card)}
   .phone[data-surface="light"] .card{border:1px solid var(--div);box-shadow:var(--kluvs-shadow-card)}

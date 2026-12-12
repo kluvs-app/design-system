@@ -65,7 +65,8 @@
   /* member roll: lg (40) avatars, overlapped like the Avatar Stack, as many as fit */
   .roll-row{display:flex}
   .roll-row > *{position:relative;flex-shrink:0;width:40px;height:40px;font-size:16px}
-  .roll-row > *:not(:first-child){margin-left:-8px;-webkit-mask:radial-gradient(circle at -12px 50%, transparent 21px, #000 21.5px);mask:radial-gradient(circle at -12px 50%, transparent 21px, #000 21.5px)}
+  .roll-row > *:not(:first-child){margin-left:-8px}
+  .roll-row > *:not(:last-child){-webkit-mask:radial-gradient(circle at 52px 50%, transparent 20.5px, #000 21px);mask:radial-gradient(circle at 52px 50%, transparent 20.5px, #000 21px)}
   .roll-more{display:flex;align-items:center;justify-content:center;border-radius:var(--kluvs-radius-pill);background:var(--div);color:var(--lv);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
 
   /* now-reading card */
