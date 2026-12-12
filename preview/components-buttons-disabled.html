@@ -62,8 +62,8 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
   </div>
 </template>
 
-<div class="card" id="dark"><div class="title">Buttons · disabled · dark</div></div>
-<div class="card" id="light" data-surface="light"><div class="title">Buttons · disabled · light</div></div>
+<div class="card" id="dark" data-surface="dark"><div class="title">Buttons · disabled<span data-surface-name> · dark</span></div></div>
+<div class="card" id="light" data-surface="light" data-twin><div class="title">Buttons · disabled<span data-surface-name> · light</span></div></div>
 
 <div class="spec">
   <div><b>One rule for every button</b>Same shape and size. Whatever carries the contrast drops to the <code>disabled</code> role: text and icons always; a fill (Primary, Social) becomes <code>divider</code>; a copper or grey outline becomes <code>divider</code>. No transparency, no copper tint.</div>

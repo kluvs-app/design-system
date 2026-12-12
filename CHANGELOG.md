@@ -15,6 +15,19 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Changed — Showcase site
+
+- Components are grouped by what they're for: Actions, Forms, Navigation, Containers, Feedback and Book Club, after Foundations. Each section links to its doc. A new Screens group links to the Auth, Discussion, Join and Settings mocks.
+- New on the site: Elevation, Illustrations, Dropdown, Segmented Control, Floating Action Button, Action Menu, Bottom Sheet, mobile dialog, Form Error, Discussion Timeline. The shared navigation and states previews are split into one per component and redrawn to the current specs.
+- Removed the Component Status table, which had gone stale, and nine superseded previews: `components-cards-dark`, `-composite`, `-member-row`, `-navigation`, `-read-indicators`, `-social`, `-spinner`, `-states` and `-top-tabs`.
+
+### Fixed — Showcase site
+
+- Previews that build themselves with a script (Pills, disabled buttons, Posts, Attendance, Avatar Stack fill mode) showed empty cards on the site.
+- Previews that draw a dark and a light panel follow the surface toggle instead of showing both.
+- Captions under previews were unreadable on the dark surface, wide previews stretched the page on phones, and links to a section landed in the wrong place.
+- Inputs preview: no emoji search icon and no "Error:" prefix, per `docs/inputs.md`.
+
 ### Added (form errors and pull to refresh)
 
 - `docs/states.md` § 7 Form Error: a plain `ic_error` and Caption line in `danger`, between the last field and the submit button, for a submit that fails while its form stays open. It replaces the snackbar for that case and the inline banners clients shipped. `component.form-error`, `.kluvs-form-error`.

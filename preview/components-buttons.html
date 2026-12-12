@@ -2,85 +2,30 @@
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="../colors_and_type.css">
 <style>
-html, body { margin: 0; padding: 0; background: transparent; font-family: var(--kluvs-font-sans); -webkit-font-smoothing: antialiased; }
-.canvas { display: flex; gap: 32px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
-.card { background: var(--kluvs-warm-dark-card); border: 1px solid var(--kluvs-warm-dark-card-2); border-radius: 12px; padding: 20px; width: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; }
-[data-surface="light"] .card { background: var(--kluvs-surface-light-raised); border-color: var(--kluvs-divider-light); box-shadow: var(--kluvs-shadow-card); }
-
-/* Section labels */
-.section-label { font: 600 11px/1 var(--kluvs-font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--kluvs-warm-fg-placeholder); margin-bottom: 4px; }
-[data-surface="light"] .section-label { color: var(--kluvs-content-light-secondary); }
-
-/* Buttons */
-.btn-primary { background: var(--kluvs-primary); color: #FFFFFF; border: none; border-radius: 12px; padding: 14px 24px; font: 600 15px/1 var(--kluvs-font-sans); width: 100%; cursor: pointer; }
-.btn-primary:disabled { background: var(--kluvs-warm-dark-card-2); color: var(--kluvs-warm-fg-disabled); cursor: default; }
-[data-surface="light"] .btn-primary:disabled { background: var(--kluvs-divider-light); color: var(--kluvs-content-light-disabled); }
-
-.btn-outlined { background: transparent; color: var(--kluvs-primary); border: 1.5px solid var(--kluvs-primary); border-radius: 12px; padding: 13px 24px; font: 600 14px/1 var(--kluvs-font-sans); width: 100%; cursor: pointer; }
-.btn-outlined--muted { color: var(--kluvs-warm-fg-tertiary); border-color: var(--kluvs-warm-dark-card-2); }
-[data-surface="light"] .btn-outlined--muted { color: var(--kluvs-content-light-secondary); border-color: var(--kluvs-divider-light); }
-
-.btn-ghost { background: transparent; color: var(--kluvs-primary); border: none; padding: 6px 0; font: 500 14px/1 var(--kluvs-font-sans); cursor: pointer; text-align: left; }
-.btn-ghost--secondary { color: var(--kluvs-warm-fg-tertiary); }
-[data-surface="light"] .btn-ghost--secondary { color: var(--kluvs-content-light-secondary); }
-
-.btn-social { display: flex; align-items: center; gap: 12px; padding: 13px 20px; border-radius: 12px; border: none; color: #fff; font: 500 14px/1 var(--kluvs-font-sans); cursor: pointer; width: 100%; }
-.btn-social img { height: 18px; }
-.btn-social--discord { background: #5865F2; }
-.btn-social--google { background: #F2F2F2; border: 1px solid #D1D1D1; color: #1F1F1F; }
-.btn-social--apple { background: #0F0F0F; }
-
-.kluvs-toggle-pill { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--kluvs-warm-dark-card-2); background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--kluvs-warm-fg-tertiary); }
-.kluvs-toggle-pill--active { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
-[data-surface="light"] .kluvs-toggle-pill { border-color: var(--kluvs-divider-light); color: var(--kluvs-content-light-secondary); }
-[data-surface="light"] .kluvs-toggle-pill--active { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
+html, body { margin: 0; padding: 0; background: transparent; -webkit-font-smoothing: antialiased; }
+.canvas { --bg: var(--kluvs-warm-dark-base); --bar: var(--kluvs-warm-dark-bar); --nav: var(--kluvs-warm-dark-nav); --card: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2);
+  --fg: var(--kluvs-content-dark-primary); --fg2: var(--kluvs-content-dark-secondary); --muted: var(--kluvs-warm-fg-tertiary); --scrim: var(--kluvs-overlay-dark);
+  display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; align-items: flex-start; font-family: var(--kluvs-font-sans); box-sizing: border-box; }
+[data-surface="light"] .canvas { --bg: var(--kluvs-surface-light); --bar: var(--kluvs-surface-light-bar); --nav: var(--kluvs-surface-light-deep); --card: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light);
+  --fg: var(--kluvs-content-light-primary); --fg2: var(--kluvs-content-light-secondary); --muted: var(--kluvs-content-light-tertiary); --scrim: var(--kluvs-overlay-light); }
+.canvas * { box-sizing: border-box; }
+.panel { width: 340px; max-width: 100%; background: var(--bg); border: 1px solid var(--div); border-radius: 12px; overflow: hidden; color: var(--fg); }
+.pad { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font: 500 var(--kluvs-eyebrow-size)/var(--kluvs-eyebrow-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-eyebrow-tracking); text-transform: uppercase; color: var(--muted); }
+.ic { display: inline-block; flex-shrink: 0; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: var(--kluvs-radius-btn); border: 1px solid transparent; background: transparent; color: var(--fg); font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); }
+.btn.primary { background: var(--kluvs-primary); color: var(--kluvs-on-primary); }
+.btn.secondary { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
+.btn.outlined { border-color: var(--div); color: var(--fg2); }
+.btn.text { padding: 0 12px; color: var(--fg2); }
+.btn.copper { color: var(--kluvs-primary); }
+.btn.danger { color: var(--kluvs-danger); }
+.soc { height: 40px; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 12px; font: 500 14px/1 var(--kluvs-font-sans); }
+.pad { gap: 12px; align-items: flex-start; } .pad .btn:not(.text), .soc { width: 100%; }
+.btn.text { margin-left: -12px; } .box { padding: 0; width: 40px !important; color: var(--fg2); }
 </style></head>
 <body><div class="canvas">
-
-    <div class="card">
-      <div class="section-label">Primary</div>
-      <button class="btn-primary">Sign in to Kluvs</button>
-      <button class="btn-primary" disabled>Sign in to Kluvs</button>
-      
-      <div class="section-label" style="margin-top:8px">Secondary</div>
-      <button class="btn-outlined">Add Discussion</button>
-
-      <div class="section-label" style="margin-top:8px">Outlined</div>
-      <button class="btn-outlined btn-outlined--muted">Add Discussion</button>
-
-      <div class="section-label" style="margin-top:8px">Text / Ghost</div>
-      <button class="btn-ghost">Forgot password?</button>
-      <button class="btn-ghost btn-ghost--secondary">Don't have an account? <span style="color:var(--kluvs-primary)">Sign up</span></button>
-    </div>
-
-    <div class="card">
-      <div class="section-label">Social</div>
-      <button class="btn-social btn-social--discord"><img src="../assets/brands/brand_discord.svg" alt="">Continue with Discord</button>
-      <button class="btn-social btn-social--google"><img src="../assets/brands/brand_google.svg" alt="">Continue with Google</button>
-      <button class="btn-social btn-social--apple"><img src="../assets/brands/brand_apple.svg" alt="">Continue with Apple</button>
-
-      <div class="section-label" style="margin-top:12px">Pills</div>
-      <div style="display:flex;gap:10px;align-items:center">
-        <button class="kluvs-btn-pill">Copy Club ID</button>
-        <button class="kluvs-btn-pill kluvs-btn-pill--success">Copied</button>
-      </div>
-      <div style="display:flex;gap:10px;align-items:center;margin-top:4px">
-        <button class="kluvs-toggle-pill" aria-label="Like">&#9825;</button>
-        <button class="kluvs-toggle-pill kluvs-toggle-pill--active" aria-label="Unlike">&#9829;</button>
-      </div>
-
-      <div class="section-label" style="margin-top:8px">Segmented Control</div>
-      <div style="display:flex;flex-direction:column;gap:12px;width:160px">
-        <div class="kluvs-segmented">
-          <button class="kluvs-segmented__option kluvs-segmented__option--active">Page</button>
-          <button class="kluvs-segmented__option">Percent</button>
-        </div>
-        <div class="kluvs-segmented kluvs-segmented--icon">
-          <button class="kluvs-segmented__option kluvs-segmented__option--yes-active">✓</button>
-          <button class="kluvs-segmented__option">?</button>
-          <button class="kluvs-segmented__option">✕</button>
-        </div>
-      </div>
-    </div>
-
+<div class="panel pad"><span class="cap">Primary</span><span class="btn primary">Create Club</span><span class="cap">Secondary</span><span class="btn secondary">Add Discussion</span><span class="cap">Outlined</span><span class="btn outlined">Sign Out</span></div>
+<div class="panel pad"><span class="cap">Text</span><span class="btn text copper">Forgot password?</span><span class="btn text">Cancel</span><span class="btn text danger">Delete Account</span><span class="cap">Icon-only and outlined icon</span><div style="display:flex;gap:20px;align-items:center;color:var(--fg2)"><span class="ic" style="--i:url(../assets/icons/ic_more.svg);width:24px;height:24px"></span><span class="btn outlined box"><span class="ic" style="--i:url(../assets/icons/ic_edit.svg);width:20px;height:20px"></span></span></div></div>
+<div class="panel pad"><span class="cap">Social</span><span class="soc" style="background:var(--kluvs-discord,#5865F2);color:#fff;"><img src="../assets/brands/brand_discord.svg" width="20" height="20" alt="">Continue with Discord</span><span class="soc" style="background:var(--kluvs-google-bg);color:var(--kluvs-google-text);border:1px solid var(--kluvs-google-stroke)"><img src="../assets/brands/brand_google.svg" width="20" height="20" alt="">Continue with Google</span><span class="soc" style="background:var(--kluvs-apple-bg);color:var(--kluvs-apple-text);"><img src="../assets/brands/brand_apple.svg" width="20" height="20" alt="">Continue with Apple</span></div>
 </div></body></html>

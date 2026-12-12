@@ -2,37 +2,34 @@
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="../colors_and_type.css">
 <style>
-html,body{margin:0;background:#fff;font-family:var(--kluvs-font-sans);}
-.card{width:700px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-.box{padding:18px;border-radius:10px;background:#FFFFFF;}
-.box.dark{background:#241C17;color:#F2EDE5;}
-.box.elev{box-shadow:0 1px 2px rgba(0,0,0,0.05),0 0 0 1px rgba(0,0,0,0.04);}
-.box.pop{box-shadow:0 6px 20px rgba(0,0,0,0.10);}
-.label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:#737373;margin-bottom:6px;}
-.dark .label{color:#8C8073;}
-.title{font-size:14px;font-weight:500;}
-.code{margin-top:6px;font-family:ui-monospace,monospace;font-size:10px;color:#8C8C8C;}
-.dark .code{color:#8C8073;}
+html, body { margin: 0; padding: 0; background: transparent; -webkit-font-smoothing: antialiased; }
+.canvas { --bg: var(--kluvs-warm-dark-base); --bar: var(--kluvs-warm-dark-bar); --nav: var(--kluvs-warm-dark-nav); --card: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2);
+  --fg: var(--kluvs-content-dark-primary); --fg2: var(--kluvs-content-dark-secondary); --muted: var(--kluvs-warm-fg-tertiary); --scrim: var(--kluvs-overlay-dark);
+  display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; align-items: flex-start; font-family: var(--kluvs-font-sans); box-sizing: border-box; }
+[data-surface="light"] .canvas { --bg: var(--kluvs-surface-light); --bar: var(--kluvs-surface-light-bar); --nav: var(--kluvs-surface-light-deep); --card: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light);
+  --fg: var(--kluvs-content-light-primary); --fg2: var(--kluvs-content-light-secondary); --muted: var(--kluvs-content-light-tertiary); --scrim: var(--kluvs-overlay-light); }
+.canvas * { box-sizing: border-box; }
+.panel { width: 340px; max-width: 100%; background: var(--bg); border: 1px solid var(--div); border-radius: 12px; overflow: hidden; color: var(--fg); }
+.pad { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font: 500 var(--kluvs-eyebrow-size)/var(--kluvs-eyebrow-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-eyebrow-tracking); text-transform: uppercase; color: var(--muted); }
+.ic { display: inline-block; flex-shrink: 0; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: var(--kluvs-radius-btn); border: 1px solid transparent; background: transparent; color: var(--fg); font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); }
+.btn.primary { background: var(--kluvs-primary); color: var(--kluvs-on-primary); }
+.btn.secondary { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
+.btn.outlined { border-color: var(--div); color: var(--fg2); }
+.btn.text { padding: 0 12px; color: var(--fg2); }
+.btn.copper { color: var(--kluvs-primary); }
+.btn.danger { color: var(--kluvs-danger); }
+.box { width: 220px; padding: 20px; border-radius: 12px; font: 500 14px/20px var(--kluvs-font-sans); }
+.set { display: flex; flex-wrap: wrap; gap: 20px; padding: 24px; border-radius: 12px; }
+.lt { background: var(--kluvs-surface-light); color: var(--kluvs-content-light-primary); } .lt .box { background: var(--kluvs-surface-light-raised); }
+.dk { background: var(--kluvs-warm-dark-base); border: 1px solid var(--kluvs-warm-dark-card-2); color: var(--kluvs-content-dark-primary); }
+.box code { display: block; margin-top: 6px; font: 400 11px/16px var(--kluvs-font-mono); opacity: .65; }
+
+/* On the site, show only the set for the current surface */
+[data-surface="light"] .dk, [data-surface="dark"] .lt { display: none; }
 </style></head>
-<body><div class="card">
-  <div class="box elev">
-    <div class="label">elevation / card</div>
-    <div class="title">Light card — whisper-quiet shadow</div>
-    <div class="code">0 1px 2px rgba(0,0,0,.05)</div>
-  </div>
-  <div class="box pop">
-    <div class="label">elevation / pop</div>
-    <div class="title">Modal · menu · toast</div>
-    <div class="code">0 6px 20px rgba(0,0,0,.10)</div>
-  </div>
-  <div class="box dark">
-    <div class="label">elevation / dark</div>
-    <div class="title">Lift via lighter fill, not shadow</div>
-    <div class="code">#241C17 → #332B24</div>
-  </div>
-  <div class="box dark" style="background:#382112;border:1.5px solid #D16D30;">
-    <div class="label" style="color:#8C8073">elevation / accent</div>
-    <div class="title">Highlighted card — copper border</div>
-    <div class="code" style="color:#8C8073">+1.5px #D16D30 stroke</div>
-  </div>
+<body><div class="canvas">
+<div class="set lt"><div class="box" style="box-shadow:var(--kluvs-shadow-card)">Card on light<code>--kluvs-shadow-card</code></div><div class="box" style="box-shadow:var(--kluvs-shadow-pop)">Menu and popover<code>--kluvs-shadow-pop</code></div></div>
+<div class="set dk"><div class="box" style="background:var(--kluvs-warm-dark-card)">Card on dark: lighter fill, no shadow<code>--kluvs-warm-dark-card</code></div><div class="box" style="background:var(--kluvs-warm-dark-card-2)">One step up<code>--kluvs-warm-dark-card-2</code></div></div>
 </div></body></html>

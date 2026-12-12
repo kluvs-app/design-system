@@ -79,11 +79,11 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
   </div>
 </template>
 
-<div class="surf" id="dark"><div class="title">Attendance card · dark</div></div>
-<div class="surf" id="light" data-surface="light"><div class="title">Attendance card · light</div></div>
+<div class="surf" id="dark" data-surface="dark"><div class="title">Attendance card<span data-surface-name> · dark</span></div></div>
+<div class="surf" id="light" data-surface="light" data-twin><div class="title">Attendance card<span data-surface-name> · light</span></div></div>
 
-<div class="surf">
-  <div class="title">Roster · dark</div>
+<div class="surf" data-surface="dark">
+  <div class="title">Roster<span data-surface-name> · dark</span></div>
   <div class="sheet">
     <div class="handle"></div>
     <div class="sheet-h"><span class="kluvs-eyebrow">Attendance · 8</span><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></div>
@@ -100,8 +100,8 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
   </div>
 </div>
 
-<div class="surf" data-surface="light">
-  <div class="title">Roster · light</div>
+<div class="surf" data-surface="light" data-twin>
+  <div class="title">Roster<span data-surface-name> · light</span></div>
   <div class="sheet">
     <div class="handle"></div>
     <div class="sheet-h"><span class="kluvs-eyebrow">Attendance · 8</span><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></div>
@@ -118,8 +118,8 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
   </div>
 </div>
 
-<div class="surf" style="width:330px">
-  <div class="title">Web column · dark</div>
+<div class="surf" style="width:330px" data-surface="dark">
+  <div class="title">Web column<span data-surface-name> · dark</span></div>
   <div class="colh kluvs-eyebrow">Attendance <span>31</span></div>
   <div class="rsvp"><span class="q">Are you going?</span><div class="kluvs-segmented kluvs-segmented--icon"><button class="kluvs-segmented__option kluvs-segmented__option--yes-active">✓</button><button class="kluvs-segmented__option">?</button><button class="kluvs-segmented__option">✕</button></div></div>
   <div class="tally"><b>22 going</b> · 6 maybe · 3 not going</div>
@@ -132,8 +132,8 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
   <div class="see"><span class="n">+ 25 more</span><span class="l">See all<svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg></span></div>
 </div>
 
-<div class="surf" data-surface="light" style="width:330px">
-  <div class="title">Web column · light</div>
+<div class="surf" data-surface="light" data-twin style="width:330px">
+  <div class="title">Web column<span data-surface-name> · light</span></div>
   <div class="colh kluvs-eyebrow">Attendance <span>31</span></div>
   <div class="rsvp"><span class="q">Are you going?</span><div class="kluvs-segmented kluvs-segmented--icon"><button class="kluvs-segmented__option kluvs-segmented__option--yes-active">✓</button><button class="kluvs-segmented__option">?</button><button class="kluvs-segmented__option">✕</button></div></div>
   <div class="tally"><b>22 going</b> · 6 maybe · 3 not going</div>

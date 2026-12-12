@@ -46,7 +46,7 @@
         />
 
         <link rel="stylesheet" href="colors_and_type.css" />
-        <link rel="stylesheet" href="site.css" />
+        <link rel="stylesheet" href="site.css?v=2" />
     </head>
     <body>
         <!-- Mobile header (hidden on desktop) -->
@@ -80,7 +80,6 @@
             <div class="nav-group">
                 <div class="nav-group-label">Overview</div>
                 <a class="nav-link" href="#overview">Introduction</a>
-                <a class="nav-link" href="#status">Component Status</a>
             </div>
 
             <div class="nav-group">
@@ -88,25 +87,69 @@
                 <a class="nav-link" href="#color">Color</a>
                 <a class="nav-link" href="#typography">Typography</a>
                 <a class="nav-link" href="#spacing">Spacing &amp; Radius</a>
-                <a class="nav-link" href="#iconography">Iconography</a>
+                <a class="nav-link" href="#elevation">Elevation</a>
+                <a class="nav-link" href="#iconography">Icons</a>
+                <a class="nav-link" href="#illustrations">Illustrations</a>
                 <a class="nav-link" href="#accessibility">Accessibility</a>
             </div>
 
             <div class="nav-group">
-                <div class="nav-group-label">Components</div>
-                <a class="nav-link" href="#comp-navigation">Navigation</a>
+                <div class="nav-group-label">Actions</div>
                 <a class="nav-link" href="#comp-buttons">Buttons</a>
+                <a class="nav-link" href="#comp-pills">Pills &amp; Segmented</a>
+                <a class="nav-link" href="#comp-fab">Floating Action Button</a>
+                <a class="nav-link" href="#comp-action-menu">Action Menu</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">Forms</div>
                 <a class="nav-link" href="#comp-inputs">Inputs</a>
+                <a class="nav-link" href="#comp-dropdown">Dropdown</a>
                 <a class="nav-link" href="#comp-switch">Switch</a>
-                <a class="nav-link" href="#comp-settings-list">Settings List</a>
-                <a class="nav-link" href="#comp-posts">Posts</a>
-                <a class="nav-link" href="#comp-attendance">Attendance</a>
+                <a class="nav-link" href="#comp-form-error">Form Error</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">Navigation</div>
+                <a class="nav-link" href="#comp-top-bar">Top Bar</a>
+                <a class="nav-link" href="#comp-sub-bar">Sub Bar</a>
+                <a class="nav-link" href="#comp-tabs">Tabs</a>
+                <a class="nav-link" href="#comp-bottom-nav">Bottom Nav</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">Containers</div>
                 <a class="nav-link" href="#comp-cards">Cards</a>
+                <a class="nav-link" href="#comp-modals">Modals &amp; Dialogs</a>
+                <a class="nav-link" href="#comp-bottom-sheet">Bottom Sheet</a>
+                <a class="nav-link" href="#comp-settings-list">Settings List</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">Feedback</div>
+                <a class="nav-link" href="#comp-loading">Loading</a>
+                <a class="nav-link" href="#comp-states">Empty &amp; Error</a>
+                <a class="nav-link" href="#comp-snackbar">Snackbar</a>
+                <a class="nav-link" href="#comp-offline">Offline Banner</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">Book Club</div>
+                <a class="nav-link" href="#comp-book-cover">Book Cover</a>
+                <a class="nav-link" href="#comp-progress">Reading Progress</a>
                 <a class="nav-link" href="#comp-avatars">Avatars</a>
                 <a class="nav-link" href="#comp-members">Members</a>
-                <a class="nav-link" href="#comp-states">States</a>
-                <a class="nav-link" href="#comp-modals">Modals</a>
-                <a class="nav-link" href="#comp-book-cover">Book Cover</a>
+                <a class="nav-link" href="#comp-attendance">Attendance</a>
+                <a class="nav-link" href="#comp-timeline">Discussion Timeline</a>
+                <a class="nav-link" href="#comp-posts">Posts &amp; Composer</a>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-label">Screens</div>
+                <a class="nav-link" href="#screen-auth">Auth</a>
+                <a class="nav-link" href="#screen-discussion">Discussion</a>
+                <a class="nav-link" href="#screen-join">Join</a>
+                <a class="nav-link" href="#screen-settings">Settings</a>
             </div>
 
             <div class="sidebar-footer">
@@ -131,7 +174,7 @@
                 <div class="header-eyebrow">Kluvs · Book-club App</div>
                 <h1 class="header-title">Design System</h1>
                 <p class="header-desc">
-                    Token reference, component status, and visual foundations
+                    Foundations, components, and screen designs
                     for Kluvs — Android, iOS, and Web.
                 </p>
                 <div class="header-chips">
@@ -146,370 +189,7 @@
                 </div>
             </header>
 
-            <!-- Component Status ───────────────────── -->
-            <section class="section" id="status">
-                <div class="section-eyebrow">Overview</div>
-                <h2 class="section-title">Component Status</h2>
-                <p class="section-desc">
-                    Build status of every component in the Kluvs design system.
-                    Updated with each release.
-                </p>
-
-                <div class="card-flush">
-                    <table class="status-table">
-                        <thead>
-                            <tr>
-                                <th style="width: 38%">Component</th>
-                                <th style="width: 16%">Status</th>
-                                <th>Notes</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-buttons"
-                                        >Button — Primary (filled)</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    Copper filled, white text, 12px radius.
-                                    Disabled: 25% opacity.
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-buttons"
-                                        >Button — Outlined</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    Transparent fill, 1.5px copper border.
-                                    Secondary actions.
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-buttons"
-                                        >Button — Text / Ghost</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    No container, copper text. Used for links
-                                    and dialog actions.
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-buttons"
-                                        >Button — Text Destructive</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    No container, error red text. Used alongside
-                                    a cancel dismiss.
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-buttons"
-                                        >Button — Social (OAuth)</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    Provider-branded (Discord / Google / Apple).
-                                    Fixed colors — works on both surfaces.
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a class="comp-row-link" href="#comp-inputs"
-                                        >InputField</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    4 states: default / focused / error /
-                                    disabled
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-avatars"
-                                        >Avatar</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    3 roles × 3 sizes (sm / md / lg)
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a class="comp-row-link" href="#comp-cards"
-                                        >Card — Default</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    Dark surface, 12px radius, 16px padding
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a class="comp-row-link" href="#comp-cards"
-                                        >Card — Accent (Next Discussion)</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    Copper 1.5px border + warm tinted fill
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-members"
-                                        >TextDivider</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note"></td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-members"
-                                        >MemberRow</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    Includes role badge support (Owner / Admin)
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-navigation"
-                                        >TopBar</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    52px tall, warm dark bar surface
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-navigation"
-                                        >SubBar</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">40px showcase row</td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-navigation"
-                                        >BottomNav</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    2 items; copper pill on selected state
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a
-                                        class="comp-row-link"
-                                        href="#comp-navigation"
-                                        >Tabs (top strip)</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    42px; 2px copper underline on active tab
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a class="comp-row-link" href="#comp-states"
-                                        >Timeline</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    Discussion timeline with node states
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a class="comp-row-link" href="#comp-states"
-                                        >Reading Progress</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note"></td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a class="comp-row-link" href="#comp-states"
-                                        >Loading Screen</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    Kluvs mark · Breathe·Tidal · 4s
-                                    box-breathing (scale 0.96↔1.08, opacity
-                                    0.94↔1). Respects prefers-reduced-motion.
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a class="comp-row-link" href="#comp-states"
-                                        >Error Screen</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    "Something went wrong" + retry pattern
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a class="comp-row-link" href="#comp-modals"
-                                        >Modal — Default</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    Three-zone shell: Header / Body / Footer.
-                                    Copper eyebrow. Optional DangerZone strip.
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a class="comp-row-link" href="#comp-modals"
-                                        >Modal — Destructive</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-done">Done</span>
-                                </td>
-                                <td class="comp-note">
-                                    Same shell; danger-red eyebrow, filled
-                                    danger CTA.
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">
-                                    <a class="comp-row-link" href="#iconography"
-                                        >Icon Set</a
-                                    >
-                                </td>
-                                <td>
-                                    <span class="badge badge-substitute"
-                                        >Substitute</span
-                                    >
-                                </td>
-                                <td class="comp-note">
-                                    Material Symbols is canonical (see
-                                    Iconography); none shipped yet
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">Button System (full)</td>
-                                <td>
-                                    <span class="badge badge-planned"
-                                        >Planned</span
-                                    >
-                                </td>
-                                <td class="comp-note">
-                                    Ghost, outline, destructive variants pending
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="comp-name">Web Components</td>
-                                <td>
-                                    <span class="badge badge-planned"
-                                        >Planned</span
-                                    >
-                                </td>
-                                <td class="comp-note">
-                                    Web-TBD in Figma; no spec yet
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- Color ──────────────────────────────── -->
+            <!-- Foundations -->
             <section class="section" id="color">
                 <div class="section-eyebrow">Foundations</div>
                 <h2 class="section-title">Color</h2>
@@ -520,6 +200,7 @@
                     and cream near-white — and mirror each other 1:1, role
                     for role.
                 </p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/colors.md" target="_blank" rel="noopener">docs/colors.md ↗</a></p>
 
                 <div class="card">
                     <div class="card-label">Brand</div>
@@ -1071,7 +752,6 @@
                 </div>
             </section>
 
-            <!-- Typography ──────────────────────────── -->
             <section class="section" id="typography">
                 <div class="section-eyebrow">Foundations</div>
                 <h2 class="section-title">Typography</h2>
@@ -1088,6 +768,7 @@
                     instead of being their own tiers. See
                     <code>docs/typography.md</code> for the full rationale.
                 </p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/typography.md" target="_blank" rel="noopener">docs/typography.md ↗</a></p>
 
                 <div class="card">
                     <div class="card-label">
@@ -1321,7 +1002,6 @@
                 </div>
             </section>
 
-            <!-- Spacing & Radius ───────────────────── -->
             <section class="section" id="spacing">
                 <div class="section-eyebrow">Foundations</div>
                 <h2 class="section-title">Spacing &amp; Radius</h2>
@@ -1456,16 +1136,26 @@
                 </div>
             </section>
 
-            <!-- Iconography ─────────────────────────── -->
+            <section class="section" id="elevation">
+                <div class="section-eyebrow">Foundations</div>
+                <h2 class="section-title">Elevation</h2>
+                <p class="section-desc">Cards on light get a faint shadow. On dark, a lighter fill does that job instead.</p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="spacing-elevation"></div>
+                </div>
+            </section>
+
             <section class="section" id="iconography">
                 <div class="section-eyebrow">Foundations</div>
-                <h2 class="section-title">Iconography</h2>
+                <h2 class="section-title">Icons</h2>
                 <p class="section-desc">
                     Every icon is a Material Symbols export, registered in
                     docs/icons.md and written to assets/icons/ by
                     scripts/export-icons.py. Logos of other companies live in
                     assets/brands/.
                 </p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/icons.md" target="_blank" rel="noopener">docs/icons.md ↗</a></p>
 
                 <div class="card">
                     <div class="card-label">Material Symbols Spec</div>
@@ -1657,7 +1347,17 @@
                 </div>
             </section>
 
-            <!-- Accessibility ───────────────────────── -->
+            <section class="section" id="illustrations">
+                <div class="section-eyebrow">Foundations</div>
+                <h2 class="section-title">Illustrations</h2>
+                <p class="section-desc">Woodcut drawings for empty and error screens. One per screen, with the same image on both surfaces.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/illustrations.md" target="_blank" rel="noopener">docs/illustrations.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-illustrations"></div>
+                </div>
+            </section>
+
             <section class="section" id="accessibility">
                 <div class="section-eyebrow">Foundations</div>
                 <h2 class="section-title">Accessibility</h2>
@@ -2464,246 +2164,367 @@
                 </div>
             </section>
 
-            <!-- Components ─────────────────────────── -->
-            <section class="section" id="comp-navigation">
-                <div class="section-eyebrow">Components</div>
-                <h2 class="section-title">Navigation</h2>
-                <p class="section-desc">
-                    Application shell structure: Top bars, sub-headers, and
-                    primary navigation anchors.
-                </p>
-
-                <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-navigation"
-                    ></div>
-                </div>
-            </section>
-
+            <!-- Actions -->
             <section class="section" id="comp-buttons">
-                <div class="section-eyebrow">Components</div>
+                <div class="section-eyebrow">Actions</div>
                 <h2 class="section-title">Buttons</h2>
-                <p class="section-desc">
-                    Primary actions, social providers, and utility-scale buttons
-                    for compact interfaces.
-                </p>
+                <p class="section-desc">Primary, secondary, outlined, text, icon and social buttons, plus how each looks disabled.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/buttons.md" target="_blank" rel="noopener">docs/buttons.md ↗</a></p>
 
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-buttons"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-buttons"></div>
                 </div>
-
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-pills"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-buttons-disabled"></div>
                 </div>
-
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-buttons-disabled"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-divider"></div>
                 </div>
             </section>
 
-            <section class="section" id="comp-inputs">
-                <div class="section-eyebrow">Components</div>
-                <h2 class="section-title">Inputs</h2>
-                <p class="section-desc">
-                    Form fields for text entry, supporting four distinct
-                    validation and interaction states.
-                </p>
+            <section class="section" id="comp-pills">
+                <div class="section-eyebrow">Actions</div>
+                <h2 class="section-title">Pills &amp; Segmented</h2>
+                <p class="section-desc">Small outlined pills that fire once or stay on, and the segmented control for picking one of a few options.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/buttons.md#pills" target="_blank" rel="noopener">docs/buttons.md ↗</a></p>
 
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-inputs"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-pills"></div>
+                </div>
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-segmented"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-fab">
+                <div class="section-eyebrow">Actions</div>
+                <h2 class="section-title">Floating Action Button</h2>
+                <p class="section-desc">The main create action on a list screen. Never more than one per screen.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/navigation.md#6-floating-action-button-fab" target="_blank" rel="noopener">docs/navigation.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-fab"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-action-menu">
+                <div class="section-eyebrow">Actions</div>
+                <h2 class="section-title">Action Menu</h2>
+                <p class="section-desc">A small menu of one to three text actions, opened from the overflow icon.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/navigation.md#2-action-menu-actionmenu" target="_blank" rel="noopener">docs/navigation.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-action-menu"></div>
+                </div>
+            </section>
+
+            <!-- Forms -->
+            <section class="section" id="comp-inputs">
+                <div class="section-eyebrow">Forms</div>
+                <h2 class="section-title">Inputs</h2>
+                <p class="section-desc">Text, password, search and picker fields, with their default, focused, error and disabled states.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/inputs.md" target="_blank" rel="noopener">docs/inputs.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-inputs"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-dropdown">
+                <div class="section-eyebrow">Forms</div>
+                <h2 class="section-title">Dropdown</h2>
+                <p class="section-desc">A pill that shows the current value and opens a list to change it.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/dropdowns.md" target="_blank" rel="noopener">docs/dropdowns.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-dropdowns"></div>
                 </div>
             </section>
 
             <section class="section" id="comp-switch">
-                <div class="section-eyebrow">Components</div>
+                <div class="section-eyebrow">Forms</div>
                 <h2 class="section-title">Switch</h2>
-                <p class="section-desc">
-                    On/off control for settings, drawn the same on every
-                    platform: inverse surface colors, never copper.
-                </p>
+                <p class="section-desc">On/off control for settings, drawn the same on every platform: inverse surface colors, never copper.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/switch.md" target="_blank" rel="noopener">docs/switch.md ↗</a></p>
 
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-switch"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-switch"></div>
                 </div>
             </section>
 
-            <section class="section" id="comp-settings-list">
-                <div class="section-eyebrow">Components</div>
-                <h2 class="section-title">Settings List</h2>
-                <p class="section-desc">
-                    Grouped rows for Settings and its pages: the trailing
-                    mark says where a row goes. Plus the Settings Notice, for
-                    when the system blocks a page's settings.
-                </p>
+            <section class="section" id="comp-form-error">
+                <div class="section-eyebrow">Forms</div>
+                <h2 class="section-title">Form Error</h2>
+                <p class="section-desc">Why a submitted form failed, shown above the submit button until the reader acts.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/states.md#7-form-error" target="_blank" rel="noopener">docs/states.md ↗</a></p>
 
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-settings-list"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-form-error"></div>
                 </div>
             </section>
 
-            <section class="section" id="comp-attendance">
-                <div class="section-eyebrow">Components</div>
-                <h2 class="section-title">Attendance</h2>
-                <p class="section-desc">
-                    Who's coming to a discussion: the RSVP card, the full
-                    roster, and the web column.
-                </p>
+            <!-- Navigation -->
+            <section class="section" id="comp-top-bar">
+                <div class="section-eyebrow">Navigation</div>
+                <h2 class="section-title">Top Bar</h2>
+                <p class="section-desc">The page header, with or without a title, and the fixed bar that carries the wordmark.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/navigation.md#1-top-bar" target="_blank" rel="noopener">docs/navigation.md ↗</a></p>
 
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-attendance"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-top-bar"></div>
                 </div>
             </section>
 
-            <section class="section" id="comp-posts">
-                <div class="section-eyebrow">Components</div>
-                <h2 class="section-title">Posts</h2>
-                <p class="section-desc">
-                    The Board's feed: member posts, spoiler covers, and the
-                    one-line Ready entry.
-                </p>
+            <section class="section" id="comp-sub-bar">
+                <div class="section-eyebrow">Navigation</div>
+                <h2 class="section-title">Sub Bar</h2>
+                <p class="section-desc">A thin second header for context, such as the club name.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/navigation.md#3-sub-bar" target="_blank" rel="noopener">docs/navigation.md ↗</a></p>
 
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-posts"
-                    ></div>
-                </div>
-
-                <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-composer"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-sub-bar"></div>
                 </div>
             </section>
 
+            <section class="section" id="comp-tabs">
+                <div class="section-eyebrow">Navigation</div>
+                <h2 class="section-title">Tabs</h2>
+                <p class="section-desc">Switches between the parts of one screen.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/navigation.md#4-tab-strip" target="_blank" rel="noopener">docs/navigation.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-tabs"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-bottom-nav">
+                <div class="section-eyebrow">Navigation</div>
+                <h2 class="section-title">Bottom Nav</h2>
+                <p class="section-desc">The three places a reader can always reach: Clubs, Books and Me.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/navigation.md#5-bottom-nav" target="_blank" rel="noopener">docs/navigation.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-bottom-nav"></div>
+                </div>
+            </section>
+
+            <!-- Containers -->
             <section class="section" id="comp-cards">
-                <div class="section-eyebrow">Components</div>
+                <div class="section-eyebrow">Containers</div>
                 <h2 class="section-title">Cards</h2>
-                <p class="section-desc">
-                    Surface-level containers for primary content and upcoming
-                    events.
-                </p>
+                <p class="section-desc">Standard and highlighted containers for content and upcoming events.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/cards.md" target="_blank" rel="noopener">docs/cards.md ↗</a></p>
 
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-cards"
-                    ></div>
-                </div>
-            </section>
-
-            <section class="section" id="comp-avatars">
-                <div class="section-eyebrow">Components</div>
-                <h2 class="section-title">Avatars</h2>
-                <p class="section-desc">
-                    User representation through initials or images, using a
-                    deterministic 12-hue brand palette.
-                </p>
-
-                <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-avatars"
-                    ></div>
-                </div>
-            </section>
-
-            <section class="section" id="comp-members">
-                <div class="section-eyebrow">Components</div>
-                <h2 class="section-title">Members</h2>
-                <p class="section-desc">
-                    Member profile rows and the role indicator system used
-                    throughout the app.
-                </p>
-
-                <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-members"
-                    ></div>
-                </div>
-            </section>
-
-            <section class="section" id="comp-states">
-                <div class="section-eyebrow">Components</div>
-                <h2 class="section-title">System States</h2>
-                <p class="section-desc">
-                    Functional states for loading, error recovery, and empty
-                    views.
-                </p>
-
-                <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-states"
-                    ></div>
-                </div>
-
-                <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-snackbar"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-cards"></div>
                 </div>
             </section>
 
             <section class="section" id="comp-modals">
-                <div class="section-eyebrow">Components</div>
-                <h2 class="section-title">Modals</h2>
-                <p class="section-desc">
-                    Three-zone dialog shells for configuration, information, and
-                    destructive actions.
-                </p>
+                <div class="section-eyebrow">Containers</div>
+                <h2 class="section-title">Modals &amp; Dialogs</h2>
+                <p class="section-desc">The web modal for forms and confirmations, and the mobile dialog for confirmations only.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/modal.md" target="_blank" rel="noopener">docs/modal.md ↗</a></p>
 
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-modals"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-modals"></div>
+                </div>
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-dialog"></div>
                 </div>
             </section>
 
-            <section class="section" id="comp-book-cover">
-                <div class="section-eyebrow">Components</div>
-                <h2 class="section-title">Book Cover</h2>
-                <p class="section-desc">
-                    Standardized 2:3 aspect ratio imagery, the woodcut no-cover
-                    fallback, and the Corner for books read with Kluvs.
-                </p>
+            <section class="section" id="comp-bottom-sheet">
+                <div class="section-eyebrow">Containers</div>
+                <h2 class="section-title">Bottom Sheet</h2>
+                <p class="section-desc">Where mobile puts forms: handle, title, fields, then Cancel and the action.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/modal.md#mobile-android--ios" target="_blank" rel="noopener">docs/modal.md ↗</a></p>
 
                 <div class="comp-group">
-                    <div
-                        class="preview-embed"
-                        data-preview="components-book-cover"
-                    ></div>
+                    <div class="preview-embed" data-preview="components-bottom-sheet"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-settings-list">
+                <div class="section-eyebrow">Containers</div>
+                <h2 class="section-title">Settings List</h2>
+                <p class="section-desc">Grouped rows for Settings and its pages, plus the notice shown when the system blocks a setting.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/settings-list.md" target="_blank" rel="noopener">docs/settings-list.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-settings-list"></div>
+                </div>
+            </section>
+
+            <!-- Feedback -->
+            <section class="section" id="comp-loading">
+                <div class="section-eyebrow">Feedback</div>
+                <h2 class="section-title">Loading</h2>
+                <p class="section-desc">The breathing Kluvs mark, for a section, a screen, or a pull to refresh.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/spinner-kluvs.md" target="_blank" rel="noopener">docs/spinner-kluvs.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-loading"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-states">
+                <div class="section-eyebrow">Feedback</div>
+                <h2 class="section-title">Empty &amp; Error</h2>
+                <p class="section-desc">What a screen or section shows when it has nothing to list, or could not load.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/states.md" target="_blank" rel="noopener">docs/states.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-empty-error"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-snackbar">
+                <div class="section-eyebrow">Feedback</div>
+                <h2 class="section-title">Snackbar</h2>
+                <p class="section-desc">A short message that an action worked or failed. It leaves on its own.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/states.md#4-snackbar" target="_blank" rel="noopener">docs/states.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-snackbar"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-offline">
+                <div class="section-eyebrow">Feedback</div>
+                <h2 class="section-title">Offline Banner</h2>
+                <p class="section-desc">Stays at the top while there is no network, over saved data.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/states.md#6-offline-banner" target="_blank" rel="noopener">docs/states.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-offline-banner"></div>
+                </div>
+            </section>
+
+            <!-- Book Club -->
+            <section class="section" id="comp-book-cover">
+                <div class="section-eyebrow">Book Club</div>
+                <h2 class="section-title">Book Cover</h2>
+                <p class="section-desc">Cover sizes, the woodcut for books without a cover, and the Corner for books read with Kluvs.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/book-cover.md" target="_blank" rel="noopener">docs/book-cover.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-book-cover"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-progress">
+                <div class="section-eyebrow">Book Club</div>
+                <h2 class="section-title">Reading Progress</h2>
+                <p class="section-desc">How far a reader is in the current book, with the button to update it.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/states.md#5-reading-progress-kluvs-progress-" target="_blank" rel="noopener">docs/states.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-reading-progress"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-avatars">
+                <div class="section-eyebrow">Book Club</div>
+                <h2 class="section-title">Avatars</h2>
+                <p class="section-desc">Member pictures or initials on 12 set colors, alone or stacked.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/avatars.md" target="_blank" rel="noopener">docs/avatars.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-avatars"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-members">
+                <div class="section-eyebrow">Book Club</div>
+                <h2 class="section-title">Members</h2>
+                <p class="section-desc">Member rows and the role labels for owners and admins.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/members.md" target="_blank" rel="noopener">docs/members.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-members"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-attendance">
+                <div class="section-eyebrow">Book Club</div>
+                <h2 class="section-title">Attendance</h2>
+                <p class="section-desc">Who's coming to a discussion: the RSVP card, the full roster, and the web column.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/attendance.md" target="_blank" rel="noopener">docs/attendance.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-attendance"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-timeline">
+                <div class="section-eyebrow">Book Club</div>
+                <h2 class="section-title">Discussion Timeline</h2>
+                <p class="section-desc">A session's discussions in order, with the current one marked.</p>
+                <p class="section-doc">No written spec yet</p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-timeline"></div>
+                </div>
+            </section>
+
+            <section class="section" id="comp-posts">
+                <div class="section-eyebrow">Book Club</div>
+                <h2 class="section-title">Posts &amp; Composer</h2>
+                <p class="section-desc">The Board's feed, spoiler covers, the Ready entry, and writing a post.</p>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/posts.md" target="_blank" rel="noopener">docs/posts.md ↗</a></p>
+
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-posts"></div>
+                </div>
+                <div class="comp-group">
+                    <div class="preview-embed" data-preview="components-composer"></div>
+                </div>
+            </section>
+
+            <!-- Screens: full pages, opened in their own tab -->
+            <section class="section section-screen" id="screen-auth">
+                <div class="section-eyebrow">Screens</div>
+                <h2 class="section-title">Auth</h2>
+                <p class="section-doc">No written spec yet</p>
+                <div class="screen-links">
+                    <a class="kit-link" href="preview/screens-auth.html" target="_blank" rel="noopener"><span class="kit-link-title">Sign in and sign up</span><span class="kit-link-arrow">→</span></a>
+                </div>
+            </section>
+
+            <section class="section section-screen" id="screen-discussion">
+                <div class="section-eyebrow">Screens</div>
+                <h2 class="section-title">Discussion</h2>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/screens/discussion.md" target="_blank" rel="noopener">docs/screens/discussion.md ↗</a></p>
+                <div class="screen-links">
+                    <a class="kit-link" href="preview/screens-discussion.html" target="_blank" rel="noopener"><span class="kit-link-title">Mobile</span><span class="kit-link-arrow">→</span></a>
+                    <a class="kit-link" href="preview/screens-discussion-web.html" target="_blank" rel="noopener"><span class="kit-link-title">Web</span><span class="kit-link-arrow">→</span></a>
+                    <a class="kit-link" href="preview/screens-discussion-states.html" target="_blank" rel="noopener"><span class="kit-link-title">States</span><span class="kit-link-arrow">→</span></a>
+                </div>
+            </section>
+
+            <section class="section section-screen" id="screen-join">
+                <div class="section-eyebrow">Screens</div>
+                <h2 class="section-title">Join</h2>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/screens/join.md" target="_blank" rel="noopener">docs/screens/join.md ↗</a></p>
+                <div class="screen-links">
+                    <a class="kit-link" href="preview/screens-join.html" target="_blank" rel="noopener"><span class="kit-link-title">Mobile</span><span class="kit-link-arrow">→</span></a>
+                    <a class="kit-link" href="preview/screens-join-web.html" target="_blank" rel="noopener"><span class="kit-link-title">Web</span><span class="kit-link-arrow">→</span></a>
+                    <a class="kit-link" href="preview/screens-join-states.html" target="_blank" rel="noopener"><span class="kit-link-title">States</span><span class="kit-link-arrow">→</span></a>
+                </div>
+            </section>
+
+            <section class="section section-screen" id="screen-settings">
+                <div class="section-eyebrow">Screens</div>
+                <h2 class="section-title">Settings</h2>
+                <p class="section-doc"><a href="https://github.com/kluvs-app/design-system/blob/main/docs/screens/settings.md" target="_blank" rel="noopener">docs/screens/settings.md ↗</a></p>
+                <div class="screen-links">
+                    <a class="kit-link" href="preview/screens-settings.html" target="_blank" rel="noopener"><span class="kit-link-title">Mobile</span><span class="kit-link-arrow">→</span></a>
                 </div>
             </section>
         </main>
 
         <script src="version.js"></script>
-        <script src="site.js"></script>
+        <script src="site.js?v=2"></script>
     </body>
 </html>

@@ -33,7 +33,13 @@
       if (!e.isIntersecting) return;
       links.forEach(l => l.classList.remove('active'));
       const match = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
-      if (match) match.classList.add('active');
+      if (!match) return;
+      match.classList.add('active');
+      // Keep the active link in view inside the sidebar, without moving the page
+      const bar = match.closest('.sidebar');
+      if (match.offsetTop < bar.scrollTop || match.offsetTop + match.offsetHeight > bar.scrollTop + bar.clientHeight) {
+        bar.scrollTop = match.offsetTop - bar.clientHeight / 2;
+      }
     });
   }, { rootMargin: '-15% 0px -75% 0px' });
 
@@ -41,14 +47,15 @@
 
   // Preview Loader — Embeds preview/*.html files into placeholders
   // <div class="preview-embed" data-preview="components-buttons"></div>
-  const embeds = document.querySelectorAll('.preview-embed');
-  
-  embeds.forEach(async el => {
+  const embeds = [...document.querySelectorAll('.preview-embed')];
+
+  const loads = embeds.map(async el => {
     const name = el.getAttribute('data-preview');
     if (!name) return;
 
     try {
-      const response = await fetch(`preview/${name}.html`);
+      // no-cache: check for a newer file on every load, so an edited preview shows up on reload
+      const response = await fetch(`preview/${name}.html`, { cache: 'no-cache' });
       const html     = await response.text();
       
       // Fix asset paths for production (Vercel) and root-level injection
@@ -65,6 +72,7 @@
       const link = document.createElement('link');
       link.rel   = 'stylesheet';
       link.href  = 'colors_and_type.css';
+      const styled = new Promise(done => { link.onload = link.onerror = done; });
       shadow.appendChild(link);
       
       // Inject preview styles
@@ -76,20 +84,45 @@
       container.innerHTML = doc.body.innerHTML;
       shadow.appendChild(container);
 
-      // Handle surface toggling for the embedded content
+      // Site-only rules: captions sit on the page itself, so they take its text color
+      const captions = document.createElement('style');
+      captions.textContent = '.spec, .spec b { color: inherit; } [data-twin], [data-surface-name] { display: none !important; }';
+      shadow.appendChild(captions);
+
+      // Handle surface toggling for the embedded content. Opened on their own, some
+      // previews draw a dark and a light panel side by side. Here every panel follows
+      // the toggle, and a light copy of the same content (data-twin) is hidden.
+      const panels = container.querySelectorAll('[data-surface]');
       const syncSurface = () => {
-        const isDark = mainEl.classList.contains('dark-surface');
-        container.setAttribute('data-surface', isDark ? 'dark' : 'light');
+        const surface = mainEl.classList.contains('dark-surface') ? 'dark' : 'light';
+        [container, ...panels].forEach(p => p.setAttribute('data-surface', surface));
       };
-      
+
       // Initial sync and listen for site-wide toggle
       syncSurface();
       surfaceToggle.addEventListener('click', syncSurface);
+
+      // Scripts set through innerHTML never run. Run them here, with `document`
+      // pointing at this preview's shadow root.
+      await styled;
+      const scope = {
+        getElementById:   id  => shadow.getElementById(id),
+        querySelector:    sel => shadow.querySelector(sel),
+        querySelectorAll: sel => shadow.querySelectorAll(sel),
+        createElement:    tag => document.createElement(tag),
+      };
+      doc.querySelectorAll('script:not([src])').forEach(s => new Function('document', s.textContent)(scope));
 
     } catch (err) {
       console.error(`Failed to load preview: ${name}`, err);
       el.textContent = `Error loading preview: ${name}`;
     }
+  });
+
+  // Embeds change the page height as they load, so land on the linked section again
+  Promise.all(loads).then(() => {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
   });
 
   // Mobile nav drawer

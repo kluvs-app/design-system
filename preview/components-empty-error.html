@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; padding: 0; background: transparent; -webkit-font-smoothing: antialiased; }
+.canvas { --bg: var(--kluvs-warm-dark-base); --bar: var(--kluvs-warm-dark-bar); --nav: var(--kluvs-warm-dark-nav); --card: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2);
+  --fg: var(--kluvs-content-dark-primary); --fg2: var(--kluvs-content-dark-secondary); --muted: var(--kluvs-warm-fg-tertiary); --scrim: var(--kluvs-overlay-dark);
+  display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; align-items: flex-start; font-family: var(--kluvs-font-sans); box-sizing: border-box; }
+[data-surface="light"] .canvas { --bg: var(--kluvs-surface-light); --bar: var(--kluvs-surface-light-bar); --nav: var(--kluvs-surface-light-deep); --card: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light);
+  --fg: var(--kluvs-content-light-primary); --fg2: var(--kluvs-content-light-secondary); --muted: var(--kluvs-content-light-tertiary); --scrim: var(--kluvs-overlay-light); }
+.canvas * { box-sizing: border-box; }
+.panel { width: 340px; max-width: 100%; background: var(--bg); border: 1px solid var(--div); border-radius: 12px; overflow: hidden; color: var(--fg); }
+.pad { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font: 500 var(--kluvs-eyebrow-size)/var(--kluvs-eyebrow-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-eyebrow-tracking); text-transform: uppercase; color: var(--muted); }
+.ic { display: inline-block; flex-shrink: 0; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: var(--kluvs-radius-btn); border: 1px solid transparent; background: transparent; color: var(--fg); font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); }
+.btn.primary { background: var(--kluvs-primary); color: var(--kluvs-on-primary); }
+.btn.secondary { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
+.btn.outlined { border-color: var(--div); color: var(--fg2); }
+.btn.text { padding: 0 12px; color: var(--fg2); }
+.btn.copper { color: var(--kluvs-primary); }
+.btn.danger { color: var(--kluvs-danger); }
+.state { min-height: 440px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.state .btn { margin-top: 16px; }
+.state .kluvs-empty-body { margin-top: 10px; }
+.col { display: flex; flex-direction: column; gap: 10px; }
+</style></head>
+<body><div class="canvas">
+<div class="col"><span class="cap">Error</span><div class="panel state"><img src="../assets/illustrations/error.png" width="240" height="240" alt="" style="margin-bottom:8px"><p class="kluvs-empty-heading">Something went wrong.</p><p class="kluvs-empty-body">That took too long. Please try again.</p><span class="btn primary">Retry</span></div></div>
+<div class="col"><span class="cap">Empty · full size</span><div class="panel state"><img src="../assets/illustrations/empty-shelf.png" width="240" height="240" alt="" style="margin-bottom:8px"><p class="kluvs-empty-heading">Nothing shelved yet.</p><p class="kluvs-empty-body">Search for a book and add it to Want to Read, Read, or Not Finished.</p><span class="btn secondary">Search Books</span></div></div>
+<div class="col"><span class="cap">Empty · inline in a section</span><div class="panel state" style="min-height:0"><img src="../assets/illustrations/empty-board.png" width="160" height="160" alt="" style="margin-bottom:8px"><p class="kluvs-empty-heading">No posts yet.</p><p class="kluvs-empty-body">Share the first thought about this discussion.</p></div></div>
+<div class="col"><span class="cap">Search with no results</span><div class="panel state" style="min-height:0"><p class="kluvs-empty-heading">No books found.</p><p class="kluvs-empty-body">Try a different title or author.</p></div></div>
+</div></body></html>

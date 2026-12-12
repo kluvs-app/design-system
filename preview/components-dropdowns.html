@@ -2,43 +2,32 @@
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="../colors_and_type.css">
 <style>
-html, body { margin: 0; padding: 0; background: transparent; font-family: var(--kluvs-font-sans); -webkit-font-smoothing: antialiased; }
-.canvas { display: flex; gap: 32px; padding: 24px; align-items: flex-start; flex-wrap: wrap; }
-.card { background: var(--kluvs-warm-dark-card); border: 1px solid var(--kluvs-warm-dark-card-2); border-radius: 12px; padding: 20px; width: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; }
-[data-surface="light"] .card { background: var(--kluvs-surface-light-raised); border-color: var(--kluvs-divider-light); box-shadow: var(--kluvs-shadow-card); }
-
-.section-label { font: 600 11px/1 var(--kluvs-font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--kluvs-warm-fg-placeholder); margin-bottom: 4px; }
-[data-surface="light"] .section-label { color: var(--kluvs-content-light-secondary); }
-
-.kluvs-dropdown-trigger { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1.5px solid var(--kluvs-warm-dark-card-2); border-radius: 999px; padding: 8px 16px; font: 500 14px/1 var(--kluvs-font-sans); color: var(--kluvs-warm-fg-tertiary); cursor: pointer; }
-.kluvs-dropdown-trigger--active { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
-.kluvs-dropdown-trigger .chevron { font-size: 10px; transition: transform 0.15s; }
-.kluvs-dropdown-trigger--open .chevron { transform: rotate(180deg); }
-[data-surface="light"] .kluvs-dropdown-trigger { border-color: var(--kluvs-divider-light); color: var(--kluvs-content-light-secondary); }
-[data-surface="light"] .kluvs-dropdown-trigger--active { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
-
-.kluvs-dropdown-menu { margin-top: 6px; background: var(--kluvs-warm-dark-card); border: 1px solid var(--kluvs-warm-dark-card-2); border-radius: 8px; padding: 4px; display: flex; flex-direction: column; min-width: 180px; }
-[data-surface="light"] .kluvs-dropdown-menu { background: var(--kluvs-surface-light-raised); border-color: var(--kluvs-divider-light); }
-.kluvs-dropdown-menu-item { padding: 8px 12px; border-radius: 6px; font: 400 14px/1 var(--kluvs-font-sans); color: var(--kluvs-warm-fg-primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-[data-surface="light"] .kluvs-dropdown-menu-item { color: var(--kluvs-content-light-primary); }
-.kluvs-dropdown-menu-item--selected { color: var(--kluvs-primary); }
+html, body { margin: 0; padding: 0; background: transparent; -webkit-font-smoothing: antialiased; }
+.canvas { --bg: var(--kluvs-warm-dark-base); --bar: var(--kluvs-warm-dark-bar); --nav: var(--kluvs-warm-dark-nav); --card: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2);
+  --fg: var(--kluvs-content-dark-primary); --fg2: var(--kluvs-content-dark-secondary); --muted: var(--kluvs-warm-fg-tertiary); --scrim: var(--kluvs-overlay-dark);
+  display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; align-items: flex-start; font-family: var(--kluvs-font-sans); box-sizing: border-box; }
+[data-surface="light"] .canvas { --bg: var(--kluvs-surface-light); --bar: var(--kluvs-surface-light-bar); --nav: var(--kluvs-surface-light-deep); --card: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light);
+  --fg: var(--kluvs-content-light-primary); --fg2: var(--kluvs-content-light-secondary); --muted: var(--kluvs-content-light-tertiary); --scrim: var(--kluvs-overlay-light); }
+.canvas * { box-sizing: border-box; }
+.panel { width: 340px; max-width: 100%; background: var(--bg); border: 1px solid var(--div); border-radius: 12px; overflow: hidden; color: var(--fg); }
+.pad { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font: 500 var(--kluvs-eyebrow-size)/var(--kluvs-eyebrow-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-eyebrow-tracking); text-transform: uppercase; color: var(--muted); }
+.ic { display: inline-block; flex-shrink: 0; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: var(--kluvs-radius-btn); border: 1px solid transparent; background: transparent; color: var(--fg); font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); }
+.btn.primary { background: var(--kluvs-primary); color: var(--kluvs-on-primary); }
+.btn.secondary { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
+.btn.outlined { border-color: var(--div); color: var(--fg2); }
+.btn.text { padding: 0 12px; color: var(--fg2); }
+.btn.copper { color: var(--kluvs-primary); }
+.btn.danger { color: var(--kluvs-danger); }
+.panel { min-height: 250px; }
+.trig { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; border: 1px solid var(--div); border-radius: 9999px; color: var(--fg2); font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); align-self: flex-start; }
+.trig.on { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
+.menu { width: 220px; background: var(--bar); border: 1px solid var(--div); border-radius: 8px; padding: 4px 0; margin-top: -8px; box-shadow: var(--kluvs-shadow-pop); }
+.opt { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 16px; font: 400 var(--kluvs-body-m-size)/1 var(--kluvs-font-sans); }
+.opt.on { color: var(--kluvs-primary); }
 </style></head>
 <body><div class="canvas">
-
-    <div class="card">
-      <div class="section-label">Dropdown — closed, no selection</div>
-      <button class="kluvs-dropdown-trigger">Add to Shelf <span class="chevron">▾</span></button>
-
-      <div class="section-label" style="margin-top:8px">Dropdown — open, selection made</div>
-      <div>
-        <button class="kluvs-dropdown-trigger kluvs-dropdown-trigger--active kluvs-dropdown-trigger--open">Currently Reading <span class="chevron">▾</span></button>
-        <div class="kluvs-dropdown-menu">
-          <div class="kluvs-dropdown-menu-item">None</div>
-          <div class="kluvs-dropdown-menu-item kluvs-dropdown-menu-item--selected">Currently Reading ✓</div>
-          <div class="kluvs-dropdown-menu-item">Read</div>
-          <div class="kluvs-dropdown-menu-item">Want to Read</div>
-        </div>
-      </div>
-    </div>
-
+<div class="panel pad"><span class="cap">No selection</span><span class="trig">Add to Shelf <span class="ic" style="--i:url(../assets/icons/ic_chevron_down.svg);width:14px;height:14px"></span></span><span class="cap">Selected</span><span class="trig on">Want to Read <span class="ic" style="--i:url(../assets/icons/ic_chevron_down.svg);width:14px;height:14px"></span></span></div>
+<div class="panel pad"><span class="cap">Open</span><span class="trig on">Want to Read <span class="ic" style="--i:url(../assets/icons/ic_chevron_up.svg);width:14px;height:14px"></span></span><div class="menu"><div class="opt">None</div><div class="opt on">Want to Read <span class="ic" style="--i:url(../assets/icons/ic_check.svg);width:16px;height:16px"></span></div><div class="opt">Read</div><div class="opt">Not Finished</div></div></div>
 </div></body></html>

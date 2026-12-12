@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; padding: 0; background: transparent; -webkit-font-smoothing: antialiased; }
+.canvas { --bg: var(--kluvs-warm-dark-base); --bar: var(--kluvs-warm-dark-bar); --nav: var(--kluvs-warm-dark-nav); --card: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2);
+  --fg: var(--kluvs-content-dark-primary); --fg2: var(--kluvs-content-dark-secondary); --muted: var(--kluvs-warm-fg-tertiary); --scrim: var(--kluvs-overlay-dark);
+  display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; align-items: flex-start; font-family: var(--kluvs-font-sans); box-sizing: border-box; }
+[data-surface="light"] .canvas { --bg: var(--kluvs-surface-light); --bar: var(--kluvs-surface-light-bar); --nav: var(--kluvs-surface-light-deep); --card: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light);
+  --fg: var(--kluvs-content-light-primary); --fg2: var(--kluvs-content-light-secondary); --muted: var(--kluvs-content-light-tertiary); --scrim: var(--kluvs-overlay-light); }
+.canvas * { box-sizing: border-box; }
+.panel { width: 340px; max-width: 100%; background: var(--bg); border: 1px solid var(--div); border-radius: 12px; overflow: hidden; color: var(--fg); }
+.pad { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font: 500 var(--kluvs-eyebrow-size)/var(--kluvs-eyebrow-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-eyebrow-tracking); text-transform: uppercase; color: var(--muted); }
+.ic { display: inline-block; flex-shrink: 0; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: var(--kluvs-radius-btn); border: 1px solid transparent; background: transparent; color: var(--fg); font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); }
+.btn.primary { background: var(--kluvs-primary); color: var(--kluvs-on-primary); }
+.btn.secondary { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
+.btn.outlined { border-color: var(--div); color: var(--fg2); }
+.btn.text { padding: 0 12px; color: var(--fg2); }
+.btn.copper { color: var(--kluvs-primary); }
+.btn.danger { color: var(--kluvs-danger); }
+.center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; height: 200px; font: 400 14px/20px var(--kluvs-font-sans); color: var(--muted); }
+.ptr { width: 48px; height: 48px; margin-top: 16px; border-radius: 50%; background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; }
+</style></head>
+<body><div class="canvas">
+<div class="panel pad"><span class="cap">Section or screen</span><div class="center"><img src="../assets/spinner-kluvs.svg" width="64" height="64" alt="Loading">Loading…</div></div>
+<div class="panel pad"><span class="cap">Pull to refresh · mobile only</span><div class="center" style="justify-content:flex-start"><span class="ptr"><img src="../assets/spinner-kluvs.svg" width="28" height="28" alt="Loading"></span></div></div>
+</div></body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; padding: 0; background: transparent; -webkit-font-smoothing: antialiased; }
+.canvas { --bg: var(--kluvs-warm-dark-base); --bar: var(--kluvs-warm-dark-bar); --nav: var(--kluvs-warm-dark-nav); --card: var(--kluvs-warm-dark-card); --div: var(--kluvs-warm-dark-card-2);
+  --fg: var(--kluvs-content-dark-primary); --fg2: var(--kluvs-content-dark-secondary); --muted: var(--kluvs-warm-fg-tertiary); --scrim: var(--kluvs-overlay-dark);
+  display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; align-items: flex-start; font-family: var(--kluvs-font-sans); box-sizing: border-box; }
+[data-surface="light"] .canvas { --bg: var(--kluvs-surface-light); --bar: var(--kluvs-surface-light-bar); --nav: var(--kluvs-surface-light-deep); --card: var(--kluvs-surface-light-raised); --div: var(--kluvs-divider-light);
+  --fg: var(--kluvs-content-light-primary); --fg2: var(--kluvs-content-light-secondary); --muted: var(--kluvs-content-light-tertiary); --scrim: var(--kluvs-overlay-light); }
+.canvas * { box-sizing: border-box; }
+.panel { width: 340px; max-width: 100%; background: var(--bg); border: 1px solid var(--div); border-radius: 12px; overflow: hidden; color: var(--fg); }
+.pad { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font: 500 var(--kluvs-eyebrow-size)/var(--kluvs-eyebrow-line) var(--kluvs-font-sans); letter-spacing: var(--kluvs-eyebrow-tracking); text-transform: uppercase; color: var(--muted); }
+.ic { display: inline-block; flex-shrink: 0; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 24px; border-radius: var(--kluvs-radius-btn); border: 1px solid transparent; background: transparent; color: var(--fg); font: 500 var(--kluvs-label-size)/1 var(--kluvs-font-sans); }
+.btn.primary { background: var(--kluvs-primary); color: var(--kluvs-on-primary); }
+.btn.secondary { border-color: var(--kluvs-primary); color: var(--kluvs-primary); }
+.btn.outlined { border-color: var(--div); color: var(--fg2); }
+.btn.text { padding: 0 12px; color: var(--fg2); }
+.btn.copper { color: var(--kluvs-primary); }
+.btn.danger { color: var(--kluvs-danger); }
+.phone { height: 440px; position: relative; display: flex; }
+.scrim { position: absolute; inset: 0; background: var(--scrim); }
+.foot { display: flex; align-items: center; justify-content: space-between; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bar); border-top: 1px solid var(--div); border-radius: var(--kluvs-radius-modal) var(--kluvs-radius-modal) 0 0; }
+.handle { width: 32px; height: 4px; border-radius: 2px; background: var(--div); margin: 10px auto 0; }
+.head { padding: 12px 24px 16px; border-bottom: 1px solid var(--div); }
+.head .cap, .lab { color: var(--fg2); }
+.body { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+.field { height: 48px; margin-top: 8px; padding: 0 16px; display: flex; align-items: center; background: var(--card); border: 1px solid var(--div); border-radius: var(--kluvs-radius-input); font: 400 14px/1 var(--kluvs-font-sans); }
+.foot { padding: 16px 24px 24px 12px; border-top: 1px solid var(--div); }
+</style></head>
+<body><div class="canvas">
+<div class="panel phone"><div class="scrim"></div><div class="sheet"><div class="handle"></div><div class="head"><span class="cap">Edit Discussion</span></div>
+<div class="body"><div><span class="cap lab">Title</span><div class="field">Chapters 1–8</div></div><div><span class="cap lab">Location</span><div class="field">Café Literario</div></div></div>
+<div class="foot"><span class="btn text">Cancel</span><span class="btn primary">Save</span></div></div></div>
+</div></body></html>

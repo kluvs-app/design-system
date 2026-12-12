@@ -63,8 +63,8 @@ html, body { margin: 0; padding: 0; background: transparent; font-family: var(--
   </div>
 </template>
 
-<div class="card" id="dark"><div class="title">Pills · dark</div></div>
-<div class="card" id="light" data-surface="light"><div class="title">Pills · light</div></div>
+<div class="card" id="dark" data-surface="dark"><div class="title">Pills<span data-surface-name> · dark</span></div></div>
+<div class="card" id="light" data-surface="light" data-twin><div class="title">Pills<span data-surface-name> · light</span></div></div>
 
 <div class="spec">
   <div><b>Shared shape</b>32 high, pill radius, 1px outline, 12px medium label (+0.04em), 16 side padding, optional 16 leading icon. 48 touch target. A labelled pill is as wide as its widest state, content centered, so it never changes width when it switches.</div>
