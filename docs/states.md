@@ -78,7 +78,7 @@ the per-screen ad hoc banners/toasts that predate this doc.
 
 | Property | Value |
 |---|---|
-| Position | Bottom-anchored, above safe-area/nav chrome, horizontal margin 16px |
+| Position | Bottom-anchored, 24 above whatever is below it: the bottom bar, the keyboard or the safe area (`component.snackbar.margin-bottom`). Horizontal margin 16px |
 | Shape | Rounded rect, 12px corner radius |
 | Height | 40 for one line; grows with a second line (`component.snackbar.min-height`) |
 | Duration | 4s auto-dismiss (no user action required); a message that changes while one is showing restarts the timer rather than queuing |

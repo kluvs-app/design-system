@@ -23,7 +23,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ### Changed — Snackbar
 
-- New look (`docs/states.md` § 4): a solid spine with the icon and a tinted cover with the message, replacing the solid fill. 40 high (was 48), and messages wrap to a second line (were cut at one). Still full width. `component.snackbar.height` is now `min-height`, with new size tokens for the spine, icon, padding and border. New web class `.kluvs-snackbar`.
+- New look (`docs/states.md` § 4): a solid spine with the icon and a tinted cover with the message, replacing the solid fill. 40 high (was 48), and messages wrap to a second line (were cut at one). Still full width. Sits 24 above the bottom bar, keyboard or safe area (the distance was not specified). `component.snackbar.height` is now `min-height`, with new size tokens for the spine, icon, padding and border. New web class `.kluvs-snackbar`.
 - New preview card: `preview/components-snackbar.html`.
 
 ## [2.15.0] — 2026-12-06
