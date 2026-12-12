@@ -80,31 +80,33 @@ the per-screen ad hoc banners/toasts that predate this doc.
 |---|---|
 | Position | Bottom-anchored, above safe-area/nav chrome, horizontal margin 16px |
 | Shape | Rounded rect, 12px corner radius |
-| Height | 48 (Material single-line snackbar; `component.snackbar.height`) |
+| Height | 40 for one line; grows with a second line (`component.snackbar.min-height`) |
 | Duration | 4s auto-dismiss (no user action required); a message that changes while one is showing restarts the timer rather than queuing |
 | Max width | Full width minus margins on phone; does not stretch on tablet/wide layouts — cap around 400px, centered |
 
-**Anatomy:** Leading icon (variant-dependent) + message text (single line, truncate rather than
-wrap for anything absurdly long). No action slot and no close button — dismissal is purely
-time-based, superseded by the next message if one arrives first.
+**Anatomy:** built like a book. A solid **spine** on the leading edge, full height, holds the
+icon; the tinted **cover** next to it holds the message (Caption). A 1px border in the spine's
+color goes around both. Sizes are in `component.snackbar`. Web class: `.kluvs-snackbar`.
+
+Messages wrap to a second line and truncate after that. No action slot and no close button:
+dismissal is purely time-based, superseded by the next message if one arrives first.
 
 ### Variants
 
 | | Success (default) | Danger |
 |---|---|---|
 | Use for | Positive/success feedback — "Club created", "Invite link copied" | Action failed — "Couldn't save changes", login rejected, mutation `AppError`/`AuthError` |
-| Background | `success`, fully opaque | `danger`, fully opaque |
-| Border | none | none |
-| Icon | `ic_check`, `onAccent` tint | `ic_error`, `onAccent` tint |
-| Text | `onAccent` | `onAccent` |
+| Spine and border | `success` | `danger` |
+| Cover | `success` at 22% over `background` | `danger` at 22% over `background` |
+| Icon | `ic_check`, `onAccent` | `ic_error`, `onAccent` |
+| Message | `content` | `content` |
 
-Only two variants exist — no separate "neutral/informational" case, since every message this
-app actually shows is either confirming something worked or reporting that it didn't. Both use
-a solid, fully opaque fill (not a translucent wash) with `onAccent` (white) icon/text — the same
-"opaque saturated surface + white content" pattern `PrimaryButton` uses for its copper fill,
-applied to the status colors instead of the brand color. A subtle tint works for a banner pinned
-inline on a known, fixed background (see `ErrorBanner`'s `dangerSubtle` treatment); a snackbar
-floats over arbitrary content below it and needs to read clearly regardless of what's behind it.
+Only two variants exist, with no separate "neutral/informational" case: every message either
+confirms something worked or reports that it didn't.
+
+The cover is mixed to one opaque color, never drawn see-through: a snackbar floats over
+arbitrary content and has to read clearly whatever is behind it. It follows the theme (dark
+cover on dark, light cover on light); never invert it.
 
 **Components:** `KluvsSnackbar` (`kluvs-mobile/designsystem/.../components/KluvsSnackbar.kt`,
 Android — passed as the `snackbar` composable to M3's `SnackbarHost`, so existing

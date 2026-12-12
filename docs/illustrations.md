@@ -52,7 +52,7 @@ that detail, at small scale.
 - The accent is not decoration. Don't use it on plants, borders or background objects
   unless that object *is* the focal detail.
 - On error screens, the accent goes on the hopeful or next-step element, never on the
-  broken thing: `secondary` reads as success in the rest of the UI. The one exception is
+  broken thing: green reads as good news. The one exception is
   `invite-invalid`, whose scene has no next-step element: the accent goes on the cracked seal.
 - Every illustration has an accent, except the book cover fallback (§ Book cover fallback).
 

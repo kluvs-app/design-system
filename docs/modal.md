@@ -96,9 +96,9 @@ Use when an action has side-effects that require acknowledgment.
 
 | Property      | Token                                                          | Value |
 |---|---|---|
-| Background    | `color.status.danger-subtle` → `--kluvs-danger-subtle`        | `rgba(239,68,68,0.08)` |
-| Border        | `color.status.danger-border-soft` → `--kluvs-danger-border-soft` | `1px solid rgba(239,68,68,0.20)` |
-| Label color   | `color.status.danger` → `--kluvs-danger`                      | `#EF4444` |
+| Background    | `color.status.danger-subtle` → `--kluvs-danger-subtle`        | `danger` at 8% |
+| Border        | `color.status.danger-border-soft` → `--kluvs-danger-border-soft` | 1px solid, `danger` at 20% |
+| Label color   | `color.status.danger` → `--kluvs-danger`                      | `danger` |
 | Content color | `color.dark-web.content-secondary`                             | `#B0B0B0` |
 | Corner radius | `radius.input` → `--kluvs-radius-input`                       | `8px` |
 | Padding       | —                                                              | `px-4 py-3` |
@@ -111,8 +111,8 @@ When an edit modal contains a secondary destructive action (e.g. "Delete club" i
 
 | Property      | Token                                                          | Value |
 |---|---|---|
-| Background    | `color.status.danger-subtle` → `--kluvs-danger-subtle`        | `rgba(239,68,68,0.08)` |
-| Border        | `color.status.danger-border-soft` → `--kluvs-danger-border-soft` | `1px solid rgba(239,68,68,0.20)` |
+| Background    | `color.status.danger-subtle` → `--kluvs-danger-subtle`        | `danger` at 8% |
+| Border        | `color.status.danger-border-soft` → `--kluvs-danger-border-soft` | 1px solid, `danger` at 20% |
 | Corner radius | `radius.input` → `--kluvs-radius-input`                       | `8px` |
 | Padding       | —                                                              | `px-4 py-3` |
 
@@ -192,8 +192,8 @@ Mobile `ConfirmationDialog` width follows Material: 280 minimum, 560 maximum (`c
 | `surface.warm-dark.bar` (#1A140F) | `containerColor = Color(0xFF1A140F)` | `.presentationBackground(Color(hex: "#1A140F"))` |
 | `surface.warm-dark.card-2` (#332B24) | `HorizontalDivider(color = Color(0xFF332B24))` | `Divider().overlay(Color(hex: "#332B24"))` |
 | Eyebrow label | `fontSize = 11.sp`, `fontWeight = Medium`, `letterSpacing = 0.14.em`, `textTransform = Uppercase` | `.font(.custom("IBMPlexSans-Medium", size: 11)).tracking(1.54).textCase(.uppercase)` |
-| `color.status.danger-subtle` | `Color(0x14EF4444)` (0.08 × 255 ≈ 0x14) | `Color(hex: "#EF4444").opacity(0.08)` |
-| `color.status.danger-border-soft` | `Color(0x33EF4444)` (0.20 × 255 ≈ 0x33) | `Color(hex: "#EF4444").opacity(0.20)` |
+| `color.status.danger-subtle` | `danger.copy(alpha = 0.08f)` | `danger.opacity(0.08)` |
+| `color.status.danger-border-soft` | `danger.copy(alpha = 0.20f)` | `danger.opacity(0.20)` |
 | `color.status.primary-subtle` | `Color(0x14D16D30)` | `Color(hex: "#D16D30").opacity(0.08)` |
 | `color.status.primary-border-soft` | `Color(0x40D16D30)` (0.25 × 255 ≈ 0x40) | `Color(hex: "#D16D30").opacity(0.25)` |
 

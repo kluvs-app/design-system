@@ -14,7 +14,7 @@
   --kluvs-primary:        #D16D30;
   --kluvs-primary-hover:  #B85A22;
   --kluvs-primary-light:  #E8944D;
-  --kluvs-secondary:        #48A480;   /* success, "joined" */
+  --kluvs-secondary:        #48A480;   /* illustration accent. Not success: use --kluvs-success */
   --kluvs-secondary-hover:  #3A8A6A;
   --kluvs-tertiary:         #006781;   /* admin, info accents */
   --kluvs-tertiary-hover:   #005568;
@@ -74,16 +74,17 @@
   --kluvs-role-member-label: var(--kluvs-warm-fg-primary); /* cream on dark — inverted to dark chocolate on light, same swap as avatar initials */
 
   /* ─────────── STATUS ─────────── */
-  --kluvs-danger:        #EF4444;
-  --kluvs-danger-hover:  #DC2626;
-  --kluvs-success:       #48A480;      /* alias of secondary */
+  /* Dark values. Light values: "Status on light" below */
+  --kluvs-danger:        #DB4A41;      /* brick */
+  --kluvs-danger-hover:  #C03C34;
+  --kluvs-success:       #7A9A48;      /* moss */
   --kluvs-wine:          #4F000C;      /* offline banner fill — deep wine; same on dark and light. A state, not an error: do not use for danger */
   --kluvs-on-wine:       #F2EDE5;      /* text on wine — cream, 13.5:1. Fixed cream on both themes (does not invert like warm-fg-primary) */
   --kluvs-primary-subtle:       rgba(209, 109, 48, 0.08);  /* copper tinted fill — advisory warning boxes */
   --kluvs-primary-border-soft:  rgba(209, 109, 48, 0.25);  /* copper soft border */
-  --kluvs-danger-subtle:        rgba(239,  68, 68, 0.08);  /* danger tinted fill — destructive warning boxes */
-  --kluvs-danger-border-soft:   rgba(239,  68, 68, 0.20);  /* danger soft border */
-  --kluvs-success-subtle:       rgba( 72, 164, 128, 0.15); /* success tinted fill — e.g. pressed "yes" RSVP state */
+  --kluvs-danger-subtle:        rgba(219,  74, 65, 0.08);  /* danger tinted fill — destructive warning boxes */
+  --kluvs-danger-border-soft:   rgba(219,  74, 65, 0.20);  /* danger soft border */
+  --kluvs-success-subtle:       rgba(122, 154, 72, 0.15);  /* success tinted fill — e.g. pressed "yes" RSVP state */
 
   /* ─────────── SPACING (Tailwind 4-unit base) ─────────── */
   --kluvs-space-1:  4px;
@@ -334,6 +335,47 @@
   color: var(--kluvs-danger);
 }
 
+/* ──── Snackbar — solid spine with the icon, tinted cover with the message (docs/states.md) ──── */
+.kluvs-snackbar {
+  --kluvs-snackbar-spine: var(--kluvs-success);
+  --kluvs-snackbar-page: var(--kluvs-warm-dark-base);
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  min-height: 40px;
+  overflow: hidden;
+  border: 1px solid var(--kluvs-snackbar-spine);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--kluvs-snackbar-spine) 22%, var(--kluvs-snackbar-page));  /* opaque: floats over content */
+  color: var(--kluvs-content-dark-primary);
+}
+.kluvs-snackbar--danger {
+  --kluvs-snackbar-spine: var(--kluvs-danger);
+}
+.kluvs-snackbar__spine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  background: var(--kluvs-snackbar-spine);
+  color: var(--kluvs-on-primary);
+}
+.kluvs-snackbar__spine > * { width: 16px; height: 16px; }
+.kluvs-snackbar__message {
+  flex: 1;
+  min-width: 0;
+  margin: 10px 12px;
+  font: 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);
+  letter-spacing: var(--kluvs-caption-tracking);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
 /* ──── Switch — on/off setting control (docs/switch.md) ──── */
 /* Track 48 × 28, thumb 22, inset 3. On = inverse surface colors, never copper. */
 .kluvs-switch {
@@ -540,6 +582,17 @@
   background-image: url("assets/illustrations/no-cover-light.png");
 }
 
+/* ──── Status on light ──── */
+[data-surface="light"] {
+  --kluvs-danger:             #B0342D;
+  --kluvs-danger-hover:       #962B25;
+  --kluvs-danger-subtle:      rgba(176, 52, 45, 0.08);
+  --kluvs-danger-border-soft: rgba(176, 52, 45, 0.20);
+  --kluvs-success:            #4F6B2A;
+  --kluvs-success-subtle:     rgba(79, 107, 42, 0.15);
+  --kluvs-error:              var(--kluvs-danger);
+}
+
 /* ──── Light-surface overrides for composite components ──── */
 /* Kluvs is dark-first, not dark-only — every component above must work on */
 /* light surfaces too. Scope these with [data-surface="light"] (web) or by  */
@@ -573,6 +626,8 @@
   background: #F5F5F5;
   color: var(--kluvs-content-light-primary);
 }
+
+[data-surface="light"] .kluvs-snackbar { --kluvs-snackbar-page: var(--kluvs-surface-light); color: var(--kluvs-content-light-primary); }
 
 [data-surface="light"] .kluvs-switch {
   --kluvs-switch-track-off: var(--kluvs-divider-light);
