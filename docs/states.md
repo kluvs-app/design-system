@@ -108,12 +108,6 @@ The cover is mixed to one opaque color, never drawn see-through: a snackbar floa
 arbitrary content and has to read clearly whatever is behind it. It follows the theme (dark
 cover on dark, light cover on light); never invert it.
 
-**Components:** `KluvsSnackbar` (`kluvs-mobile/designsystem/.../components/KluvsSnackbar.kt`,
-Android — passed as the `snackbar` composable to M3's `SnackbarHost`, so existing
-`SnackbarHostState` plumbing is unchanged), `Snackbar`
-(`kluvs-mobile/iosApp/DesignSystem/Sources/DesignSystem/Components/Snackbar.swift`, iOS —
-replaces the earlier ad hoc `Toast` component).
-
 ## 5. Reading Progress (`.kluvs-progress-*`)
 
 `ProgressBar` is the bar itself — a plain pill-shaped track with a pill-shaped fill, nothing
