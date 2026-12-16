@@ -6,7 +6,7 @@ Everything public-facing for Kluvs: Google Play and App Store listing graphics a
 
 | Path | What |
 |---|---|
-| `raw/android/screen-<n>.png` | Raw device captures (Android, 1440×3120) |
+| `raw/android/screen-<n>.png` | Raw device captures (Android, 1280×2856) |
 | `raw/ios/ios-screen<n>.png` | Raw device captures (iPhone 6.9", 1320×2868) |
 | `shots.js` | Screenshot order, eyebrow / headline / sub copy, surface, output sizes |
 | `screenshot.html` | Screenshot template — `?shot=<n>&size=play\|ios[&surface=dark\|light]` |
@@ -31,7 +31,7 @@ Everything public-facing for Kluvs: Google Play and App Store listing graphics a
 
 ## Updating
 
-1. **New captures:** replace the files in `raw/`, keeping the filenames. The capture order is 1 Me · 2 Clubs · 3 Club overview · 4 Discussions · 5 Members · 6 Shelf.
+1. **New captures:** replace the files in `raw/`, keeping the filenames. The capture order is 1 Me · 2 Clubs · 3 Club overview · 4 Discussions · 5 Discussion · 6 Shelf.
 2. **Copy or order:** edit `shots.js`. Headlines use sentence case, end with a period and never use exclamation marks (see the voice rules in `../README.md`).
 3. **Surface:** `KLUVS_SURFACE` in `shots.js` — `light` (cream marketing surface, current) or `dark`. Or try one-off: `SURFACE=dark ./render.sh`.
 4. **Render:** `./render.sh` (all), or `./render.sh feature | play | ios`. Takes ~30s; needs Google Chrome (override the path with `CHROME=`).

@@ -32,7 +32,7 @@ READ A BOOK TOGETHER
 Each session has a book, a due date, and a discussion timeline. Join the read or sit one out, and see at a glance how many of your club are reading along.
 
 KEEP THE CONVERSATION GOING
-Plan discussions ahead of time, RSVP when you'll be there, and jot down notes for upcoming sessions, so the best thoughts from the margins make it to the meeting.
+Plan discussions ahead of time and RSVP when you'll be there. Each discussion has a Board where your club shares its thoughts, with spoilers covered until someone chooses to see them, and one tap to say you're ready. Keep private notes of your own too, so the best thoughts from the margins make it to the meeting.
 
 BRING YOUR BOOKS
 Search for any book by title or author, then place it on your shelf: Want to Read, Currently Reading, Read, or Not Finished. Like the ones that stayed with you.
@@ -58,12 +58,14 @@ shelf,bookshelf,novel,reader,bookworm,tbr,library,discussion,group,friends,notes
 
 ## What's new
 
-Release 0.2.0:
+Release 0.3.0:
 
 ```
-• Discussions now have a Board. Share your thoughts with the club, and cover spoilers until someone chooses to see them.
-• Let your club know you're ready for the discussion with one tap.
-• Refreshed icons throughout the app.
+• Notifications for your clubs: discussion reminders, new discussions and the next book. Choose which ones you get in Settings.
+• Settings, redesigned and easier to find your way around.
+• A clearer invite screen: see who's in the club and what it's reading before you join.
+• A small corner mark on covers of books you've read, or are reading, with Kluvs.
+• Fixes and polish across clubs, avatars and buttons.
 ```
 
 ## Assets

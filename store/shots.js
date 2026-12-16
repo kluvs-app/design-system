@@ -37,9 +37,9 @@ window.KLUVS_SHOTS = [
   },
   {
     id: "5",
-    eyebrow: "Members",
-    headline: "Know who's reading with you.",
-    sub: "Owners, admins and members, all in one list.",
+    eyebrow: "The Board",
+    headline: "Keep the conversation going.",
+    sub: "Share your thoughts, and tell the club when you're ready.",
   },
   {
     id: "6",
