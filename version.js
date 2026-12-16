@@ -1,1 +1,1 @@
-window.KLUVS_VERSION = "2.15.0";
+window.KLUVS_VERSION = "2.16.0";

@@ -15,6 +15,13 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+## [2.16.0] — 2026-12-15
+
+### Changed — Store listing
+
+- Store screenshots and the Play feature graphic are rebuilt from fresh captures of every screen on both platforms. The fifth slot is now the Discussion screen (Board and ready) in place of Members, with the eyebrow "The Board" (`store/shots.js`).
+- The full description's conversation paragraph covers the Board, spoiler covers, the ready tap and private notes (`store/listing/`). What's new is now for mobile 0.3.0.
+
 ### Changed — Avatar Stack order
 
 - Each avatar now sits above the one before it, so the last item (the `+N` chip, when there is one) is on top; it was the first avatar. The 1px cutout moves to the avatar underneath (`docs/avatars.md`, `component.avatar-stack.stack-order`, `.kluvs-avatar-stack`). Applies to the compact stack and fill mode.
