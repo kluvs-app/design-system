@@ -58,14 +58,12 @@ shelf,bookshelf,novel,reader,bookworm,tbr,library,discussion,group,friends,notes
 
 ## What's new
 
-Release 0.3.0:
+Release 0.4.0:
 
 ```
-• Notifications for your clubs: discussion reminders, new discussions and the next book. Choose which ones you get in Settings.
-• Settings, redesigned and easier to find your way around.
-• A clearer invite screen: see who's in the club and what it's reading before you join.
-• A small corner mark on covers of books you've read, or are reading, with Kluvs.
-• Fixes and polish across clubs, avatars and buttons.
+• Get notified when someone posts in a discussion you're going to, and tap to jump right in. Turn it on or off in Settings.
+• Notifications that arrive while the app is open now stay in Notification Center.
+• Dates and times now follow your phone's region and clock settings.
 ```
 
 ## Assets

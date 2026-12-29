@@ -46,14 +46,13 @@ Reading is done best together.
 
 ## What's new (max 500)
 
-Release 0.3.0:
+Release 0.4.0:
 
 ```
-• Notifications for your clubs: discussion reminders, new discussions and the next book. Choose which ones you get in Settings.
-• Settings, redesigned and easier to find your way around.
-• A clearer invite screen: see who's in the club and what it's reading before you join.
-• A small corner mark on covers of books you've read, or are reading, with Kluvs.
-• Fixes and polish across clubs, avatars and buttons.
+• Get notified when someone posts in a discussion you're going to, and tap to jump right in. Turn it on or off in Settings.
+• Discussion reminders now pop up on screen, so they're harder to miss.
+• Each kind of notification can now be adjusted on its own in your phone's settings.
+• Dates and times now follow your phone's region and clock settings.
 ```
 
 ## Assets
