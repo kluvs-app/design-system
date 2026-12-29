@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Member Card — mock v3</title>
+<title>Member Card — mock v5</title>
 <link rel="stylesheet" href="../colors_and_type.css"/>
 <style>
   html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
@@ -113,8 +113,8 @@
 <body><div class="page">
 
 <div class="page-head">
-  <h1>Member Card · mock v3</h1>
-  <p>Its own component: a portrait card that opens over the screen you're on in the app, and a landscape image in Discord. <b>The phones are live:</b> tap any member to open their card, tap the close button or outside it to close. The plates are still rough stand-ins drawn in code.</p>
+  <h1>Member Card · mock v5</h1>
+  <p>Its own component: a portrait card that opens over the screen you're on in the app, and a landscape image in Discord. <b>The phones are live:</b> tap any member to open their card, tap the close button or outside it to close. The lighthouse on Sherlock's card is the first real plate; the other two are still rough stand-ins drawn in code.</p>
 </div>
 
 <div class="row">
@@ -185,6 +185,7 @@
   </div>
   <ul class="notes">
     <li>The label grows to fit a long name, up to a limit; past that the name is cut with an ellipsis.</li>
+    <li>Discord shows the whole plate. The app card shows a full-height slice of the same drawing.</li>
   </ul>
 </div>
 
@@ -196,23 +197,30 @@
 const A = '../assets/showcase/avatars/avatar-', C = '../assets/showcase/book-covers/cover-';
 // focus: where the plate's subject sits across its width, kept in view when the plate is cropped to portrait
 const CARDS = {
-  simone:    {plate:'pines', focus:310, name:'Simone', handle:'@simone', since:2024, photo:true, role:'owner', now:{cover:'quixote', title:'Don Quixote', author:'Miguel de Cervantes'}},
-  sherlock:  {plate:'lighthouse', focus:340, name:'Sherlock Holmes', handle:'@sherlock-holmes', since:2025, photo:true, role:'admin', now:{cover:'quixote', title:'Don Quixote', author:'Miguel de Cervantes'}},
-  nietzsche: {plate:'pines', focus:310, name:'Friedrich', handle:'@nietzsche', since:2025, photo:true, now:{cover:'republic', title:'The Republic', author:'Plato'}},
-  socrates:  {plate:'board', focus:320, name:'Socrates', handle:'@socrates', since:2026, photo:true, now:null},
-  jane:      {plate:'board', focus:320, name:'Jane Doe', handle:'@janedoe', since:2026, initials:'JD', hue:6, now:null},
+  simone:    {plate:'pines', focus:310, name:'Simone', handle:'@simone', photo:true, role:'owner', now:{cover:'quixote', title:'Don Quixote', author:'Miguel de Cervantes'}},
+  sherlock:  {plate:'lighthouse', name:'Sherlock Holmes', handle:'@sherlock-holmes', photo:true, role:'admin', now:{cover:'quixote', title:'Don Quixote', author:'Miguel de Cervantes'}},
+  nietzsche: {plate:'pines', focus:310, name:'Friedrich', handle:'@nietzsche', photo:true, now:{cover:'republic', title:'The Republic', author:'Plato'}},
+  socrates:  {plate:'board', focus:320, name:'Socrates', handle:'@socrates', photo:true, now:null},
+  jane:      {plate:'board', focus:320, name:'Jane Doe', handle:'@janedoe', initials:'JD', hue:6, now:null},
 };
 const ME = 'simone';
 const avatar = (id, cls) => CARDS[id].photo ? `<img class="${cls}" src="${A}${id}.png" alt=""/>` : `<div class="kluvs-avatar kluvs-avatar--hue-${CARDS[id].hue} ${cls}">${CARDS[id].initials}</div>`;
 
+// finished plates: one landscape drawing. Discord shows all of it, the app a full-height slice (viewBox) from the right
+const ART = {
+  lighthouse: {src:'../assets/illustrations/plate-lighthouse.png', w:1170, h:850, port:'552 0 618 850', land:'0 0 1170 850'},
+};
+
 function draw(el) {
   const c = CARDS[el.dataset.card], w = Math.min(440, 320 * el.offsetWidth / el.offsetHeight);
   const x = Math.max(0, Math.min(440 - w, c.focus - w / 2));
-  el.innerHTML = `<svg class="plate" viewBox="${x} 0 ${w} 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PLATES[c.plate]()}</svg>
+  const art = ART[c.plate], shape = el.offsetWidth > el.offsetHeight ? 'land' : 'port';
+  const box = art ? art[shape] : `${x} 0 ${w} 320`;
+  el.innerHTML = `<svg class="plate" viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art ? `<image href="${art.src}" width="${art.w}" height="${art.h}"/>` : PLATES[c.plate]()}</svg>
     <div class="panel">
       <div class="id">${avatar(el.dataset.card, "ava")}
         <div class="names"><div class="top"><div class="name">${c.name}</div><img class="mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/></div>
-          <div class="handle">${c.handle} · since ${c.since}</div></div></div>
+          <div class="handle">${c.handle}</div></div></div>
       ${c.now ? `<div class="now"><div class="kluvs-book-cover kluvs-book-cover--sm"><img src="${C}${c.now.cover}.png" alt=""/></div>
         <div><span class="kluvs-eyebrow">Now reading</span><div class="t">${c.now.title}</div><div class="a">${c.now.author}</div></div></div>` : ''}
     </div>`;
@@ -279,29 +287,6 @@ const PLATES = {
     o += `<rect x="312" y="100" width="16" height="15" fill="${BG}"/><rect x="314" y="102" width="12" height="11" fill="${ACCENT}"/><rect x="319.2" y="102" width="1.6" height="11" fill="${BG}"/>`;
     for (const [x, b, h] of [[14, 134, 74], [272, 130, 46], [366, 136, 84], [428, 140, 72], [396, 152, 104], [40, 150, 58]]) o += pine(x, b, h);
     return o + '</g>';
-  },
-  lighthouse() {
-    seed = 41; let o = ''; const lx = 366, ly = 62;
-    // beams cut out of the sky
-    const beam = (x, y) => { const dx = Math.abs(x - lx), dy = y - ly; return Math.abs(dy + dx * .08) < 4 + dx * .11; };
-    const tower = (x, y) => Math.abs(x - lx) < 26 && y > 30;
-    for (let y = 6, i = 0; y < 178; y += 6, i++) o += run(x => y + Math.sin(x / 80 + i * .7) * .9, 2.5 - y / 120, SOFT, 50, 170, 11, (x, y) => beam(x, y) || tower(x, y));
-    for (const k of [-.13, -.06, .01]) { o += cut(-10, lx - 24, x => ly + (lx - x) * (k - .02), 2.4, INK); o += cut(lx + 24, 450, x => ly + (x - lx) * (k - .02), 2.2, INK); }
-    // sea
-    const sea = x => 176 + Math.sin(x / 40) * 2; o += ridge(sea);
-    for (let k = 0; k < 17; k++) { const amp = 1.5 + k * .28, wl = 15 + k * 1.5, y = 181 + k * 8.6; o += run(x => y - Math.abs(Math.sin(x / wl + k * 1.9)) * amp * 1.7, 1.8 + k * .13, k % 3 ? INK : SOFT, 34, 110, 12); }
-    // rock
-    o += fill('286,252 304,216 326,204 340,188 394,186 412,206 430,214 450,240 450,256');
-    for (let k = 0; k < 8; k++) o += run(x => 194 + k * 7.6 + Math.abs(x - 368) * .16, 2.8, k % 3 === 2 ? SOFT : INK, 16, 46, 6, null, 340 - k * 7, 396 + k * 7);
-    // tower
-    o += fill('346,190 354,78 378,78 386,190');
-    for (let k = 0; k < 15; k++) {
-      const y = 82 + k * 7.2, h = k % 5 === 4 ? 2 : 6.4, hw = 9.5 + k * .5;
-      o += `<polygon fill="${INK}" points="${lx - hw},${y} ${lx + 3 + r(-1, 1)},${y} ${lx + 3 + r(-1, 1)},${y + h} ${lx - hw - .4},${y + h}"/>`;
-      if (k % 5 !== 4) o += cut(lx + 4, lx + hw, () => y + 3, 3, SOFT);
-    }
-    o += `<rect x="349" y="74" width="34" height="4.5" fill="${INK}"/><rect x="355" y="50" width="22" height="24" fill="${BG}"/><rect x="359" y="53" width="14" height="19" fill="${ACCENT}"/><rect x="355" y="50" width="2.4" height="24" fill="${INK}"/><rect x="374.6" y="50" width="2.4" height="24" fill="${INK}"/><polygon points="351,50 366,35 381,50" fill="${INK}"/>`;
-    return o;
   },
   board() {
     seed = 9; let o = ''; const kx = 334, ky = 118, R = 30;
