@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Member Card — mock v5</title>
+<title>Member Card — mock v9</title>
 <link rel="stylesheet" href="../colors_and_type.css"/>
 <style>
   html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
@@ -37,19 +37,21 @@
   /* ── the card: always warm-dark, on any surface ── */
   .fit{--w:380px;--h:276px;width:calc(var(--w)*var(--z));height:calc(var(--h)*var(--z))}
   .fit.port{--z:1;--w:320px;--h:440px}
-  .land .mcard .ava{width:72px;height:72px;margin-top:-44px}
-  .land .mcard .panel{min-width:236px;max-width:310px}
+  .land .mcard .panel{min-width:248px;max-width:310px}
+  /* landscape: the name alone sets the label's width */
+  .land .now{width:0;min-width:100%}
   .mcard{position:relative;width:var(--w);height:var(--h);overflow:hidden;border-radius:var(--kluvs-radius-card);background:var(--kluvs-warm-dark-base);color:var(--kluvs-content-dark-primary);transform:scale(var(--z));transform-origin:0 0}
   .mcard .plate{position:absolute;inset:0;width:100%;height:100%;display:block}
   .mcard .panel{position:absolute;left:12px;bottom:12px;box-sizing:border-box;width:max-content;min-width:260px;max-width:322px;padding:12px 14px 14px;border-radius:var(--kluvs-radius-input);background:var(--kluvs-warm-dark-card)}
 
   .mcard .id{display:flex;align-items:flex-start;gap:12px}
-  .mcard .ava{display:flex;align-items:center;justify-content:center;font-size:35px;width:88px;height:88px;margin-top:-52px;border-radius:50%;object-fit:cover;flex-shrink:0;box-sizing:border-box;border:4px solid var(--kluvs-warm-dark-card);background-clip:padding-box}
+  .mcard .ava{display:flex;align-items:center;justify-content:center;font-size:29px;width:72px;height:72px;margin-top:-44px;border-radius:50%;object-fit:cover;flex-shrink:0;box-sizing:border-box;border:4px solid var(--kluvs-warm-dark-card);background-clip:padding-box}
   .mcard .names{min-width:0;flex:1}
-  .mcard .top{display:flex;align-items:flex-start;gap:12px}
-  .mcard .name{flex:1;min-width:0;font:500 var(--kluvs-title-l-size)/var(--kluvs-title-l-line) var(--kluvs-font-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-6px}
+  .mcard .name{font:500 var(--kluvs-title-l-size)/var(--kluvs-title-l-line) var(--kluvs-font-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-6px}
   .mcard .handle{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--kluvs-warm-fg-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mcard .mark{width:20px;height:20px;flex-shrink:0}
+  /* the mark signs the label's bottom-right corner on every card, with or without a book */
+  .mcard .mark{position:absolute;right:14px;bottom:14px;width:20px;height:20px}
+  .mcard .now .a,.mcard .nobook .handle{padding-right:28px}
 
   .mcard .now{display:flex;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--kluvs-warm-dark-card-2)}
   .mcard .now > div:last-child{min-width:0;flex:1}
@@ -58,15 +60,14 @@
   .mcard .now .a{margin-top:2px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--kluvs-warm-fg-tertiary)}
   .mcard .kluvs-book-cover img{width:100%;height:100%;object-fit:cover;display:block}
 
+  /* a long title or author takes two lines, then an ellipsis */
+  .mcard .now .t,.mcard .now .a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
   /* the card never follows the light surface, so neither do its initials */
   .mcard .kluvs-avatar{--kluvs-avatar-hue-6:#4A2E1F;color:var(--kluvs-warm-fg-primary)}
 
-  /* portrait: the label spans the card, the name drops under the avatar */
+  /* portrait: the label spans the card */
   .port .panel{right:12px;width:auto;max-width:none}
-  .port .id{display:flow-root;position:relative}
-  .port .names{margin-top:12px}
-  .port .top{display:block}
-  .port .mark{position:absolute;top:2px;right:0}
 
   /* ── app: the club's Members tab ── */
   .phone{--bg:var(--kluvs-warm-dark-base);--nav:var(--kluvs-warm-dark-nav);--div:var(--kluvs-warm-dark-card-2);--fg:var(--kluvs-content-dark-primary);--fg2:var(--kluvs-content-dark-secondary);--muted:var(--kluvs-warm-fg-tertiary);--lv:var(--kluvs-warm-fg-primary);--scrim:var(--kluvs-overlay-dark)}
@@ -113,7 +114,7 @@
 <body><div class="page">
 
 <div class="page-head">
-  <h1>Member Card · mock v5</h1>
+  <h1>Member Card · mock v9</h1>
   <p>Its own component: a portrait card that opens over the screen you're on in the app, and a landscape image in Discord. <b>The phones are live:</b> tap any member to open their card, tap the close button or outside it to close. The lighthouse on Sherlock's card is the first real plate; the other two are still rough stand-ins drawn in code.</p>
 </div>
 
@@ -185,7 +186,21 @@
   </div>
   <ul class="notes">
     <li>The label grows to fit a long name, up to a limit; past that the name is cut with an ellipsis.</li>
+    <li>The Kluvs mark signs the bottom-right corner, here and in the app, with or without a book.</li>
     <li>Discord shows the whole plate. The app card shows a full-height slice of the same drawing.</li>
+  </ul>
+</div>
+
+<div class="col">
+  <div class="label">G · Discord on a computer · long title and long author</div>
+  <div class="discord">
+    <div class="used"><img src="../assets/showcase/avatars/avatar-simone.png" alt=""/><b>simone</b> used <span class="cmd">/profile</span></div>
+    <div class="msg"><img class="bot" src="../assets/kluvs-app-icon.png" alt=""/>
+      <div><div class="who"><b>Kluvs</b><span class="tag">APP</span><time>Today at 9:41 PM</time></div>
+        <div class="fit land"><div class="mcard" data-card="long"></div></div></div></div>
+  </div>
+  <ul class="notes">
+    <li>The narrowest label with the longest text. The title and the author each get two lines, then an ellipsis.</li>
   </ul>
 </div>
 
@@ -202,9 +217,11 @@ const CARDS = {
   nietzsche: {plate:'pines', focus:310, name:'Friedrich', handle:'@nietzsche', photo:true, now:{cover:'republic', title:'The Republic', author:'Plato'}},
   socrates:  {plate:'board', focus:320, name:'Socrates', handle:'@socrates', photo:true, now:null},
   jane:      {plate:'board', focus:320, name:'Jane Doe', handle:'@janedoe', initials:'JD', hue:6, now:null},
+  // not in the members list: only for the long-text card
+  long:      {plate:'lighthouse', unlisted:true, name:'Simone', handle:'@simone', photo:'simone', now:{cover:'quixote', title:'The Ingenious Gentleman Don Quixote of La Mancha', author:'Miguel de Cervantes Saavedra, translated by Edith Grossman'}},
 };
 const ME = 'simone';
-const avatar = (id, cls) => CARDS[id].photo ? `<img class="${cls}" src="${A}${id}.png" alt=""/>` : `<div class="kluvs-avatar kluvs-avatar--hue-${CARDS[id].hue} ${cls}">${CARDS[id].initials}</div>`;
+const avatar = (id, cls) => CARDS[id].photo ? `<img class="${cls}" src="${A}${CARDS[id].photo === true ? id : CARDS[id].photo}.png" alt=""/>` : `<div class="kluvs-avatar kluvs-avatar--hue-${CARDS[id].hue} ${cls}">${CARDS[id].initials}</div>`;
 
 // finished plates: one landscape drawing. Discord shows all of it, the app a full-height slice (viewBox) from the right
 const ART = {
@@ -217,12 +234,13 @@ function draw(el) {
   const art = ART[c.plate], shape = el.offsetWidth > el.offsetHeight ? 'land' : 'port';
   const box = art ? art[shape] : `${x} 0 ${w} 320`;
   el.innerHTML = `<svg class="plate" viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art ? `<image href="${art.src}" width="${art.w}" height="${art.h}"/>` : PLATES[c.plate]()}</svg>
-    <div class="panel">
+    <div class="panel${c.now ? '' : ' nobook'}">
       <div class="id">${avatar(el.dataset.card, "ava")}
-        <div class="names"><div class="top"><div class="name">${c.name}</div><img class="mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/></div>
+        <div class="names"><div class="name">${c.name}</div>
           <div class="handle">${c.handle}</div></div></div>
       ${c.now ? `<div class="now"><div class="kluvs-book-cover kluvs-book-cover--sm"><img src="${C}${c.now.cover}.png" alt=""/></div>
         <div><span class="kluvs-eyebrow">Now reading</span><div class="t">${c.now.title}</div><div class="a">${c.now.author}</div></div></div>` : ''}
+      <img class="mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/>
     </div>`;
 }
 
@@ -308,7 +326,7 @@ document.querySelectorAll('.mcard').forEach(draw);
 /* ───────── The app screen: a club's Members tab, with the card opening over it ───────── */
 const ic = n => `<span class="ic" style="--i:url(../assets/icons/ic_${n}.svg)"></span>`;
 document.querySelectorAll('.phone').forEach(ph => {
-  const ids = Object.keys(CARDS);
+  const ids = Object.keys(CARDS).filter(id => !CARDS[id].unlisted);
   ph.innerHTML = `<div class="status"><span>9:41</span><span>●●● 80%</span></div>
     <div class="appbar"><span class="iconbtn">${ic('back')}</span><span class="kluvs-eyebrow">Club</span><span class="iconbtn">${ic('more')}</span></div>
     <h2 class="club-name">Epopeyas</h2>
