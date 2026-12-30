@@ -49,6 +49,10 @@
   // <div class="preview-embed" data-preview="components-buttons"></div>
   const embeds = [...document.querySelectorAll('.preview-embed')];
 
+  // Previews are always fetched fresh, so the stylesheet they share must be too: a new preview
+  // on an old cached stylesheet shows unstyled. This refreshes the browser's copy first.
+  const freshStyles = fetch('colors_and_type.css', { cache: 'no-cache' }).catch(() => {});
+
   const loads = embeds.map(async el => {
     const name = el.getAttribute('data-preview');
     if (!name) return;
@@ -65,6 +69,8 @@
       const parser   = new DOMParser();
       const doc      = parser.parseFromString(fixedHtml, 'text/html');
       
+      await freshStyles;
+
       // Create shadow root for isolation
       const shadow = el.attachShadow({ mode: 'open' });
       

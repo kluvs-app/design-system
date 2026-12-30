@@ -29,6 +29,7 @@ A **static design system** for Kluvs — a dark-themed book-club mobile app. No 
 | `docs/inputs.md` | Form field states and anatomy. |
 | `docs/notifications.md` | Push notification wording — titles, bodies, fallbacks, recipients, Android channel name. |
 | `docs/members.md` | Member rows and Role Eyebrow identification. |
+| `docs/member-card.md` | Member Card — a member's plate and label, in the app and in Discord. |
 | `docs/modal.md` | Modal anatomy spec — three-zone layout and platform notes. |
 | `docs/navigation.md` | App shell navigation — TopBar, Tabs, and BottomNav. |
 | `docs/states.md` | Functional states — Loading, Error, Empty State, and Progress. |
@@ -95,6 +96,7 @@ These are confirmed design system decisions that have not yet been applied to `k
 - **Status colors and Snackbar (2026-12-11)** — Mobile and web: new `danger` and `success`, each with a dark and a light value (`docs/colors.md` § One red, one green); `success` no longer shares `secondary`'s value. Snackbar per `docs/states.md` § 4: spine and cover, 40 high, two lines max (mobile ships 54, one line, solid fill; web has none yet).
 - **Form errors (2026-12-12)** — Mobile and web: a submit that fails while its form stays open shows a Form Error line, not a box or a snackbar (`docs/states.md` § 7). Replace `ErrorBanner` (mobile password sheets, web login) and move form-submit failures that now use a snackbar.
 - **Avatar Stack order (2026-12-12)** — Mobile and web: each avatar sits above the one before it, with the `+N` chip on top, and the cutout ring is cut from the avatar underneath (`docs/avatars.md` § Avatar Stack). Was first avatar on top.
+- **Member Card (2026-12-29)** — Mobile: tapping a row in a club's members list opens the Member Card (`docs/member-card.md`), portrait, over the list. Bot: `/profile` posts the member's own card as a landscape image. Both need the member's chosen plate, and the app a clubmate's current book, neither of which the API returns yet; the backend checks who may choose an exclusive plate. Web: not specified yet.
 - **Frontend color roles (2026-11-20)** — accent/status roles still read Tailwind statics; `bg-raised` doesn't map to the DS `bar` role in light (modal, top bar, bottom nav).
 
 ## Working with this system

@@ -33,6 +33,7 @@ Load these files in order — stop when you have enough context for the task:
   - `docs/book-cover.md` — Book Cover sizes, the no-cover woodcut fallback, and the Corner
   - `docs/notifications.md` — push notification wording: title and body per type, fallbacks, the no-times rule, recipients, and the Android channel name
   - `docs/members.md` — member rows and Role Eyebrow identification
+  - `docs/member-card.md` — a member's profile card (portrait in the app, landscape image in Discord) and its plates
 
 **Do not read:** `index.html` (site entry point), `preview/` (token swatches for the hosted style guide), `store/` (store listing graphics — raster captures and exports), `CHANGELOG.md`, or `VERSION`. Read `docs/<component>.md` only when implementing that specific component (see step 4a above).
 
