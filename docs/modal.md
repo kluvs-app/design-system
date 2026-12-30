@@ -53,7 +53,7 @@ The header uses the standard **Eyebrow** family (11px / 0.14em / uppercase) — 
 
 ### Label color
 
-The label is always **neutral**: the `contentMuted`-grey secondary text color (`color.dark-web.content-secondary` on dark, `color.light.content-secondary` on light), the same as every other eyebrow. This applies to every sheet and dialog: forms, info, read-only lists and destructive confirmations alike.
+The label is always **neutral**: the `contentMuted`-grey secondary text color (`color.dark-web.content-secondary` on dark, `color.foreground-light.secondary` on light), the same as every other eyebrow. This applies to every sheet and dialog: forms, info, read-only lists and destructive confirmations alike.
 
 Intent lives in the **action button**, not the title: a form's Primary is copper; a destructive confirmation's action is danger red. The title only names the modal, so it never competes with the one accent in view.
 
@@ -118,7 +118,7 @@ When an edit modal contains a secondary destructive action (e.g. "Delete club" i
 
 Inside the box:
 - **Eyebrow label** — "DANGER ZONE" in `color.dark-web.content-secondary` (`#B0B0B0`), Eyebrow style (11px / 0.14em / uppercase)
-- **Outlined muted button** — `background: transparent`, `border: 1px solid color.dark-web.content-secondary`, `color: color.dark-web.content-secondary`, `radius.btn` (12px), label "Delete club" (no ellipsis). Transitions to `color.status.danger` border and text on hover.
+- **Outlined muted button** — `background: transparent`, `border: 1px solid color.dark-web.content-secondary`, `color: color.dark-web.content-secondary`, `radius.card` (12px), label "Delete club" (no ellipsis). Transitions to `color.status.danger` border and text on hover.
 
 The box carries the danger signal; the contents stay quiet. This avoids stacking multiple layers of red on top of an already-red-tinted surface.
 
