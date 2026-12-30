@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Member Card — mock v13</title>
+<title>Member Card — mock v14</title>
 <link rel="stylesheet" href="../colors_and_type.css"/>
 <style>
   html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
@@ -114,8 +114,8 @@
 <body><div class="page">
 
 <div class="page-head">
-  <h1>Member Card · mock v13</h1>
-  <p>Its own component: a portrait card that opens over the screen you're on in the app, and a landscape image in Discord. <b>The phones are live:</b> tap any member to open their card, tap the close button or outside it to close. Five plates, one per member: the lighthouse (Sherlock), the windmill (Simone), the book tree (Friedrich), the paper ship (Socrates) and the biplane (Jane).</p>
+  <h1>Member Card · mock v14</h1>
+  <p>Its own component: a portrait card that opens over the screen you're on in the app, and a landscape image in Discord. <b>The phones are live:</b> tap any member to open their card, tap the close button or outside it to close. Six plates, one per member: the lighthouse (Sherlock), the windmill (Simone), the book tree (Friedrich), the paper ship (Socrates), the biplane (Jane) and the hive library (Virginia).</p>
 </div>
 
 <div class="row">
@@ -216,6 +216,7 @@ const CARDS = {
   nietzsche: {plate:'booktree', name:'Friedrich', handle:'@nietzsche', photo:true, now:{cover:'republic', title:'The Republic', author:'Plato'}},
   socrates:  {plate:'ship', name:'Socrates', handle:'@socrates', photo:true, now:null},
   jane:      {plate:'biplane', name:'Jane Doe', handle:'@janedoe', initials:'JD', hue:6, now:null},
+  virginia:  {plate:'hivelibrary', name:'Virginia', handle:'@virginia', initials:'V', hue:9, now:{cover:'phaedo', title:'Phaedo', author:'Plato'}},
   // not in the members list: only for the long-text card
   long:      {plate:'windmill', unlisted:true, name:'Simone', handle:'@simone', photo:'simone', now:{cover:'quixote', title:'The Ingenious Gentleman Don Quixote of La Mancha', author:'Miguel de Cervantes Saavedra, translated by Edith Grossman'}},
 };
@@ -224,7 +225,7 @@ const avatar = (id, cls) => CARDS[id].photo ? `<img class="${cls}" src="${A}${CA
 
 // finished plates: one landscape drawing. Discord shows all of it, the app a full-height slice (viewBox) from the right
 const plate = n => ({src:`../assets/illustrations/plate-${n}.png`, w:1170, h:850, port:'552 0 618 850', land:'0 0 1170 850'});
-const ART = {lighthouse: plate('lighthouse'), booktree: plate('book-tree'), biplane: plate('biplane'), windmill: plate('windmill'), ship: plate('paper-ship')};
+const ART = {lighthouse: plate('lighthouse'), booktree: plate('book-tree'), biplane: plate('biplane'), windmill: plate('windmill'), ship: plate('paper-ship'), hivelibrary: plate('hive-library')};
 
 function draw(el) {
   const c = CARDS[el.dataset.card], art = ART[c.plate], shape = el.offsetWidth > el.offsetHeight ? 'land' : 'port';
