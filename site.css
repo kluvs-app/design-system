@@ -243,6 +243,8 @@
     .section-screen .section-doc {
         margin: 0 0 16px;
     }
+    /* Links to screen mocks are for working locally; site.js adds .is-local on localhost */
+    html:not(.is-local) [data-local] { display: none; }
     .screen-links {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
