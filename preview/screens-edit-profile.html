@@ -1,0 +1,216 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Edit Profile — mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
+  .page{box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:24px}
+  .page-head h1{font:500 24px/30px var(--kluvs-font-serif);margin:0 0 4px}
+  .page-head p{margin:0;font-size:13px;color:#666;max-width:900px;line-height:1.5}
+  .page h2.part{font:500 19px/24px var(--kluvs-font-serif);margin:16px 0 0}
+  .row{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}
+  .col{width:390px;display:flex;flex-direction:column;gap:12px}
+  .label{font-size:11px;font-weight:600;color:#666;letter-spacing:.04em;text-transform:uppercase}
+  .notes{font-size:12px;line-height:1.55;color:#444;margin:0;padding-left:18px}
+  .notes li{margin-bottom:6px}
+  .notes b{color:#1A1A1A}
+
+  /* ── surface roles (docs/colors.md), dark default, light via data-surface ── */
+  .phone{--bg:var(--kluvs-warm-dark-base);--card:var(--kluvs-warm-dark-card);--div:var(--kluvs-warm-dark-card-2);--bar:var(--kluvs-warm-dark-bar);--nav:var(--kluvs-warm-dark-nav);
+         --fg:var(--kluvs-content-dark-primary);--fg2:var(--kluvs-content-dark-secondary);--muted:var(--kluvs-warm-fg-tertiary);--ph:var(--kluvs-warm-fg-placeholder);--lv:var(--kluvs-warm-fg-primary);--dis:var(--kluvs-warm-fg-disabled);--scrim:rgba(0,0,0,.70)}
+  .phone[data-surface="light"]{--bg:var(--kluvs-surface-light);--card:var(--kluvs-surface-light-raised);--div:var(--kluvs-divider-light);--bar:var(--kluvs-surface-light-bar);--nav:var(--kluvs-surface-light-raised);
+         --fg:var(--kluvs-content-light-primary);--fg2:var(--kluvs-content-light-secondary);--muted:var(--kluvs-content-light-tertiary);--ph:var(--kluvs-content-light-placeholder);--lv:var(--kluvs-warm-dark-base);--dis:var(--kluvs-content-light-disabled);--scrim:rgba(0,0,0,.50)}
+
+  .phone{position:relative;width:390px;height:844px;border-radius:28px;overflow:hidden;background:var(--bg);color:var(--fg);border:1px solid var(--bar);display:flex;flex-direction:column}
+  .phone.tall{height:auto}
+  .phone[data-surface="light"]{border-color:#E0D8CB}
+  .status{height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:500 13px/1 var(--kluvs-font-sans);color:var(--lv)}
+
+  .ic{display:inline-block;flex-shrink:0;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .ic.s16{width:16px;height:16px}.ic.s18{width:18px;height:18px}.ic.s20{width:20px;height:20px}
+
+  .appbar{height:56px;flex-shrink:0;display:flex;align-items:center;padding:0 4px 0 8px;gap:4px}
+  .iconbtn{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--lv)}
+  .appbar .kluvs-eyebrow{flex:1;color:var(--muted)}
+
+  .body{flex:1;display:flex;flex-direction:column;padding:8px 20px 24px;min-height:0}
+
+  /* ── settings groups: eyebrow over a card of rows ── */
+  .sec{margin-top:24px}
+  .sec:first-child{margin-top:0}
+  .sec > .kluvs-eyebrow{display:block;color:var(--muted);padding:0 4px 8px}
+  .group{background:var(--card);border-radius:var(--kluvs-radius-card);overflow:hidden}
+  .phone[data-surface="light"] .group{border:1px solid var(--div);box-shadow:var(--kluvs-shadow-card)}
+  .item{position:relative;min-height:52px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:10px 16px}
+  .item + .item::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--div)}
+  .item .text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .item .t{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-label-tracking);color:var(--fg)}
+  .item .c{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--muted)}
+  .item .val{font:400 var(--kluvs-caption-size)/1 var(--kluvs-font-sans);color:var(--muted);white-space:nowrap}
+  .item .chev{color:var(--muted)}
+  .item.dis .t,.item.dis .c{color:var(--dis)}
+  .item .brand{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .item .brand.discord{color:var(--kluvs-discord)}
+  .item .brand.apple{color:var(--fg)}
+
+  /* profile row */
+  .profile{padding:14px 16px;gap:14px}
+  .profile .kluvs-avatar{width:40px;height:40px;font-size:16px}
+  .profile .name{font:500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif);color:var(--fg)}
+
+  /* appearance row: label left, segmented right */
+  .appearance{justify-content:space-between}
+  .seg{display:flex;border:1px solid var(--div);border-radius:var(--kluvs-radius-pill);overflow:hidden;height:34px;box-sizing:border-box}
+  .seg span{display:flex;align-items:center;justify-content:center;padding:0 14px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--fg2);border-left:1px solid var(--div)}
+  .seg span:first-child{border-left:none}
+  .seg span.on{background:var(--kluvs-primary);color:var(--kluvs-on-primary)}
+
+  /* switch (docs/switch.md) */
+  .sw{position:relative;flex-shrink:0;width:48px;height:28px;border-radius:var(--kluvs-radius-pill);background:var(--div)}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--muted)}
+  .sw.on{background:var(--lv)}
+  .sw.on::after{left:23px;background:var(--bg)}
+  .sw.dis{background:var(--div)}.sw.dis::after{background:var(--dis)}
+  .sw.on.dis{background:var(--dis)}.sw.on.dis::after{background:var(--div)}
+
+  /* buttons */
+  .btn{height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--kluvs-radius-btn);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);white-space:nowrap}
+  .btn-outlined{border:1px solid var(--div);color:var(--fg);padding:0 24px}
+  .btn-outlined.sm{height:32px;padding:0 12px;border-radius:var(--kluvs-radius-pill)}
+  .btn-text{color:var(--fg2);padding:0 12px}
+  .btn-primary{background:var(--kluvs-primary);color:var(--kluvs-on-primary);padding:0 20px}
+  .btn-primary.off{background:var(--div);color:var(--ph)}
+
+  .foot-block{margin-top:32px;display:flex;flex-direction:column;gap:16px}
+  .version{align-self:flex-end;padding-right:4px;font:400 var(--kluvs-mono-size)/var(--kluvs-mono-line) var(--kluvs-font-mono);letter-spacing:var(--kluvs-mono-tracking);color:var(--muted)}
+  .btn-text.danger{color:var(--kluvs-danger)}
+  .after{margin:8px 4px 0;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+
+  /* notice card (system notifications off) */
+  .notice{display:flex;gap:12px;padding:16px;border-radius:var(--kluvs-radius-card);background:var(--kluvs-warm-dark-accent);border:1.5px solid var(--kluvs-primary);margin-bottom:24px}
+  .phone[data-surface="light"] .notice{background:var(--kluvs-primary-subtle)}
+  .notice .ic{color:var(--kluvs-primary);margin-top:1px}
+  .notice .t{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);color:var(--fg)}
+  .notice .c{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg2);margin:2px 0 12px}
+  .notice .btn{display:inline-flex}
+
+  .delete-link{margin-top:auto;padding-top:32px;display:flex;justify-content:center}
+
+  /* bottom nav (docs/navigation.md §5) */
+  .bnav{height:80px;flex-shrink:0;background:var(--nav);display:flex;align-items:flex-start;justify-content:space-around;padding-top:12px;box-sizing:border-box}
+  .bnav .tab{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 12px/16px var(--kluvs-font-sans);color:var(--muted)}
+  .bnav .pill{width:64px;height:32px;border-radius:var(--kluvs-radius-pill);display:flex;align-items:center;justify-content:center}
+  .bnav .tab.on{color:var(--kluvs-primary)}
+  .bnav .tab.on .pill{background:var(--kluvs-primary-subtle)}
+
+  /* sheets and dialogs (docs/modal.md) */
+  .scrim{position:absolute;inset:0;background:var(--scrim)}
+  .ghost{opacity:1}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bar);border-radius:var(--kluvs-radius-modal) var(--kluvs-radius-modal) 0 0;border-top:1px solid var(--div)}
+  .handle{width:32px;height:4px;border-radius:2px;background:var(--div);margin:10px auto 0}
+  .m-head{padding:16px 24px;border-bottom:1px solid var(--div)}
+  .m-head .kluvs-eyebrow{color:var(--fg2)}
+  .m-body{padding:24px;display:flex;flex-direction:column;gap:20px}
+  .m-foot{padding:12px 24px 34px;border-top:1px solid var(--div);display:flex;justify-content:space-between;align-items:center}
+  .dialog{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);background:var(--bar);border-radius:var(--kluvs-radius-modal);border:1px solid var(--div)}
+  .dialog .m-body{padding:20px 24px 8px;font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .dialog .m-body{padding:24px}
+  .dialog .m-foot{padding:8px 16px}
+  .tbtn{height:40px;display:flex;align-items:center;padding:0 12px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--fg2)}
+  .tbtn.copper{color:var(--kluvs-primary)}
+  .tbtn.danger{color:var(--kluvs-danger)}
+  .dz{padding:12px 14px;border-radius:var(--kluvs-radius-input);background:var(--kluvs-danger-subtle);border:1px solid var(--kluvs-danger-border-soft);font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg2)}
+
+  /* input field (docs/inputs.md) */
+  .field{position:relative}
+  .field .box{box-sizing:border-box;height:56px;display:flex;align-items:center;padding:0 16px;border-radius:var(--kluvs-radius-input);border:1px solid var(--div);background:var(--card);font:400 var(--kluvs-body-l-size)/1 var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-l-tracking);color:var(--fg)}
+  .field .box .pre{color:var(--muted)}
+  .field .box.focus{border:2px solid var(--kluvs-primary);padding:0 15px}
+  .field .box .ph{color:var(--ph)}
+  .field .lbl{position:absolute;top:-8px;left:12px;padding:0 4px;background:var(--bar);font:500 12px/16px var(--kluvs-font-sans);color:var(--muted)}
+  .field .lbl.focus{color:var(--kluvs-primary)}
+  .field .help{margin:6px 16px 0;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .photo{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .photo .kluvs-avatar{width:88px;height:88px;font-size:35px}
+
+  /* ── Edit Profile page ── */
+  .profile .pic{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  .save{height:48px;padding:0 16px;border:0;background:none;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--kluvs-primary);cursor:pointer}
+  .save:disabled{color:var(--dis);cursor:default}
+  .scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .scroll::-webkit-scrollbar,.car::-webkit-scrollbar{display:none}
+  .prev{position:sticky;top:0;z-index:2;padding:8px 20px 16px;background:var(--bg);border-bottom:1px solid var(--div)}
+  .prev .fit{width:350px;height:254px}
+  .prev .kluvs-member-card{transform:scale(.921);transform-origin:0 0}
+  .form{padding:20px 20px 0;display:flex;flex-direction:column;gap:20px}
+  .photorow{display:flex;align-items:center;gap:16px}
+  .photorow img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+  .edit .field .box{height:48px;font-size:14px}
+  .edit .field .box:focus-within{border:2px solid var(--kluvs-primary);padding:0 15px}
+  .edit .field:focus-within .lbl{color:var(--kluvs-primary)}
+  .edit .field .lbl{background:linear-gradient(var(--bg) 50%,var(--card) 50%)}
+  .edit input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font:inherit;letter-spacing:inherit}
+  .plates{padding:24px 0 32px}
+  .plates .top{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px 12px}
+  .plates .top .kluvs-eyebrow{color:var(--muted)}
+  .plates .top .pn{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg)}
+  .car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px calc(50% - 110px);scrollbar-width:none}
+  .car button{flex:0 0 220px;height:160px;padding:0;border:0;border-radius:var(--kluvs-radius-card);background:none;scroll-snap-align:center;cursor:pointer;opacity:.55;transition:opacity var(--kluvs-dur-base) var(--kluvs-ease)}
+  .car button.on{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--lv)}
+  .car img{display:block;width:220px;height:160px;border-radius:var(--kluvs-radius-card)}
+  .kb{height:291px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--nav);border-top:1px solid var(--div);font-size:13px;color:var(--muted)}
+</style></head>
+<body><div class="page">
+<div class="page-head"><h1>Edit Profile · mock v1</h1><p>Mobile. Edit Profile becomes a full page: your card on top, and the photo, name, handle and plate that make it up below. <b>B, C and D are live:</b> type in the fields, scroll the page, and swipe or click through the plates.</p></div>
+<div class="row">
+<div class="col"><div class="label">A · Settings, new order</div><div class="phone tall"><div class="status"><span>9:41</span><span>●●● 80%</span></div>
+ <div class="appbar"><span class="iconbtn"><span class="ic " style="--i:url(../assets/icons/ic_back.svg)"></span></span><span class="kluvs-eyebrow">Settings</span></div>
+ <div class="body">
+  <div class="sec"><div class="group"><div class="item profile"><img class="pic" src="../assets/showcase/avatars/avatar-simone.png" alt=""/><div class="text"><span class="name">Simone</span><span class="c">@simone</span></div><span class="val">Edit</span><span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span></div></div></div>
+  <div class="sec"><span class="kluvs-eyebrow">Account</span><div class="group"><div class="item"><div class="text"><span class="t">simone@hey.com</span><span class="c">Email, Google, Discord and Apple</span></div><span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span></div></div></div>
+  <div class="sec"><span class="kluvs-eyebrow">Notifications</span><div class="group"><div class="item"><div class="text"><span class="t">Push notifications</span></div><span class="val">All on</span><span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span></div></div></div>
+  <div class="sec"><span class="kluvs-eyebrow">Appearance</span><div class="group"><div class="item appearance"><span class="t">Theme</span><div class="seg"><span>Dark</span><span class="on">System</span><span>Light</span></div></div></div></div>
+  <div class="sec"><span class="kluvs-eyebrow">About</span><div class="group"><div class="item"><div class="text"><span class="t">Help &amp; FAQ</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div><div class="item"><div class="text"><span class="t">Credits</span></div></div></div></div>
+  <div class="sec"><span class="kluvs-eyebrow">Legal</span><div class="group"><div class="item"><div class="text"><span class="t">Privacy Policy</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div><div class="item"><div class="text"><span class="t">Terms of Use</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div><div class="item"><div class="text"><span class="t">Data Deletion</span><span class="c">How we delete your data, and how to ask</span></div><span class="ic s16 chev" style="--i:url(../assets/icons/ic_external_link.svg)"></span></div></div></div>
+  <div class="foot-block"><div class="btn btn-outlined"><span class="ic s18" style="--i:url(../assets/icons/ic_sign_out.svg)"></span>Sign Out</div><span class="version">Version: 0.2.0</span></div>
+ </div><div class="bnav"><div class="tab on"><span class="pill"><span class="ic " style="--i:url(../assets/icons/ic_profile.svg)"></span></span>Me</div><div class="tab"><span class="pill"><span class="ic " style="--i:url(../assets/icons/ic_club_outlined.svg)"></span></span>Kluvs</div><div class="tab"><span class="pill"><span class="ic " style="--i:url(../assets/icons/ic_book_outlined.svg)"></span></span>Books</div></div></div><ul class="notes"><li><b>Account</b> moves up to second, right under your profile.</li><li><b>Edit</b> gets a chevron, like Account and Notifications, because it now opens a page.</li></ul></div>
+<div class="col"><div class="label">B · Edit Profile</div><div class="phone edit" data-plate="windmill"><div class="status"><span>9:41</span><span>●●● 80%</span></div><div class="appbar"><span class="iconbtn"><span class="ic " style="--i:url(../assets/icons/ic_back.svg)"></span></span><span class="kluvs-eyebrow">Edit Profile</span><button class="save" disabled>Save</button></div><div class="scroll"></div><div class="bnav"><div class="tab on"><span class="pill"><span class="ic " style="--i:url(../assets/icons/ic_profile.svg)"></span></span>Me</div><div class="tab"><span class="pill"><span class="ic " style="--i:url(../assets/icons/ic_club_outlined.svg)"></span></span>Kluvs</div><div class="tab"><span class="pill"><span class="ic " style="--i:url(../assets/icons/ic_book_outlined.svg)"></span></span>Books</div></div></div><ul class="notes"><li><b>The card stays on top</b> while everything else scrolls under it, and changes as you edit.</li><li>It uses the landscape shape: it leaves room for the form, and shows the whole plate.</li><li><b>Save</b> is off until something changes.</li></ul></div>
+<div class="col"><div class="label">C · Choosing a plate · light</div><div class="phone edit" data-surface="light" data-plate="paper-ship" data-saved="windmill" data-scroll="400"><div class="status"><span>9:41</span><span>●●● 80%</span></div><div class="appbar"><span class="iconbtn"><span class="ic " style="--i:url(../assets/icons/ic_back.svg)"></span></span><span class="kluvs-eyebrow">Edit Profile</span><button class="save" disabled>Save</button></div><div class="scroll"></div><div class="bnav"><div class="tab on"><span class="pill"><span class="ic " style="--i:url(../assets/icons/ic_profile.svg)"></span></span>Me</div><div class="tab"><span class="pill"><span class="ic " style="--i:url(../assets/icons/ic_club_outlined.svg)"></span></span>Kluvs</div><div class="tab"><span class="pill"><span class="ic " style="--i:url(../assets/icons/ic_book_outlined.svg)"></span></span>Books</div></div></div><ul class="notes"><li><b>The plate in the middle is the chosen one.</b> Swipe, or tap one at the side.</li><li>Exclusive plates only appear for members who have them.</li></ul></div>
+<div class="col"><div class="label">D · Typing</div><div class="phone edit" data-plate="windmill" data-handle="simone-reads" data-scroll="110"><div class="status"><span>9:41</span><span>●●● 80%</span></div><div class="appbar"><span class="iconbtn"><span class="ic " style="--i:url(../assets/icons/ic_back.svg)"></span></span><span class="kluvs-eyebrow">Edit Profile</span><button class="save" disabled>Save</button></div><div class="scroll"></div><div class=kb><span>Keyboard</span></div></div><ul class="notes"><li>With the keyboard open, the card and the field you are typing in both fit.</li></ul></div>
+</div>
+</div>
+<script>
+const PLATES=[['book-tree','Book tree'],['lighthouse','Lighthouse'],['biplane','Biplane'],['windmill','Windmill'],['paper-ship','Paper ship'],['hive-library','Hive library']];
+document.querySelectorAll('.edit').forEach(ph=>{
+  const sc=ph.querySelector('.scroll'), save=ph.querySelector('.save');
+  sc.innerHTML=`<div class="prev"><div class="fit"><div class="kluvs-member-card kluvs-member-card--landscape">
+      <svg class="kluvs-member-card__plate" viewBox="0 0 1170 850" preserveAspectRatio="xMidYMid slice"><image width="1170" height="850"/></svg>
+      <div class="kluvs-member-card__label"><div class="kluvs-member-card__id"><img class="kluvs-member-card__photo" src="../assets/showcase/avatars/avatar-simone.png" alt=""/>
+        <div class="kluvs-member-card__names"><div class="kluvs-member-card__name"></div><div class="kluvs-member-card__handle"></div></div></div>
+        <div class="kluvs-member-card__now"><div class="kluvs-book-cover kluvs-book-cover--sm"><img src="../assets/showcase/book-covers/cover-quixote.png" alt=""/></div><div><span class="kluvs-eyebrow">Now reading</span><div class="kluvs-member-card__title">Don Quixote</div><div class="kluvs-member-card__author">Miguel de Cervantes</div></div></div>
+        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt=""/></div></div></div></div>
+    <div class="form">
+      <div class="photorow"><img src="../assets/showcase/avatars/avatar-simone.png" alt=""/><div class="btn btn-outlined">Change Photo</div></div>
+      <div class="field"><span class="lbl">Name</span><div class="box"><input class="nm" value="Simone"/></div></div>
+      <div class="field"><span class="lbl">Handle</span><div class="box"><span class="pre">@</span><input class="hd" value="simone"/></div><div class="help">How people find and mention you.</div></div>
+    </div>
+    <div class="plates"><div class="top"><span class="kluvs-eyebrow">Plate</span><span class="pn"></span></div>
+      <div class="car">${PLATES.map(([f,n])=>`<button aria-label="${n}" data-f="${f}"><img src="../assets/illustrations/plate-${f}.png" alt=""/></button>`).join('')}</div></div>`;
+  const q=s=>sc.querySelector(s), car=q('.car'), bs=[...car.children];
+  let st={n:'Simone',h:'simone',p:ph.dataset.plate}, saved={...st,p:ph.dataset.saved||st.p};
+  const show=()=>{ q('.kluvs-member-card__name').textContent=st.n; q('.kluvs-member-card__handle').textContent='@'+st.h;
+    q('image').setAttribute('href',`../assets/illustrations/plate-${st.p}.png`); q('.pn').textContent=PLATES.find(x=>x[0]===st.p)[1];
+    bs.forEach(b=>b.classList.toggle('on',b.dataset.f===st.p));
+    save.disabled=!st.n||!st.h||JSON.stringify(st)===JSON.stringify(saved); };
+  const center=(b,s)=>car.scrollTo({left:b.offsetLeft-car.offsetLeft-(car.clientWidth-220)/2,behavior:s});
+  q('.nm').oninput=e=>{st.n=e.target.value;show()}; q('.hd').oninput=e=>{st.h=e.target.value;show()};
+  bs.forEach(b=>b.onclick=()=>center(b,'smooth'));
+  show(); center(bs.find(b=>b.dataset.f===st.p),'instant');
+  /* the plate that settles in the middle is the chosen one */
+  car.addEventListener('scroll',()=>{ const m=car.scrollLeft+car.clientWidth/2; const b=bs.reduce((a,x)=>Math.abs(x.offsetLeft-car.offsetLeft+110-m)<Math.abs(a.offsetLeft-car.offsetLeft+110-m)?x:a); if(b.dataset.f!==st.p){st.p=b.dataset.f;show()} });
+  save.onclick=()=>{saved={...st};show()};
+  if(ph.dataset.handle){st.h=ph.dataset.handle;q('.hd').value=st.h;show();q('.hd').closest('.box').classList.add('focus');q('.hd').closest('.field').querySelector('.lbl').classList.add('focus');}
+  if(ph.dataset.scroll) sc.scrollTop=+ph.dataset.scroll;
+});
+</script>
+</body></html>
