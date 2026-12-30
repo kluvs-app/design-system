@@ -173,6 +173,7 @@ accent and "never appears" rules above, with these exceptions:
 | `plate-lighthouse` | A lighthouse on a rock at night, its beam crossing the sky, big waves rolling in from the left | The tower is a stack of old books | The lamp |
 | `plate-book-tree` | An old tree at the edge of a wide night meadow, its leaves blowing away to the left | The leaves are small open books | The lantern in the branches, with its glow |
 | `plate-biplane` | An old biplane over a sleeping village at night, dropping its cargo | The cargo: books drifting down, each on its own parachute | One book and its parachute |
+| `plate-windmill` | A windmill among wheat fields under a crescent moon, smaller mills far off | The tower is a stack of old books, and the four sails are paper bookmarks with tassels | One bookmark sail and its tassel |
 
 Files live with the other illustrations: `assets/illustrations/plate-<name>.png`, and the drawing it
 was exported from in `source/`. The export trims the drawing to the landscape card's shape and
