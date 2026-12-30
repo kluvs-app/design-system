@@ -18,7 +18,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 ### Added — Member Card plates
 
 - `docs/illustrations.md` § Member Card plates: rules for the full-bleed scenes behind the Member Card's label, and their own locked prompt.
-- `assets/illustrations/plate-lighthouse.png` and `plate-book-tree.png`, with their sources: the first two plates.
+- `assets/illustrations/plate-lighthouse.png`, `plate-book-tree.png` and `plate-biplane.png`, with their sources: the first plates.
 
 ## [2.16.0] — 2026-12-15
 

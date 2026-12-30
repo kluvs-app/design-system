@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Member Card — mock v10</title>
+<title>Member Card — mock v11</title>
 <link rel="stylesheet" href="../colors_and_type.css"/>
 <style>
   html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
@@ -114,8 +114,8 @@
 <body><div class="page">
 
 <div class="page-head">
-  <h1>Member Card · mock v10</h1>
-  <p>Its own component: a portrait card that opens over the screen you're on in the app, and a landscape image in Discord. <b>The phones are live:</b> tap any member to open their card, tap the close button or outside it to close. The lighthouse (Sherlock) and the book tree (Simone) are real plates; the board is still a rough stand-in drawn in code.</p>
+  <h1>Member Card · mock v11</h1>
+  <p>Its own component: a portrait card that opens over the screen you're on in the app, and a landscape image in Discord. <b>The phones are live:</b> tap any member to open their card, tap the close button or outside it to close. Three plates so far: the lighthouse (Sherlock), the book tree (Simone) and the biplane (Socrates and Jane).</p>
 </div>
 
 <div class="row">
@@ -210,29 +210,25 @@
 <script>
 /* ───────── Cards ───────── */
 const A = '../assets/showcase/avatars/avatar-', C = '../assets/showcase/book-covers/cover-';
-// focus: where the plate's subject sits across its width, kept in view when the plate is cropped to portrait
 const CARDS = {
   simone:    {plate:'booktree', name:'Simone', handle:'@simone', photo:true, role:'owner', now:{cover:'quixote', title:'Don Quixote', author:'Miguel de Cervantes'}},
   sherlock:  {plate:'lighthouse', name:'Sherlock Holmes', handle:'@sherlock-holmes', photo:true, role:'admin', now:{cover:'quixote', title:'Don Quixote', author:'Miguel de Cervantes'}},
   nietzsche: {plate:'booktree', name:'Friedrich', handle:'@nietzsche', photo:true, now:{cover:'republic', title:'The Republic', author:'Plato'}},
-  socrates:  {plate:'board', focus:320, name:'Socrates', handle:'@socrates', photo:true, now:null},
-  jane:      {plate:'board', focus:320, name:'Jane Doe', handle:'@janedoe', initials:'JD', hue:6, now:null},
+  socrates:  {plate:'biplane', name:'Socrates', handle:'@socrates', photo:true, now:null},
+  jane:      {plate:'biplane', name:'Jane Doe', handle:'@janedoe', initials:'JD', hue:6, now:null},
   // not in the members list: only for the long-text card
-  long:      {plate:'lighthouse', unlisted:true, name:'Simone', handle:'@simone', photo:'simone', now:{cover:'quixote', title:'The Ingenious Gentleman Don Quixote of La Mancha', author:'Miguel de Cervantes Saavedra, translated by Edith Grossman'}},
+  long:      {plate:'booktree', unlisted:true, name:'Simone', handle:'@simone', photo:'simone', now:{cover:'quixote', title:'The Ingenious Gentleman Don Quixote of La Mancha', author:'Miguel de Cervantes Saavedra, translated by Edith Grossman'}},
 };
 const ME = 'simone';
 const avatar = (id, cls) => CARDS[id].photo ? `<img class="${cls}" src="${A}${CARDS[id].photo === true ? id : CARDS[id].photo}.png" alt=""/>` : `<div class="kluvs-avatar kluvs-avatar--hue-${CARDS[id].hue} ${cls}">${CARDS[id].initials}</div>`;
 
 // finished plates: one landscape drawing. Discord shows all of it, the app a full-height slice (viewBox) from the right
 const plate = n => ({src:`../assets/illustrations/plate-${n}.png`, w:1170, h:850, port:'552 0 618 850', land:'0 0 1170 850'});
-const ART = {lighthouse: plate('lighthouse'), booktree: plate('book-tree')};
+const ART = {lighthouse: plate('lighthouse'), booktree: plate('book-tree'), biplane: plate('biplane')};
 
 function draw(el) {
-  const c = CARDS[el.dataset.card], w = Math.min(440, 320 * el.offsetWidth / el.offsetHeight);
-  const x = Math.max(0, Math.min(440 - w, c.focus - w / 2));
-  const art = ART[c.plate], shape = el.offsetWidth > el.offsetHeight ? 'land' : 'port';
-  const box = art ? art[shape] : `${x} 0 ${w} 320`;
-  el.innerHTML = `<svg class="plate" viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art ? `<image href="${art.src}" width="${art.w}" height="${art.h}"/>` : PLATES[c.plate]()}</svg>
+  const c = CARDS[el.dataset.card], art = ART[c.plate], shape = el.offsetWidth > el.offsetHeight ? 'land' : 'port';
+  el.innerHTML = `<svg class="plate" viewBox="${art[shape]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${art.src}" width="${art.w}" height="${art.h}"/></svg>
     <div class="panel${c.now ? '' : ' nobook'}">
       <div class="id">${avatar(el.dataset.card, "ava")}
         <div class="names"><div class="name">${c.name}</div>
@@ -242,54 +238,6 @@ function draw(el) {
       <img class="mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/>
     </div>`;
 }
-
-/* ───────── Stand-in plates: flat woodcut inks, tapered hand-cut lines ───────── */
-const BG = '#140F0D', INK = '#F2EDE5', SOFT = '#8C8073', ACCENT = '#48A480';
-let seed = 1;
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const r = (a, b) => a + rnd() * (b - a);
-
-// one gouge: a line along y = f(x) that swells in the middle and tapers at both ends
-function cut(x1, x2, f, w, color) {
-  const n = Math.max(6, Math.round((x2 - x1) / 9)), top = [], bot = [];
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, x = x1 + (x2 - x1) * t, h = w * Math.pow(Math.sin(Math.PI * t), .45) / 2 + (i % n ? r(-.18, .18) : 0), y = f(x);
-    top.push(`${x.toFixed(1)},${(y - h).toFixed(2)}`); bot.unshift(`${x.toFixed(1)},${(y + h).toFixed(2)}`);
-  }
-  return `<polygon points="${top.concat(bot).join(' ')}" fill="${color}"/>`;
-}
-// a run of gouges across the plate, broken at random; skip(x, y) leaves a hole
-function run(f, w, color, min, max, gap, skip, from = -10, to = 450) {
-  let out = '', x = from - r(0, max / 2);
-  while (x < to) {
-    const len = r(min, max), a = Math.max(x, from), b = Math.min(x + len, to);
-    let s = a;
-    if (skip) { // split around the hole
-      for (let q = a; q <= b; q += 2) if (skip(q, f(q))) { if (q - s > 5) out += cut(s, q, f, w, color); while (q <= b && skip(q, f(q))) q += 2; s = q; }
-    }
-    if (b - s > 5) out += cut(s, b, f, w, color);
-    x += len + r(gap * .5, gap * 1.5);
-  }
-  return out;
-}
-const fill = pts => `<polygon points="${pts}" fill="${BG}"/>`;
-const ridge = f => { let p = '-5,330'; for (let x = -5; x <= 445; x += 5) p += ` ${x},${f(x).toFixed(1)}`; return fill(p + ' 445,330'); };
-
-const PLATES = {
-  board() {
-    seed = 9; let o = ''; const kx = 334, ky = 118, R = 30;
-    const hex = (s) => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 3 * i + Math.PI / 6; return `${(kx + Math.cos(a) * s).toFixed(1)},${(ky + Math.sin(a) * s).toFixed(1)}`; }).join(' ');
-    // grain that parts around the knot
-    for (let k = -30; k <= 46; k++) {
-      const d = k * 6.4 + 2, side = d < 0 ? -1 : 1;
-      const f = x => { const q = Math.exp(-Math.pow((x - kx) / 78, 2)), push = (R + 14) * Math.exp(-Math.abs(d) / 62); return ky + d + side * push * q + Math.sin(x / 95 + k * .12) * 2.6; };
-      o += run(f, k % 4 === 0 ? 3.4 : 2.2, k % 3 === 0 ? SOFT : INK, 70, 230, 9);
-    }
-    o += `<polygon points="${hex(R + 7)}" fill="${BG}"/>`;
-    for (const [s, w, c] of [[R, 3.4, INK], [R - 8, 2.4, SOFT], [R - 15, 2.8, INK]]) o += `<polygon points="${hex(s)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
-    return o + `<polygon points="${hex(7)}" fill="${INK}"/>`;
-  },
-};
 
 document.querySelectorAll('.mcard').forEach(draw);
 
