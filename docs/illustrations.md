@@ -177,8 +177,10 @@ accent and "never appears" rules above, with these exceptions:
 | `plate-windmill` | A windmill among wheat fields under a crescent moon, smaller mills far off | The tower is a stack of old books, and the four sails are paper bookmarks with tassels | One bookmark sail and its tassel |
 | `plate-paper-ship` | An old sailing ship on calm water at night, a full moon and low islands to the left | The sails are big open books | The ribbon bookmark flying from the mast |
 | `plate-hive-library` | A great hall at night, open through an arch to hills and stars | The wall is a honeycomb bookcase, every cell full of old books | The ladder |
+| `plate-hive` (exclusive) | A giant hive hanging from an old branch over a night meadow | The cells of the honeycomb are shelves of old books | The honey dripping from the top cell |
 
-New members get `plate-book-tree` until they choose another.
+New members get `plate-book-tree` until they choose another. An **exclusive** plate shows on a card
+like any other, but only the members it was given to can choose it.
 
 Files live with the other illustrations: `assets/illustrations/plate-<name>.png`, and the drawing it
 was exported from in `source/`. The export trims the drawing to the landscape card's shape and
