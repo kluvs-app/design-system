@@ -6,7 +6,7 @@ Usage:
 
 --review writes KLUVS/temp/illustrations/<name>/in-card.html: each draft whole, then inside the
 landscape and portrait cards, with a long name and a book and with a short name and no book.
-Nothing is written to the repo. The card's styles come from preview/screens-member-card.html.
+Nothing is written to the repo.
 
 Without it, writes assets/illustrations/<name>.png:
   1. Trims the 4:3 drawing to the landscape card's shape.
@@ -27,7 +27,6 @@ import numpy as np
 from PIL import Image
 
 REPO = Path(__file__).resolve().parent.parent
-MOCK = REPO / "preview" / "screens-member-card.html"
 
 DRAFT = (1200, 896)          # the size drafts are drawn at; the boxes below are in its pixels
 TRIM = (10, 18, 1180, 868)   # the landscape card's part of a draft: left, top, right, bottom
@@ -93,20 +92,18 @@ def review(name, drafts):
     page.parent.mkdir(parents=True, exist_ok=True)
     rel = lambda p: html.escape(os.path.relpath(Path(p).resolve(), page.parent))
     asset = lambda p: rel(REPO / "assets" / p)
-    mock = MOCK.read_text()
-    css = mock[mock.index("<style>") + len("<style>"):mock.index("</style>")]
 
     left, top, right, bottom = TRIM
-    boxes = {"land": (left, top, right - left, bottom - top), "port": (right - SLICE, top, SLICE, bottom - top)}
-    book = f"""<div class="now"><div class="kluvs-book-cover kluvs-book-cover--sm"><img src="{asset('showcase/book-covers/cover-quixote.png')}" alt=""></div>
-      <div><span class="kluvs-eyebrow">Now reading</span><div class="t">Don Quixote</div><div class="a">Miguel de Cervantes</div></div></div>"""
+    boxes = {"landscape": (left, top, right - left, bottom - top), "portrait": (right - SLICE, top, SLICE, bottom - top)}
+    book = f"""<div class="kluvs-member-card__now"><div class="kluvs-book-cover kluvs-book-cover--sm"><img src="{asset('showcase/book-covers/cover-quixote.png')}" alt=""></div>
+      <div><span class="kluvs-eyebrow">Now reading</span><div class="kluvs-member-card__title">Don Quixote</div><div class="kluvs-member-card__author">Miguel de Cervantes</div></div></div>"""
 
     def card(shape, img, who, avatar, reading):
-        return f"""<div class="fit {shape}"><div class="mcard">
-      <svg class="plate" viewBox="{' '.join(map(str, boxes[shape]))}" preserveAspectRatio="xMidYMid slice"><image href="{img}" width="{DRAFT[0]}" height="{DRAFT[1]}"/></svg>
-      <div class="panel{'' if reading else ' nobook'}"><div class="id"><img class="ava" src="{asset(f'showcase/avatars/avatar-{avatar}.png')}" alt="">
-      <div class="names"><div class="name">{who}</div><div class="handle">@{who.lower().replace(' ', '-')}</div></div></div>
-      {book if reading else ''}<img class="mark" src="{asset('kluvs-mark.svg')}" alt=""></div></div></div>"""
+        return f"""<div class="kluvs-member-card kluvs-member-card--{shape}">
+      <svg class="kluvs-member-card__plate" viewBox="{' '.join(map(str, boxes[shape]))}" preserveAspectRatio="xMidYMid slice"><image href="{img}" width="{DRAFT[0]}" height="{DRAFT[1]}"/></svg>
+      <div class="kluvs-member-card__label"><div class="kluvs-member-card__id"><img class="kluvs-member-card__photo" src="{asset(f'showcase/avatars/avatar-{avatar}.png')}" alt="">
+      <div class="kluvs-member-card__names"><div class="kluvs-member-card__name">{who}</div><div class="kluvs-member-card__handle">@{who.lower().replace(' ', '-')}</div></div></div>
+      {book if reading else ''}<img class="kluvs-member-card__mark" src="{asset('kluvs-mark.svg')}" alt=""></div></div>"""
 
     columns = ""
     for label, path in drafts:
@@ -120,11 +117,11 @@ def review(name, drafts):
 <meta charset="utf-8">
 <title>{html.escape(name)} · in the Member Card</title>
 <link rel="stylesheet" href="{rel(REPO / 'colors_and_type.css')}">
-<style>{css}
-  html,body{{background:#313338}} body{{display:flex;gap:28px;padding:24px}}
+<style>
+  body{{display:flex;gap:28px;margin:0;padding:24px;background:#313338}}
   .draft{{display:flex;flex-direction:column;gap:20px;width:380px;flex-shrink:0}}
-  .draft .label{{color:#F2F3F5;font-size:13px;text-transform:none;letter-spacing:0}}
-  .draft .fit.land{{--z:1}} .raw{{width:380px;display:block}}
+  .draft .label{{color:#F2F3F5;font:600 13px/1 var(--kluvs-font-sans)}}
+  .raw{{width:380px;display:block}}
 </style>
 {columns}
 """)

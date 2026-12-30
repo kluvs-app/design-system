@@ -13,6 +13,9 @@ The primary list-item pattern for member directories.
 | Meta | Fine print family (12px), `--kluvs-warm-fg-tertiary` |
 | Trailing | **Role Eyebrow** (anchored to the right edge) |
 
+In a club's members list, tapping a row opens the member's **Member Card** (`docs/member-card.md`). An
+overflow menu on the row keeps its own tap.
+
 ---
 
 ## 2. Role Eyebrow (`.kluvs-role-eyebrow`)

@@ -207,7 +207,7 @@ The generic rule above ("forms → sheet, hard confirms → dialog") applied to 
 | Delete club | Dialog, launched from a danger-zone box inside the edit sheet | Confirm-only; never its own footer button on the edit sheet. |
 | Add member | Bottom sheet | Handle + role, multi-field. |
 | Remove member | Dialog | Confirm-only. |
-| View member detail | Inline row expansion | Reading detail isn't editing — no modal needed at all. |
+| View member detail | No modal: the Member Card (`docs/member-card.md`) | Its own component, with its own shape and rules. |
 | Change member role | Bottom sheet | Single-choice picker with more than a binary outcome. |
 | Create/edit discussion | Bottom sheet | Title, location, date — multi-field. |
 | Delete discussion | Dialog | Confirm-only. |

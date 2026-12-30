@@ -8,7 +8,7 @@
   html,body{margin:0;padding:0;background:transparent;font-family:var(--kluvs-font-sans);-webkit-font-smoothing:antialiased}
   .canvas{display:flex;gap:32px;padding:24px;align-items:flex-start;flex-wrap:wrap}
   .card{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;padding:24px;box-sizing:border-box;border-radius:12px;background:var(--kluvs-warm-dark-base);border:1px solid var(--kluvs-warm-dark-card-2)}
-  .card[data-surface="light"]{background:var(--kluvs-surface-light);border-color:var(--kluvs-divider-light)}
+  .card[data-surface="light"],[data-surface="light"] .card{background:var(--kluvs-surface-light);border-color:var(--kluvs-divider-light)}
   .item-label{font:500 10px/1 var(--kluvs-font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--kluvs-warm-fg-tertiary);margin-bottom:14px}
   [data-surface="light"] .item-label{color:var(--kluvs-content-light-secondary)}
   .plates-card{display:block;width:100%}
@@ -17,38 +17,11 @@
   .plates img{display:block;width:100%;border-radius:var(--kluvs-radius-card)}
   .plates figcaption{display:flex;justify-content:space-between;margin-top:8px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--kluvs-warm-fg-primary)}
   .plates figcaption span{color:var(--kluvs-warm-fg-tertiary)}
+  [data-surface="light"] .plates figcaption{color:var(--kluvs-content-light-primary)}
+  [data-surface="light"] .plates figcaption span{color:var(--kluvs-content-light-tertiary)}
 
-  /* Member Card: warm-dark on every surface */
-  .kluvs-member-card{position:relative;box-sizing:border-box;overflow:hidden;background:var(--kluvs-warm-dark-base);color:var(--kluvs-warm-fg-primary)}
-  .kluvs-member-card--portrait{width:320px;height:440px;border:1px solid var(--kluvs-warm-dark-card-2);border-radius:var(--kluvs-radius-modal)}
-  .kluvs-member-card--landscape{width:380px;height:276px;border-radius:var(--kluvs-radius-card)}
-  .kluvs-member-card__plate{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .kluvs-member-card__label{position:absolute;left:12px;bottom:12px;box-sizing:border-box;padding:12px 14px 14px;border-radius:var(--kluvs-radius-input);background:var(--kluvs-warm-dark-card)}
-  .kluvs-member-card--portrait .kluvs-member-card__label{right:12px}
-  .kluvs-member-card--landscape .kluvs-member-card__label{width:max-content;min-width:248px;max-width:310px}
-  .kluvs-member-card__id{display:flex;align-items:flex-start;gap:12px}
-  .kluvs-member-card__photo{display:flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box;width:72px;height:72px;margin-top:-44px;border:4px solid var(--kluvs-warm-dark-card);border-radius:50%;object-fit:cover;background-clip:padding-box;font-size:29px}
-  .kluvs-member-card__names{flex:1;min-width:0}
-  .kluvs-member-card__name,.kluvs-member-card__handle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .kluvs-member-card__name{margin-top:-6px;font:500 var(--kluvs-title-l-size)/var(--kluvs-title-l-line) var(--kluvs-font-serif)}
-  .kluvs-member-card__handle,.kluvs-member-card__author{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--kluvs-warm-fg-tertiary)}
-  .kluvs-member-card__now{display:flex;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--kluvs-warm-dark-card-2)}
-  /* landscape: the name alone sets the label's width */
-  .kluvs-member-card--landscape .kluvs-member-card__now{width:0;min-width:100%}
-  .kluvs-member-card__now > div:last-child{flex:1;min-width:0}
-  .kluvs-member-card__now .kluvs-eyebrow{display:block;margin-bottom:4px;color:var(--kluvs-warm-fg-tertiary)}
-  .kluvs-member-card__now .kluvs-book-cover img{display:block;width:100%;height:100%;object-fit:cover}
-  .kluvs-member-card__title,.kluvs-member-card__author{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-  .kluvs-member-card__title{font:italic 500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif)}
-  .kluvs-member-card__author{margin-top:2px}
-  /* the mark signs the label's bottom-right corner; the last line of text stays clear of it */
-  .kluvs-member-card__mark{position:absolute;right:14px;bottom:14px;width:20px;height:20px}
-  .kluvs-member-card__author,.kluvs-member-card__id:nth-last-child(2) .kluvs-member-card__handle{padding-right:28px}
-  .kluvs-member-card__close{position:absolute;top:4px;right:4px;width:48px;height:48px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--kluvs-warm-fg-primary)}
-  .kluvs-member-card__close span{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;height:32px;border-radius:50%;background:var(--kluvs-warm-dark-card);border:1px solid var(--kluvs-warm-dark-card-2)}
+  /* the icon, drawn from its asset */
   .kluvs-member-card__close i{width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-  .kluvs-member-card .kluvs-avatar{--kluvs-avatar-hue-6:#4A2E1F;color:var(--kluvs-warm-fg-primary)}
-  .kluvs-member-card .kluvs-book-cover{background-color: var(--kluvs-warm-dark-bar);border: 1px solid var(--kluvs-warm-dark-card-2)}
 </style>
 </head>
 <body>
@@ -66,7 +39,7 @@
           <div class="kluvs-book-cover kluvs-book-cover--sm"><img src="../assets/showcase/book-covers/cover-quixote.png" alt=""/></div>
           <div><span class="kluvs-eyebrow">Now reading</span><div class="kluvs-member-card__title">Don Quixote</div><div class="kluvs-member-card__author">Miguel de Cervantes</div></div>
         </div>
-        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/>
+        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt=""/>
       </div>
     </div></div>
     <div><div class="item-label">App · no photo, no book</div>
@@ -77,11 +50,11 @@
         <div class="kluvs-member-card__id"><div class="kluvs-avatar kluvs-avatar--hue-6 kluvs-member-card__photo">JD</div>
           <div class="kluvs-member-card__names"><div class="kluvs-member-card__name">Jane Doe</div><div class="kluvs-member-card__handle">@janedoe</div></div>
         </div>
-        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/>
+        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt=""/>
       </div>
     </div></div>
   </div>
-  <div class="card" data-surface="light">
+  <div class="card" data-surface="light" data-twin>
     <div><div class="item-label">App · on a light screen</div>
     <div class="kluvs-member-card kluvs-member-card--portrait">
       <svg class="kluvs-member-card__plate" viewBox="552 0 618 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="../assets/illustrations/plate-lighthouse.png" width="1170" height="850"/></svg>
@@ -94,7 +67,7 @@
           <div class="kluvs-book-cover kluvs-book-cover--sm"><img src="../assets/showcase/book-covers/cover-quixote.png" alt=""/></div>
           <div><span class="kluvs-eyebrow">Now reading</span><div class="kluvs-member-card__title">Don Quixote</div><div class="kluvs-member-card__author">Miguel de Cervantes</div></div>
         </div>
-        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/>
+        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt=""/>
       </div>
     </div></div>
   </div>
@@ -110,7 +83,7 @@
           <div class="kluvs-book-cover kluvs-book-cover--sm"><img src="../assets/showcase/book-covers/cover-quixote.png" alt=""/></div>
           <div><span class="kluvs-eyebrow">Now reading</span><div class="kluvs-member-card__title">The Ingenious Gentleman Don Quixote of La Mancha</div><div class="kluvs-member-card__author">Miguel de Cervantes Saavedra, translated by Edith Grossman</div></div>
         </div>
-        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/>
+        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt=""/>
       </div>
     </div></div>
     <div><div class="item-label">Discord · no book</div>
@@ -120,7 +93,7 @@
         <div class="kluvs-member-card__id"><img class="kluvs-member-card__photo" src="../assets/showcase/avatars/avatar-socrates.png" alt=""/>
           <div class="kluvs-member-card__names"><div class="kluvs-member-card__name">Socrates</div><div class="kluvs-member-card__handle">@socrates</div></div>
         </div>
-        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/>
+        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt=""/>
       </div>
     </div></div>
   </div>
