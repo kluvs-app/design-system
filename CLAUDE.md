@@ -112,7 +112,7 @@ These are confirmed design system decisions that have not yet been applied to `k
 
 What a design project in this repo delivers, in order:
 
-1. **Screen mocks first** (`preview/screens-<name>.html`, plus `-web` and `-states` files as needed). Mock the whole screen with every part in place, including rough versions of parts that don't exist yet, and settle the layout there. Nothing becomes a component until it has been seen on the screen.
+1. **Screen mocks first** (`preview/screens-<name>.html`, plus `-web` and `-states` files as needed). Mock the whole screen with every part in place, including rough versions of parts that don't exist yet, and settle the layout there. Nothing becomes a component until it has been seen on the screen. Link the mock from `index.html` in a `data-local` element, so the public site leaves it out.
 2. **One component at a time.** For each new or changed part: a preview card (`preview/components-<name>.html`), reviewed first; then its doc (`docs/<topic>.md`) and tokens (`tokens.json`, plus a `.kluvs-*` class when web needs one). Cards show dark and light; they show mobile and web side by side only when the two differ. Web is a first-class platform: give it its own treatment (inline vs. sheet, hover, focus, keyboard), not a copy of mobile.
 3. **A screen spec** (`docs/screens/<name>.md`): composition only, linking to the component docs; values that belong only to that screen go in the `screen.<name>` token group.
 4. **Housekeeping as you go:** a `CHANGELOG.md` entry, the file map above, `SKILL.md`'s doc list, and "Pending propagation" for anything that changes what clients already ship.

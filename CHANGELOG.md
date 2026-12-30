@@ -25,6 +25,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 - `docs/screens/settings.md`: Edit Profile is a full page instead of a sheet, with the member's card as a live preview over their photo, name, handle and plate; Account moves up to second. New `screen.edit-profile` tokens and `preview/screens-edit-profile.html`.
 
+### Changed — site
+
+- `index.html`: links to the screen mocks show only when the site runs locally, not on the public site. Mark new ones with `data-local`.
+
 ### Fixed — documentation
 
 - `README.md`: the contrast table uses the light page's real color, `#F2EDE5`; copper on it is 3.03:1.

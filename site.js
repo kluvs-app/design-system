@@ -6,6 +6,11 @@
     });
   }
 
+  // Screen mocks are linked only when the site runs on your own computer (see [data-local] in site.css)
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+    document.documentElement.classList.add('is-local');
+  }
+
   // Surface toggle — default is dark (class set on <main> in HTML)
   const surfaceToggle = document.getElementById('surface-toggle');
   const mainEl        = document.querySelector('.main');
