@@ -11,7 +11,7 @@ It is its own component, not a dialog: `docs/modal.md` doesn't apply to it.
 | Shape | Where | Plate |
 |---|---|---|
 | **Portrait** | In the app, over the screen the reader is on | A full-height slice from the drawing's right edge, the same slice for every plate |
-| **Landscape** | As an image, in Discord | The whole drawing |
+| **Landscape** | As an image, in Discord; as the preview in Edit Profile | The whole drawing |
 
 Everything on the label is the same in both, in the same place.
 
@@ -74,7 +74,8 @@ and returns to the row on closing. The plate is decorative; the mark is too.
 
 ## 6. Choosing a plate
 
-A member changes their plate in Settings, in Edit Profile. The card itself has no edit action. New
+A member changes their plate in Settings, on the Edit Profile page (`docs/screens/settings.md`), which
+shows their card as they edit. The card itself has no edit action. New
 members start with the default plate.
 
 ## Web snippet

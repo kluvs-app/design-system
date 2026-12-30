@@ -4,26 +4,64 @@ Where a member manages their profile, notifications, theme and account, and sign
 
 Mobile only for now; web has no Settings page yet.
 
-Mock: `preview/screens-settings.html`.
+Mocks: `preview/screens-settings.html`, and `preview/screens-edit-profile.html` for Edit Profile.
 
 ## Entry and navigation
 
 - Opened from the Me screen. Settings and its pages stay inside the tab shell: the bottom nav stays, with Me selected (`docs/navigation.md` § 5).
-- Each page's top bar has the back arrow and an Eyebrow naming the page ("Settings", "Notifications", "Account"), nothing else (`docs/navigation.md` § 1).
+- Each page's top bar has the back arrow and an Eyebrow naming the page ("Settings", "Edit Profile", "Account", "Notifications") (`docs/navigation.md` § 1). Edit Profile adds its Save action; the others have nothing else.
 - Every list on these pages is a Settings List (`docs/settings-list.md`); its trailing marks say where each row goes.
 
 ## Settings, top to bottom
 
-1. **Profile row**, a group of its own with no heading: the member's own avatar, `lg` (`docs/avatars.md`; their photo, else the own-user color), the member's name in Title M, their handle in Caption, and the value "Edit". Opens the Edit Profile sheet.
-2. **Notifications:** one row, "Push notifications", with a value summarizing the Notifications page and a chevron. The value is "All on", "N on", "Off", or "Off in phone settings" when the system blocks Kluvs.
-3. **Appearance:** one row, "Theme", with a Segmented Control (`docs/buttons.md`): Dark / System / Light, System in the middle between the two fixed choices. The change applies at once.
-4. **Account:** one row with the account's email as the label and, as the caption, the sign-in methods it has, in the fixed order below ("Email, Google, Discord and Apple"; "Google"). Opens the Account page.
+1. **Profile row**, a group of its own with no heading: the member's own avatar, `lg` (`docs/avatars.md`; their photo, else the own-user color), the member's name in Title M, their handle in Caption, the value "Edit" and a chevron. Opens the Edit Profile page.
+2. **Account:** one row with the account's email as the label and, as the caption, the sign-in methods it has, in the fixed order below ("Email, Google, Discord and Apple"; "Google"). Opens the Account page.
+3. **Notifications:** one row, "Push notifications", with a value summarizing the Notifications page and a chevron. The value is "All on", "N on", "Off", or "Off in phone settings" when the system blocks Kluvs.
+4. **Appearance:** one row, "Theme", with a Segmented Control (`docs/buttons.md`): Dark / System / Light, System in the middle between the two fixed choices. The change applies at once.
 5. **About:** "Help & FAQ" (opens the FAQ in the browser) and "Credits" (opens the Credits sheet).
 6. **Legal:** "Privacy Policy", "Terms of Use" and "Data Deletion", all opening in the browser. Data Deletion has the caption "How we delete your data, and how to ask", so it doesn't read as a second Delete Account.
 7. **Sign Out**, an Outlined button (`docs/buttons.md`) with `ic_sign_out`, full width, `spacing.8` below the last group.
 8. **Version:** "Version: x.y.z" in the Mono family, `contentMuted`, right-aligned, `spacing.4` under Sign Out. Not italic.
 
 Gutters are `spacing.5`.
+
+## Edit Profile page
+
+Everything on the member's card that they can change, with the card itself on top. Values are in
+`screen.edit-profile`.
+
+1. **Preview:** the member's own Member Card (`docs/member-card.md`) in the landscape shape, across the
+   content width. It leaves room for the fields, and shows the whole plate. It **stays on top** while
+   the rest scrolls under it, with a hairline below, and shows every change at once, before saving.
+2. **Photo:** the current photo, or the same initials as on the card, with an Outlined button "Change
+   Photo" beside it. Opens the system's photo picker.
+3. **Name** and **Handle** fields (`docs/inputs.md`; the handle with its "@" prefix and the helper "How
+   people find and mention you.").
+4. **Plate:** the Eyebrow "Plate" with the chosen plate's name in Caption at the end of the row, over a
+   carousel of plates, edge to edge.
+   - **The plate in the middle is the chosen one.** Swiping always settles on a plate; tapping one at
+     the side brings it to the middle. The others are dimmed.
+   - It opens on the member's current plate.
+   - An exclusive plate appears only for the members who have it. Nobody else sees a locked one.
+
+New ways to customize the card go here as more sections, below these.
+
+**Saving:** one "Save" for the whole page, a Text button in `accent` at the end of the top bar. Nothing is
+stored, and nobody else sees a change, until then.
+
+- Disabled until something differs from the saved profile, and while the name or handle is empty.
+- While saving it reads "Saving…". Success returns to Settings with the snackbar "Profile updated"
+  (`docs/states.md` § 4).
+- A handle that's taken or not valid is an error on its field. Any other failure keeps the page open with
+  a Form Error (`docs/states.md` § 7).
+- **Leaving with unsaved changes** asks first, in a dialog: "Discard changes?" / "Your profile will stay as
+  it was." Cancel and "Discard" in `danger`. With nothing changed, it just goes back.
+
+**With the keyboard open,** the preview stays and the field being edited scrolls into view under it. When
+both don't fit (small phones, large text), the preview scrolls away with the page.
+
+**Accessibility:** the plates are a single choice, each announced by name. The preview is one element,
+described like the Discord image.
 
 ## Notifications page
 
@@ -60,7 +98,6 @@ Two groups, each row a Switch (`docs/switch.md`) with a caption saying what it c
 
 All follow `docs/modal.md`: bottom sheets for forms, centered dialogs for confirmations, neutral titles.
 
-- **Edit Profile** (sheet): the own avatar, `xl`, with a Text button "Change Photo" under it, then Name and Handle fields (`docs/inputs.md`; the handle with its "@" prefix and the helper "How people find and mention you."). Footer: Cancel and Save; Save is disabled until something changes.
 - **Change Password / Add Password** (sheet): New password and Confirm password fields. Footer: Cancel and Update. A failed update keeps the sheet open with a Form Error (`docs/states.md` § 7). Success closes the sheet with the snackbar "Password updated" (`docs/states.md` § 4).
 - **Credits** (sheet): unchanged.
 - **Sign Out** (dialog): "Are you sure you want to sign out?", Cancel and "Sign Out" in `accent`. Signing out isn't destructive.

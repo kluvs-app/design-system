@@ -165,7 +165,7 @@ Mobile uses a **platform-native pattern split** based on action weight. The floa
 
 | Modal type | Mobile pattern | Rationale |
 |---|---|---|
-| Edit forms, settings (Edit Club, Edit Profile, Add Club…) | **Bottom sheet** | Multi-field forms benefit from vertical canvas; bottom-up swipe-to-dismiss is the native gesture. |
+| Edit forms (Edit Club, Add Club, Change Password…) | **Bottom sheet** | Multi-field forms benefit from vertical canvas; bottom-up swipe-to-dismiss is the native gesture. |
 | Hard confirmations (Delete Club, Sign Out, Delete Member…) | **Centered dialog** | Brief, intentionally interruptive. Centered placement signals "you must decide this now." |
 
 #### Centered dialog (confirmations) — `ConfirmationDialog`
