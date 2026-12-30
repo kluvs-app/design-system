@@ -19,6 +19,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 - `docs/member-card.md`, `component.member-card`, `.kluvs-member-card` and `preview/components-member-card.html`: a member's profile as their plate with a label on it, portrait in the app and landscape in Discord. `preview/screens-member-card.html` shows it in place.
 - `docs/modal.md`: viewing a member's detail opens the Member Card; it was an inline row expansion.
+- `README.md` and `CLAUDE.md`: Member Card plates are a named exception to the no-background-illustration rule.
 
 ### Changed — Settings
 
