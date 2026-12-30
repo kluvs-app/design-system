@@ -18,6 +18,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 ### Added — Member Card plates
 
 - `docs/illustrations.md` § Member Card plates: rules for the full-bleed scenes behind the Member Card's label, and their own locked prompt.
+- `/plate-create` (`.claude/commands/`) and `scripts/export-plate.py`: make a new plate, review drafts inside both cards, and export the chosen one.
 - `assets/illustrations/plate-lighthouse.png`, `plate-book-tree.png`, `plate-biplane.png`, `plate-windmill.png`, `plate-paper-ship.png`, `plate-hive-library.png` and `plate-hive.png` (exclusive), with their sources: the first plates.
 
 ## [2.16.0] — 2026-12-15

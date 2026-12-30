@@ -183,8 +183,12 @@ New members get `plate-book-tree` until they choose another. An **exclusive** pl
 like any other, but only the members it was given to can choose it.
 
 Files live with the other illustrations: `assets/illustrations/plate-<name>.png`, and the drawing it
-was exported from in `source/`. The export trims the drawing to the landscape card's shape and
-matches its tones to the four inks, keeping the edges of the lines smooth.
+was exported from in `source/`. `scripts/export-plate.py <source> plate-<name>` trims the drawing to
+the landscape card's shape and matches its tones to the four inks, keeping the edges of the lines
+smooth. With `--review` it shows drafts inside both cards instead.
+
+`/plate-create <idea>` makes a new plate, from the first ideas to the commit. The steps below are for
+spot illustrations only.
 
 ## Generating an illustration
 
