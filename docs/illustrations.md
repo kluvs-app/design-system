@@ -148,6 +148,35 @@ Every empty and error screen uses an illustration from this catalog, picked by w
 or section lists, not by why it's empty. The only text-only empty state is search with no
 results (`docs/states.md`).
 
+## Member Card plates
+
+A **plate** is the full-bleed scene behind the label on a Member Card. It follows the style, inks,
+accent and "never appears" rules above, with these exceptions:
+
+- **A place, not an object.** The scene fills the image edge to edge and keeps its background;
+  nothing is transparent. There is no safe zone and no empty margin.
+- **Books build the scene.** Something in it is made of books where you wouldn't expect it: a
+  lighthouse whose tower is a stack of them. A scene that would work without books isn't a plate.
+- **The subject stands tall on the right,** about three quarters of the way across, with its top
+  and its focal detail in the upper third. The label covers the lower left.
+- **The left half is scenery worth seeing,** but never holds anything the plate needs.
+- **The accent marks the detail that tells the story,** as in every illustration. It can be any
+  object. Vary it across the set: not every plate gets a lamp or a lit window.
+- **No hidden hexagons.** The label already carries the mark.
+- **One landscape drawing, two crops.** The landscape card shows all of it; the portrait card shows
+  a full-height slice from the right edge, the same slice for every plate. Never draw a second version for the other shape. Review
+  every plate inside both cards, with a long name and with no book, before choosing it.
+- **Same on both surfaces.** The Member Card stays dark on light screens, so its plate does too.
+
+| Name | Scene | Books | Focal detail (accent) |
+|---|---|---|---|
+| `plate-lighthouse` | A lighthouse on a rock at night, its beam crossing the sky, big waves rolling in from the left | The tower is a stack of old books | The lamp |
+| `plate-book-tree` | An old tree at the edge of a wide night meadow, its leaves blowing away to the left | The leaves are small open books | The lantern in the branches, with its glow |
+
+Files live with the other illustrations: `assets/illustrations/plate-<name>.png`, and the drawing it
+was exported from in `source/`. The export trims the drawing to the landscape card's shape and
+matches its tones to the four inks, keeping the edges of the lines smooth.
+
 ## Generating an illustration
 
 Illustrations are generated **at design time** from this repo and committed as assets.
@@ -201,5 +230,33 @@ Palette:
 Square 1:1 image.
 ```
 
-The hex values in the prompt are the palette tokens above. Keep them in sync with
+### Locked plate prompt
+
+Every Member Card plate starts with this block instead. Only the scene and its focal detail change.
+
+```
+A woodcut / linocut print illustration, in the style of 19th-century book
+frontispieces. Bold carved shapes, wood grain expressed as carved parallel lines,
+lines feel hand-cut and slightly irregular. No shading gradients, no texture
+noise, no photorealism. Completely flat colors, strictly limited palette, every
+pixel is one of the listed colors exactly.
+
+Scene: <the place and its subject>. A full landscape scene under a dark sky that
+fills the whole image: the carved lines of sky and ground run off all four edges,
+with no empty margin. The main subject is tall and stands on the right, its center
+about three quarters of the way across the image, visible from top to bottom, with
+its top in the upper third. The left half is open scenery that continues the same
+scene. No people, no hands, no animals, no text, no letters, no logos, no
+hexagons, no frame or border.
+
+Palette:
+- Background: solid flat #140F0D, edge to edge
+- Main ink: #F2EDE5 (all primary shapes and carved lines)
+- Second ink: #8C8073 (depth only: shadows, inner faces, secondary grain)
+- Accent: #48A480, used ONLY on <the focal detail>, small area
+
+Landscape 4:3 image.
+```
+
+The hex values in both prompts are the palette tokens above. Keep them in sync with
 `tokens.json`.

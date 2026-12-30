@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Member Card — mock v9</title>
+<title>Member Card — mock v10</title>
 <link rel="stylesheet" href="../colors_and_type.css"/>
 <style>
   html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
@@ -114,8 +114,8 @@
 <body><div class="page">
 
 <div class="page-head">
-  <h1>Member Card · mock v9</h1>
-  <p>Its own component: a portrait card that opens over the screen you're on in the app, and a landscape image in Discord. <b>The phones are live:</b> tap any member to open their card, tap the close button or outside it to close. The lighthouse on Sherlock's card is the first real plate; the other two are still rough stand-ins drawn in code.</p>
+  <h1>Member Card · mock v10</h1>
+  <p>Its own component: a portrait card that opens over the screen you're on in the app, and a landscape image in Discord. <b>The phones are live:</b> tap any member to open their card, tap the close button or outside it to close. The lighthouse (Sherlock) and the book tree (Simone) are real plates; the board is still a rough stand-in drawn in code.</p>
 </div>
 
 <div class="row">
@@ -212,9 +212,9 @@
 const A = '../assets/showcase/avatars/avatar-', C = '../assets/showcase/book-covers/cover-';
 // focus: where the plate's subject sits across its width, kept in view when the plate is cropped to portrait
 const CARDS = {
-  simone:    {plate:'pines', focus:310, name:'Simone', handle:'@simone', photo:true, role:'owner', now:{cover:'quixote', title:'Don Quixote', author:'Miguel de Cervantes'}},
+  simone:    {plate:'booktree', name:'Simone', handle:'@simone', photo:true, role:'owner', now:{cover:'quixote', title:'Don Quixote', author:'Miguel de Cervantes'}},
   sherlock:  {plate:'lighthouse', name:'Sherlock Holmes', handle:'@sherlock-holmes', photo:true, role:'admin', now:{cover:'quixote', title:'Don Quixote', author:'Miguel de Cervantes'}},
-  nietzsche: {plate:'pines', focus:310, name:'Friedrich', handle:'@nietzsche', photo:true, now:{cover:'republic', title:'The Republic', author:'Plato'}},
+  nietzsche: {plate:'booktree', name:'Friedrich', handle:'@nietzsche', photo:true, now:{cover:'republic', title:'The Republic', author:'Plato'}},
   socrates:  {plate:'board', focus:320, name:'Socrates', handle:'@socrates', photo:true, now:null},
   jane:      {plate:'board', focus:320, name:'Jane Doe', handle:'@janedoe', initials:'JD', hue:6, now:null},
   // not in the members list: only for the long-text card
@@ -224,9 +224,8 @@ const ME = 'simone';
 const avatar = (id, cls) => CARDS[id].photo ? `<img class="${cls}" src="${A}${CARDS[id].photo === true ? id : CARDS[id].photo}.png" alt=""/>` : `<div class="kluvs-avatar kluvs-avatar--hue-${CARDS[id].hue} ${cls}">${CARDS[id].initials}</div>`;
 
 // finished plates: one landscape drawing. Discord shows all of it, the app a full-height slice (viewBox) from the right
-const ART = {
-  lighthouse: {src:'../assets/illustrations/plate-lighthouse.png', w:1170, h:850, port:'552 0 618 850', land:'0 0 1170 850'},
-};
+const plate = n => ({src:`../assets/illustrations/plate-${n}.png`, w:1170, h:850, port:'552 0 618 850', land:'0 0 1170 850'});
+const ART = {lighthouse: plate('lighthouse'), booktree: plate('book-tree')};
 
 function draw(el) {
   const c = CARDS[el.dataset.card], w = Math.min(440, 320 * el.offsetWidth / el.offsetHeight);
@@ -277,35 +276,6 @@ const fill = pts => `<polygon points="${pts}" fill="${BG}"/>`;
 const ridge = f => { let p = '-5,330'; for (let x = -5; x <= 445; x += 5) p += ` ${x},${f(x).toFixed(1)}`; return fill(p + ' 445,330'); };
 
 const PLATES = {
-  pines() {
-    seed = 77; let o = '';
-    const mx = 226, my = 42, mr = 25, moon = (x, y) => Math.hypot(x - mx, y - my) < mr + 7;
-    for (let y = 6, i = 0; y < 170; y += 6.2, i++) o += run(x => y + Math.sin(x / 60 + i) * 1.1, 1 + y / 70, SOFT, 40, 150, 12, moon);
-    o += `<circle cx="${mx}" cy="${my}" r="${mr}" fill="${INK}"/>`;
-    for (const [dy, a, b] of [[-9, -4, 17], [-2, 4, 25], [6, -1, 21], [14, 3, 16]]) o += cut(mx + a, mx + b, () => my + dy, 1.7, BG);
-    const hill = (f, step, col, w) => { o += ridge(f); for (let k = 0; k < 26; k++) o += run(x => f(x) + 3 + k * step + k * k * .06, w, col, 30, 120, 9); };
-    hill(x => 84 + Math.sin(x / 52) * 11 + Math.sin(x / 23) * 3, 5.5, SOFT, 1.8);
-    hill(x => 114 - (x / 440) * 22 + Math.sin(x / 70 + 1) * 8, 6.5, INK, 2.6);
-    const pine = (x, base, h) => {
-      const w = h * .23; let t = '';
-      const tiers = Math.round(h / 11);
-      t += fill(`${x},${base - h - 5} ${x + w + 5},${base + 2} ${x - w - 5},${base + 2}`);
-      for (let k = 0; k < tiers; k++) {
-        const y = base - h + k * h / tiers, s = w * (k + 1) / tiers, d = h / tiers;
-        t += `<polygon fill="${INK}" points="${x - 1},${y} ${x - 1},${y + d * .95} ${x - s + r(-1.5, 1.5)},${y + d * 1.25}"/>`;
-        t += `<polygon fill="${SOFT}" points="${x + 1.5},${y + 1} ${x + s * .55},${y + d * .85} ${x + s + r(-1.5, 1.5)},${y + d * 1.25} ${x + 1.5},${y + d * .8}"/>`;
-      }
-      return t + `<rect x="${x - 1.5}" y="${base}" width="3" height="${h * .07}" fill="${INK}"/>`;
-    };
-    // cabin with a lit window
-    o += '<g transform="translate(0,-22)">';
-    o += fill('296,124 296,97 320,78 346,97 346,124');
-    o += `<polygon points="293,100 319,79 349,100 345,102 319,84 297,102" fill="${INK}"/>`;
-    for (let k = 0; k < 4; k++) o += cut(300, 342, () => 105.5 + k * 5, 2.8, INK);
-    o += `<rect x="312" y="100" width="16" height="15" fill="${BG}"/><rect x="314" y="102" width="12" height="11" fill="${ACCENT}"/><rect x="319.2" y="102" width="1.6" height="11" fill="${BG}"/>`;
-    for (const [x, b, h] of [[14, 134, 74], [272, 130, 46], [366, 136, 84], [428, 140, 72], [396, 152, 104], [40, 150, 58]]) o += pine(x, b, h);
-    return o + '</g>';
-  },
   board() {
     seed = 9; let o = ''; const kx = 334, ky = 118, R = 30;
     const hex = (s) => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 3 * i + Math.PI / 6; return `${(kx + Math.cos(a) * s).toFixed(1)},${(ky + Math.sin(a) * s).toFixed(1)}`; }).join(' ');
