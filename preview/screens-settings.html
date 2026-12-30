@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Settings — mock v1</title>
+<title>Settings — mock v2</title>
 <link rel="stylesheet" href="../colors_and_type.css"/>
 <style>
   html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
@@ -136,8 +136,8 @@
 <body><div class="page">
 
 <div class="page-head">
-  <h1>Settings · mock v1</h1>
-  <p>Mobile. Settings becomes a short index: who you are, then one row or control per area, then Sign Out. Notifications and Account move to their own pages; About and Legal stay flat on the main page; profile editing, password and Credits open as bottom sheets; Sign Out and Delete Account confirm in centered dialogs (<code>docs/modal.md</code>). Rows are neutral, grouped on cards; copper is left for the one active state on each view. Web has no Settings page yet; that's a follow-up.</p>
+  <h1>Settings · mock v2</h1>
+  <p>Mobile. Settings becomes a short index: who you are, then one row or control per area, then Sign Out. Notifications and Account move to their own pages; About and Legal stay flat on the main page; Edit Profile is a page of its own (<code>screens-edit-profile.html</code>); password and Credits open as bottom sheets; Sign Out and Delete Account confirm in centered dialogs (<code>docs/modal.md</code>). Rows are neutral, grouped on cards; copper is left for the one active state on each view. Web has no Settings page yet; that's a follow-up.</p>
 </div>
 
 <h2 class="part">Pages</h2>
@@ -158,7 +158,17 @@
           <div class="item profile">
             <div class="kluvs-avatar kluvs-avatar--primary">MR</div>
             <div class="text"><span class="name">Maya Ruiz</span><span class="c">@mayareads</span></div>
-            <span class="val">Edit</span>
+            <span class="val">Edit</span><span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <span class="kluvs-eyebrow">Account</span>
+        <div class="group">
+          <div class="item">
+            <div class="text"><span class="t">maya.ruiz@hey.com</span><span class="c">Email, Google, Discord and Apple</span></div>
+            <span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span>
           </div>
         </div>
       </div>
@@ -174,16 +184,6 @@
         <span class="kluvs-eyebrow">Appearance</span>
         <div class="group">
           <div class="item appearance"><span class="t">Theme</span><div class="seg"><span>Dark</span><span class="on">System</span><span>Light</span></div></div>
-        </div>
-      </div>
-
-      <div class="sec">
-        <span class="kluvs-eyebrow">Account</span>
-        <div class="group">
-          <div class="item">
-            <div class="text"><span class="t">maya.ruiz@hey.com</span><span class="c">Email, Google, Discord and Apple</span></div>
-            <span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span>
-          </div>
         </div>
       </div>
 
@@ -217,7 +217,7 @@
   </div>
   <ul class="notes">
     <li><b>About one screen long</b> instead of three: the form, the four switches and the five link rows are gone from this page.</li>
-    <li><b>Profile row</b> (own avatar <code>lg</code>, copper without a photo, name in Title M serif, @handle) opens the Edit Profile sheet (G). The whole row is the target; "Edit" is a hint, not a button. No copper pencil on the avatar.</li>
+    <li><b>Profile row</b> (own avatar <code>lg</code>, copper without a photo, name in Title M serif, @handle) opens the Edit Profile page (<code>screens-edit-profile.html</code>). The whole row is the target; "Edit" is a hint, not a button. No copper pencil on the avatar.</li>
     <li><b>Groups:</b> Eyebrow over a Standard card; rows are Label text, 52 min height, inset hairlines. The trailing mark says where a row goes: chevron = a page, external-link = the browser, nothing = a sheet or dialog over this page (Credits).</li>
     <li><b>Notifications</b> is one row with a summary: "All on", "3 on", "Off", or "Off in phone settings" when the OS blocks them.</li>
     <li><b>Theme</b> is set in place with the Segmented control (Dark / System / Light). It's the only copper on the page besides the nav's active tab.</li>
@@ -243,7 +243,16 @@
           <div class="item profile">
             <div class="kluvs-avatar kluvs-avatar--primary">MR</div>
             <div class="text"><span class="name">Maya Ruiz</span><span class="c">@mayareads</span></div>
-            <span class="val">Edit</span>
+            <span class="val">Edit</span><span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span>
+          </div>
+        </div>
+      </div>
+      <div class="sec">
+        <span class="kluvs-eyebrow">Account</span>
+        <div class="group">
+          <div class="item">
+            <div class="text"><span class="t">maya.ruiz@gmail.com</span><span class="c">Google</span></div>
+            <span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span>
           </div>
         </div>
       </div>
@@ -257,15 +266,6 @@
         <span class="kluvs-eyebrow">Appearance</span>
         <div class="group">
           <div class="item appearance"><span class="t">Theme</span><div class="seg"><span>Dark</span><span>System</span><span class="on">Light</span></div></div>
-        </div>
-      </div>
-      <div class="sec">
-        <span class="kluvs-eyebrow">Account</span>
-        <div class="group">
-          <div class="item">
-            <div class="text"><span class="t">maya.ruiz@gmail.com</span><span class="c">Google</span></div>
-            <span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span>
-          </div>
         </div>
       </div>
       <div class="sec">
@@ -497,29 +497,6 @@
 
 <h2 class="part">Sheets and dialogs</h2>
 <div class="row">
-
-<!-- ═════════════ G · Edit Profile sheet ═════════════ -->
-<div class="col">
-  <div class="label">G · Edit Profile · sheet · edited</div>
-  <div class="phone">
-    <div class="status"><span>9:41</span><span>●●● 80%</span></div>
-    <div class="scrim"></div>
-    <div class="sheet">
-      <div class="handle"></div>
-      <div class="m-head"><span class="kluvs-eyebrow">Edit Profile</span></div>
-      <div class="m-body">
-        <div class="photo"><div class="kluvs-avatar kluvs-avatar--primary">MR</div><div class="btn btn-text">Change Photo</div></div>
-        <div class="field"><div class="box focus">Maya Ruíz</div><span class="lbl focus">Name</span></div>
-        <div class="field"><div class="box"><span class="pre">@</span>mayareads</div><span class="lbl">Handle</span><div class="help">How people find and mention you.</div></div>
-      </div>
-      <div class="m-foot"><span class="tbtn">Cancel</span><div class="btn btn-primary">Save</div></div>
-    </div>
-  </div>
-  <ul class="notes">
-    <li>The old inline form moves into a bottom sheet (edit flows are sheets on mobile). Save is copper and disabled until something changes.</li>
-    <li><b>Change Photo</b> (Text button under the avatar) opens the photo picker; a photo already set adds "Remove Photo" to that picker.</li>
-  </ul>
-</div>
 
 <!-- ═════════════ H · Change Password sheet ═════════════ -->
 <div class="col">

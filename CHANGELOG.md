@@ -20,6 +20,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 - `docs/member-card.md`, `component.member-card`, `.kluvs-member-card` and `preview/components-member-card.html`: a member's profile as their plate with a label on it, portrait in the app and landscape in Discord. `preview/screens-member-card.html` shows it in place.
 - `docs/modal.md`: viewing a member's detail opens the Member Card; it was an inline row expansion.
 
+### Changed — Settings
+
+- `docs/screens/settings.md`: Edit Profile is a full page instead of a sheet, with the member's card as a live preview over their photo, name, handle and plate; Account moves up to second. New `screen.edit-profile` tokens and `preview/screens-edit-profile.html`.
+
 ### Added — Member Card plates
 
 - `docs/illustrations.md` § Member Card plates: rules for the full-bleed scenes behind the Member Card's label, and their own locked prompt.
