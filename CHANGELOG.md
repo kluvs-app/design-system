@@ -25,6 +25,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 - `docs/screens/settings.md`: Edit Profile is a full page instead of a sheet, with the member's card as a live preview over their photo, name, handle and plate; Account moves up to second. New `screen.edit-profile` tokens and `preview/screens-edit-profile.html`.
 
+### Fixed — documentation
+
+- `README.md`: the contrast table uses the light page's real color, `#F2EDE5`; copper on it is 3.03:1.
+- `docs/modal.md` and `tokens.json`: references to token names that don't exist now point at the real ones (`radius.card`, `color.foreground-light.primary` and `.secondary`). No color or size changes.
+
 ### Added — Member Card plates
 
 - `docs/illustrations.md` § Member Card plates: rules for the full-bleed scenes behind the Member Card's label, and their own locked prompt.

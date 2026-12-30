@@ -175,11 +175,11 @@ Contrast ratios computed against WCAG 2.x relative luminance. Target: **AA (4.5:
 | Foreground | Background | Ratio | Level |
 |---|---|---|---|
 | Near-black `#1A1A1A` | White `#FFFFFF` | 17.40:1 | AAA |
-| Near-black `#1A1A1A` | Page `#FAFAFC` | 16.70:1 | AAA |
+| Near-black `#1A1A1A` | Page `#F2EDE5` | 14.94:1 | AAA |
 | Secondary `#666666` | White `#FFFFFF` | 5.74:1 | AA |
 | Admin `#006781` | White `#FFFFFF` | 6.45:1 | AA |
 | Copper `#D16D30` | White `#FFFFFF` | 3.53:1 | AA large / UI |
-| Copper `#D16D30` | Page `#FAFAFC` | 3.39:1 | AA large / UI |
+| Copper `#D16D30` | Page `#F2EDE5` | 3.03:1 | AA large / UI |
 | White `#FFFFFF` | Copper `#D16D30` | 3.53:1 | **Known exception** |
 | Danger `#B0342D` | Cream `#F2EDE5` | 5.34:1 | AA |
 | White `#FFFFFF` | Danger `#B0342D` | 6.22:1 | AA |
