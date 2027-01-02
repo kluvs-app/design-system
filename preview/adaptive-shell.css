@@ -1,0 +1,111 @@
+/* Shared by the adaptive screen mocks (screens-*-adaptive.html): the page frame, the live window,
+   and the app shell (navigation, club list, pane, top bar, tabs). Mock code, not a client stylesheet. */
+html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
+.page{box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:20px;width:1504px}
+.page-head h1{font:500 24px/30px var(--kluvs-font-serif);margin:0 0 4px}
+.page-head p{margin:0;font-size:13px;color:#666;max-width:900px;line-height:1.5}
+.label{font-size:11px;font-weight:600;color:#666;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.row{display:flex;gap:32px;align-items:flex-start}
+.controls{display:flex;align-items:center;gap:16px;font-size:13px;color:#444}
+.controls input{width:520px;accent-color:var(--kluvs-primary)}
+.controls output{font-weight:500;color:#1A1A1A;min-width:360px}
+.controls button{height:32px;padding:0 14px;border:1px solid #CFC6B8;border-radius:16px;background:#FFF;font:500 13px/1 var(--kluvs-font-sans);cursor:pointer}
+.notes{font-size:12px;line-height:1.55;color:#444;margin:0;padding-left:18px;columns:2;column-gap:40px;max-width:1440px}
+.notes li{margin-bottom:8px;break-inside:avoid}
+.notes b{color:#1A1A1A}
+
+/* ── a window: everything inside follows its width, never the platform ── */
+.win{--bg:var(--kluvs-warm-dark-base);--bar:var(--kluvs-warm-dark-bar);--nav:var(--kluvs-warm-dark-nav);--card:var(--kluvs-warm-dark-card);--div:var(--kluvs-warm-dark-card-2);
+  --fg:var(--kluvs-content-dark-primary);--fg2:var(--kluvs-content-dark-secondary);--muted:var(--kluvs-warm-fg-tertiary);--lv:var(--kluvs-warm-fg-primary);--off:var(--kluvs-warm-fg-disabled);
+  container:win/inline-size;box-sizing:border-box;position:relative;overflow:hidden;border-radius:20px;outline:1px solid #D9D2C7;background:var(--bg);color:var(--fg)}
+.win[data-surface="light"]{--bg:var(--kluvs-surface-light);--bar:var(--kluvs-surface-light-bar);--nav:var(--kluvs-surface-light-deep);--card:var(--kluvs-surface-light-raised);--div:var(--kluvs-divider-light);
+  --fg:var(--kluvs-content-light-primary);--fg2:var(--kluvs-content-light-secondary);--muted:var(--kluvs-content-light-tertiary);--lv:var(--kluvs-warm-dark-base);--off:var(--kluvs-content-light-disabled)}
+.win *{box-sizing:border-box}
+.win button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.win button:focus-visible{outline:2px solid var(--kluvs-primary);outline-offset:-2px}
+.app{height:100%;display:flex;flex-direction:column-reverse}
+.panes{flex:1;min-width:0;min-height:0;display:flex}
+.list,.detail{flex:1;min-width:0;height:100%;overflow-y:auto;scrollbar-width:none}
+.app[data-view="list"] .detail,.app[data-view="club"] .list{display:none}
+
+.ic{display:inline-block;flex-shrink:0;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ic.s16{width:16px;height:16px}
+.iconbtn{width:48px;height:48px;display:flex!important;align-items:center;justify-content:center;flex-shrink:0;border-radius:8px!important;color:var(--lv)!important}
+.win .btn{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;height:40px;padding:0 24px;border-radius:var(--kluvs-radius-btn);border:1px solid var(--div);color:var(--fg2);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+
+/* ── navigation: bar, rail, sidebar. Same three places, same order ── */
+.navi{flex-shrink:0;display:flex;height:80px;background:var(--nav);justify-content:space-around;padding-top:12px}
+.navi .brand{display:none}
+.navi .item{display:flex;flex-direction:column;align-items:center;gap:4px;height:52px;font:500 12px/16px var(--kluvs-font-sans);color:var(--muted)}
+.navi .pill{width:64px;height:32px;border-radius:9999px;display:flex;align-items:center;justify-content:center}
+.navi .on{color:var(--kluvs-primary)}
+.navi .on .pill{background:var(--kluvs-primary-subtle)}
+@container win (min-width:600px){
+  .app{flex-direction:row}
+  .navi{flex-direction:column;justify-content:flex-start;align-items:center;gap:16px;width:80px;height:auto;padding:16px 0;background:var(--bar);border-right:1px solid var(--div)}
+  .navi .brand{display:block;height:32px;margin-bottom:12px}
+  .navi .brand .lockup{display:none}
+  .navi .brand img{height:32px;display:block}
+}
+@container win (min-width:1200px){
+  .navi{width:220px;align-items:stretch;gap:4px;padding:0 12px}
+  .navi .brand{height:64px;margin:0 0 8px;padding:20px 8px 0;border-bottom:1px solid var(--div)}
+  .navi .brand .mark{display:none}
+  .navi .brand .lockup{display:block;height:24px}
+  .navi .item{flex-direction:row;gap:12px;height:44px;padding:0 12px;border-radius:8px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+  .navi .item.on{background:var(--kluvs-primary-subtle)}
+  .navi .pill,.navi .on .pill{width:24px;background:none}
+}
+
+/* ── list ── */
+.list{position:relative;display:flex;flex-direction:column}
+.list-bar{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px}
+.list-bar .kluvs-eyebrow,.top .kluvs-eyebrow{color:var(--muted)}
+.list-title{margin:0;padding:8px 16px 20px;font:500 var(--kluvs-headline-s-size)/var(--kluvs-headline-s-line) var(--kluvs-font-serif)}
+.list-add{display:none!important}
+.win .club{display:flex;align-items:center;gap:12px;width:100%;padding:16px;border-bottom:1px solid var(--div)}
+.win .club:hover{background:var(--card)}
+.club .kluvs-book-cover{width:40px;height:60px}
+.club .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.club .l1{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.club .n{font:500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.club .b{font:italic 500 var(--kluvs-title-s-size)/var(--kluvs-title-s-line) var(--kluvs-font-serif);color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.club .m{font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-fine-print-tracking);color:var(--muted)}
+.club .chev{color:var(--muted)}
+.win .fab{position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:var(--kluvs-radius-lg);background:var(--kluvs-primary);color:var(--kluvs-on-primary);display:flex;align-items:center;justify-content:center}
+@container win (min-width:600px){
+  .list-bar,.win .club{padding-left:24px;padding-right:24px}
+  .list-title{padding-left:24px}
+  .win .fab{right:24px;bottom:24px}
+}
+@container win (min-width:840px){
+  .app[data-view] .list,.app[data-view] .detail{display:block}
+  .app[data-view] .list{flex:0 0 300px;border-right:1px solid var(--div)}
+  .list-title,.list-join,.club .chev{display:none!important}
+  .list-bar{padding-right:8px;border-bottom:1px solid var(--div)}
+  .list-add{display:flex!important}
+  .win .fab{display:none}
+  .win .club{padding:14px 20px 14px 17px;border-left:3px solid transparent}
+  .win .club.on{border-left-color:var(--kluvs-primary);background:var(--kluvs-primary-subtle)}
+}
+
+/* ── the pane beside or over the list ── */
+.detail{container:pane/inline-size}
+.body{max-width:1300px;margin:0 auto}
+.top{display:flex;align-items:center;height:56px;padding:0 4px}
+.top .kluvs-eyebrow{flex:1}
+.tabs{display:flex;height:48px;border-bottom:1px solid var(--div)}
+.win .tab{flex:1;text-align:center;position:relative;font:500 13px/48px var(--kluvs-font-sans);color:var(--muted)}
+.win .tab.on{color:var(--kluvs-primary)}
+.tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--kluvs-primary)}
+.mrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--div)}
+.mrow:last-child{border-bottom:0}
+.mrow .kluvs-avatar{width:40px;height:40px;font-size:16px}
+.mrow .nm{flex:1;min-width:0;font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);white-space:nowrap}
+.mrow .nm small{display:block;font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);color:var(--muted)}
+
+/* ── action menu on the list's + ── */
+.list-bar{position:relative}
+.menu{position:absolute;right:12px;top:48px;z-index:5;min-width:160px;padding:6px 0;border:1px solid var(--div);border-radius:8px;background:var(--bar);box-shadow:var(--kluvs-shadow-pop)}
+.win .menu button{display:block;width:100%;padding:10px 16px;color:var(--fg)}
+.win .menu button:hover{background:var(--card)}

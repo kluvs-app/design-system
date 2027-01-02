@@ -1,0 +1,223 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Discussion at every width — mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<link rel="stylesheet" href="adaptive-shell.css"/>
+<style>
+  .ic.s18{width:18px;height:18px}.ic.s20{width:20px;height:20px}
+  .win .a24 .kluvs-avatar,.win .kluvs-avatar.a24{width:24px;height:24px;font-size:10px}
+  .win .a40>.kluvs-avatar{width:40px;height:40px;font-size:16px}
+  .win .text{height:40px;padding:0 12px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--fg2)}
+  .win .primary{height:40px;padding:0 24px;border-radius:var(--kluvs-radius-btn);background:var(--kluvs-primary);color:var(--kluvs-on-primary);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+  .win .primary:disabled{background:var(--div);color:var(--off);cursor:default}
+
+  /* ── header ── */
+  .mast{padding:0 20px 20px}
+  .mast h2{margin:0 0 12px;font:500 var(--kluvs-headline-s-size)/var(--kluvs-headline-s-line) var(--kluvs-font-serif)}
+  .meta{display:flex;flex-direction:column;gap:8px}
+  .meta div{display:flex;align-items:center;gap:10px;font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-m-tracking);color:var(--muted)}
+  .meta .bk{font:italic 500 var(--kluvs-title-s-size)/var(--kluvs-title-s-line) var(--kluvs-font-serif);color:var(--lv)}
+
+  /* ── attendance: a card, or a column when the pane has room ── */
+  .cols{padding:0 20px}
+  .att{padding:4px 16px;margin-bottom:20px;border-radius:var(--kluvs-radius-card);background:var(--card)}
+  .att-h,.att-list{display:none}
+  .att .r{display:flex;align-items:center;gap:12px;min-height:52px;width:100%}
+  .att .r+.r{border-top:1px solid var(--div)}
+  .att .q{flex:1;font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans)}
+  .att .ct{flex:1;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .att .ct b{font-weight:500;color:var(--lv)}
+  .att .ic{color:var(--muted)}
+  .win .kluvs-segmented{align-self:center;border-color:var(--div)}
+  .win .kluvs-segmented__option{font-size:13px;text-align:center;color:var(--fg2);border-left:1px solid var(--div)}
+  .win .kluvs-segmented__option:first-child{border-left:0}
+  .win .kluvs-segmented__option.yes{background:var(--kluvs-success-subtle);color:var(--kluvs-success)}
+  .win .kluvs-segmented__option.maybe{background:var(--div);color:var(--fg)}
+  .win .kluvs-segmented__option.no{background:var(--kluvs-danger-subtle);color:var(--kluvs-danger)}
+  .grp{color:var(--muted);padding:12px 0 0}
+  .mrow.plain{border:0;padding:7px 0}
+
+  /* ── board and notes ── */
+  .main-col .tabs{margin:0 -20px 16px}
+  .trigger{display:flex!important;align-items:center;gap:12px;width:100%;padding:12px 16px!important;border-radius:var(--kluvs-radius-card)!important;background:var(--card)!important;border:1px solid transparent!important}
+  .trigger:hover{border-color:var(--div)!important}
+  .trigger span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);color:var(--muted)}
+  .trigger.draft span{color:var(--fg)}
+  .win textarea{display:block;width:100%;resize:none;border:0;outline:0;padding:0;background:none;color:var(--fg);font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-m-tracking)}
+  .win textarea::placeholder{color:var(--muted)}
+  .inline{display:none;padding:14px 16px 12px;border:2px solid var(--kluvs-primary);border-radius:var(--kluvs-radius-card);background:var(--card)}
+  .inline .in{display:flex;gap:12px}
+  .inline textarea{min-height:72px}
+  .count{text-align:right;font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);color:var(--muted)}
+  .inline .bar{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--div)}
+  .inline .bar .lbl{flex:1;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+  .ready{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 4px;font:italic 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .win .ready .kluvs-btn-pill{justify-content:center;gap:6px;min-width:104px;border:1px solid var(--div);border-radius:16px;font:500 12px/1 var(--kluvs-font-sans);color:var(--fg2)}
+  .win .ready .kluvs-btn-pill--on{border-color:var(--kluvs-primary);color:var(--kluvs-primary)}
+  .feed{margin-top:12px;padding-bottom:28px}
+  .post{display:flex;gap:12px;padding:16px 0;border-top:1px solid var(--div)}
+  .feed>:first-child{border-top:0}
+  .post>div:last-child{flex:1;min-width:0}
+  .post .nm{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans)}
+  .post .sb{margin-bottom:6px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .post p{margin:0;white-space:pre-line;overflow-wrap:anywhere;font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-m-tracking)}
+  .win .spoiler{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:1px dashed var(--div);border-radius:var(--kluvs-radius-input);background:var(--card);font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);color:var(--lv)}
+  .spoiler .ic{color:var(--muted)}
+  .spoiler small{display:block;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .shown{padding-left:12px;border-left:2px solid var(--div)}
+  .rdy{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--div);font:italic 400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .rdy span:nth-child(2){flex:1}
+  .rdy b{font-style:normal;font-weight:500;color:var(--lv)}
+  .rdy .ic{color:var(--kluvs-success)}
+  .rdy time{font:400 var(--kluvs-fine-print-size)/1 var(--kluvs-font-sans)}
+  .priv{display:flex;align-items:center;gap:6px;margin-bottom:10px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .win .notefield{min-height:280px;padding:14px 16px;border:1px solid var(--div);border-radius:var(--kluvs-radius-input);background:var(--card);font-size:var(--kluvs-body-l-size);line-height:var(--kluvs-body-l-line)}
+
+  /* ── overlays follow the window: sheet under 600, dialog from 600 ── */
+  .scrim{position:absolute;inset:0;z-index:10;background:var(--kluvs-overlay-dark)}
+  .win[data-surface="light"] .scrim{background:var(--kluvs-overlay-light)}
+  .sheet{position:absolute;z-index:11;left:0;right:0;bottom:0;max-height:85%;overflow-y:auto;background:var(--bar);border-top:1px solid var(--div);border-radius:var(--kluvs-radius-modal) var(--kluvs-radius-modal) 0 0}
+  .sheet::before{content:"";display:block;width:32px;height:4px;margin:10px auto 0;border-radius:2px;background:var(--div)}
+  .sheet .h{display:flex;align-items:center;justify-content:space-between;padding:4px 12px 4px 24px;border-bottom:1px solid var(--div);color:var(--fg2)}
+  .sheet .b{padding:16px 24px}
+  .sheet .b textarea{min-height:160px;padding:13px 15px;border:2px solid var(--kluvs-primary);border-radius:var(--kluvs-radius-input);background:var(--card)}
+  .sheet .b .count{margin:6px 0 10px}
+  .sheet .kluvs-switch-row__text{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans)}
+  .sheet small{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .sheet .f{display:flex;justify-content:space-between;padding:16px 24px 24px 12px;border-top:1px solid var(--div)}
+  .win .kluvs-switch{border-radius:13px;background:var(--kluvs-switch-track-off)}
+  .win .kluvs-switch[aria-checked="true"]{background:var(--kluvs-switch-track-on)}
+  @container win (min-width:600px){
+    .compose-ui{display:none}
+    .inline{display:block}
+    .composing .trigger{display:none!important}
+    .roster{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:384px;border:1px solid var(--div);border-radius:var(--kluvs-radius-modal)}
+    .roster::before{display:none}
+  }
+
+  /* ── by pane width ── */
+  @container win (min-width:840px){ .top{padding-left:12px} .mast,.cols{padding-left:24px;padding-right:24px} .main-col .tabs{margin-left:-24px;margin-right:-24px} }
+  @container pane (min-width:640px){
+    .top{padding-left:20px;padding-right:20px}
+    .mast{margin:0 32px 24px;padding:0 0 24px;border-bottom:1px solid var(--div)}
+    .mast h2{font-size:var(--kluvs-headline-l-size);line-height:var(--kluvs-headline-l-line)}
+    .meta{flex-direction:row;flex-wrap:wrap;gap:8px 22px}
+    .cols{padding:0 32px}
+    .main-col .tabs{margin:0 0 20px}
+    .main-col .tab{flex:none;padding:0 28px}
+  }
+  @container pane (min-width:720px){
+    .cols{display:grid;grid-template-columns:1fr minmax(240px,.7fr);gap:32px;align-items:start}
+    .side-col{order:2;position:sticky;top:24px}
+    .att-h{display:flex;align-items:center;height:48px;margin-bottom:12px;color:var(--fg2)}
+    .att{margin-bottom:8px}
+    .att .r+.r{display:none}
+    .att-list{display:block}
+  }
+  @container pane (min-width:860px){
+    .top{padding-left:44px;padding-right:44px}
+    .mast{margin:0 56px 32px}
+    .cols{padding:0 56px;gap:56px}
+  }
+</style></head>
+<body><div class="page">
+
+<div class="page-head">
+  <h1>Discussion at every width · mock v1</h1>
+  <p>The same shell as Clubs, with a discussion open. To try a fold: open the composer in the live frame, type something, then drag the width across 600. Posting, Ready, attendance, spoilers, notes and the roster work too. Back and the club rows don't leave this screen.</p>
+</div>
+
+<div id="live-slot"></div>
+
+<div class="row">
+  <div><div class="label">A · Under 600 · phone (390) · Board</div><div class="win" style="width:390px;height:844px"></div></div>
+  <div><div class="label">A · Under 600 · phone (390) · writing a post</div><div class="win" data-compose style="width:390px;height:844px"></div></div>
+</div>
+<div><div class="label">B · 600–839 · unfolded phone (700) · the same post, unfolded</div><div class="win" data-compose style="width:700px;height:844px"></div></div>
+<div><div class="label">C · 840–1199 · tablet or small laptop (1024)</div><div class="win" style="width:1024px;height:768px"></div></div>
+<div><div class="label">D · 1200 and up · desktop (1440)</div><div class="win" style="width:1440px;height:960px"></div></div>
+
+<ul class="notes">
+  <li><b>The discussion takes the club's place.</b> From 840 the club list stays beside it with its club selected, and back returns to the club.</li>
+  <li><b>Attendance follows the pane.</b> A card above the tabs under 720; its own column from 720, so posts are never narrower than on a phone.</li>
+  <li><b>The header follows the pane too.</b> From 640 the title grows and the date, place and book share a row.</li>
+  <li><b>Composer and roster follow the window.</b> Under 600 they are bottom sheets. From 600 the composer opens in place and the roster is a dialog. This replaces the mobile / web split in the docs.</li>
+  <li><b>Folding while writing</b> keeps the text and the spoiler switch, and the composer stays open in its other form.</li>
+</ul>
+</div>
+
+<script src="adaptive-shell.js"></script>
+<script>
+const DRAFT='The ending of Day Three wrecked me. When he says he never met Lord Darlington, I had to put the book down.';
+const MAX=2000;
+const POSTS=[
+  {p:2,t:'3h',x:"Does anyone else read the car trip as Stevens finally being off the clock? He narrates like he's still on duty, even alone on a country road."},
+  {p:3,t:'5h · edited',sp:true,x:'Miss Kenton saying she imagined a life with him, and him just... agreeing it was time for her bus.'},
+  {r:1,t:'Yesterday'},
+  {p:4,t:'Yesterday',x:'Three questions I want to bring on Thursday. How much of what Stevens tells us should we trust? Is "dignity" something he believes in, or something he hides behind? And what did Miss Kenton\'s letter really say?'}];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const first=p=>p[2].split(' ')[0], name=p=>p[2].replace(' (you)','');
+const ok=s=>s.text.trim()&&s.text.length<=MAX;
+const toggle=s=>`<button class="kluvs-switch" role="switch" aria-checked="${s.flag}" data-flag aria-label="Contains spoilers"></button>`;
+const field=s=>`<textarea data-post placeholder="Share a thought about this discussion…" aria-label="Your post">${esc(s.text)}</textarea>`;
+const count=s=>`<div class="count">${s.text.length.toLocaleString()} / 2,000</div>`;
+const actions=s=>`<button class="text" data-close data-esc>Close</button><button class="primary" data-send data-submit ${ok(s)?'':'disabled'}>Post</button>`;
+const groups=s=>{
+  const g={yes:[1,2,3],maybe:[4],no:[]}; if(s.rsvp)g[s.rsvp].unshift(0);
+  return [['Going',g.yes],['Maybe',g.maybe],['Not going',g.no]].filter(x=>x[1].length);
+};
+const people=s=>groups(s).map(([l,ids])=>`<div class="kluvs-eyebrow grp">${l} · ${ids.length}</div>${ids.map(i=>PEOPLE[i]).map(p=>`<div class="mrow plain">${ava(p[0],p[1])}<div class="nm">${p[2]}<small>${p[3]}</small></div></div>`).join('')}`).join('');
+const total=s=>groups(s).reduce((n,g)=>n+g[1].length,0);
+const tally=s=>groups(s).map(([l,ids],i)=>i?`${ids.length} ${l.toLowerCase()}`:`<b>${ids.length} ${l.toLowerCase()}</b>`).join(' · ');
+const entry=(e,i)=>{const p=PEOPLE[e.p??e.r];
+  return e.r!=null?`<div class="rdy a24">${ava(p[0],p[1])}<span><b>${e.r?first(p):'You'}</b> ${e.r?'is':'are'} ready for this discussion</span>${ic('check','s16')}<time>${e.t}</time></div>`
+  :`<div class="post a40">${ava(p[0],p[1])}<div><div class="nm">${name(p)}</div><div class="sb">${p[3]} · ${e.t}</div>${e.sp&&!e.open?`<button class="spoiler" data-reveal="${i}">${ic('visibility_off','s20')}<span>Contains spoilers<small>Tap to reveal</small></span></button>`:`<p class="${e.sp?'shown':''}">${esc(e.x)}</p>`}</div></div>`;};
+
+adaptive({
+  init:win=>({view:'club',club:0,tab:'board',compose:'compose' in win.dataset,text:'compose' in win.dataset?DRAFT:'',flag:'compose' in win.dataset,rsvp:'yes',ready:false,roster:false,note:'Ask about the silver. Why does he polish it for a guest he despises?',feed:POSTS.map(x=>({...x}))}),
+  pane:s=>`<section class="detail"><div class="body">
+      <div class="top"><button class="iconbtn back" aria-label="Back">${ic('back')}</button><span class="kluvs-eyebrow">Discussion</span><button class="iconbtn" aria-label="Discussion options">${ic('more')}</button></div>
+      <div class="mast"><h2>Days One to Three</h2><div class="meta"><div>${ic('schedule','s18')}Thursday, January 14 at 7:00 PM</div><div>${ic('location','s18')}Café Lumière, upstairs</div><div>${ic('book','s18')}<span class="bk">The Remains of the Day</span></div></div></div>
+      <div class="cols">
+        <div class="side-col"><div class="att-h kluvs-eyebrow">Attendance · ${total(s)}</div>
+          <div class="att"><div class="r"><span class="q">Are you going?</span><div class="kluvs-segmented kluvs-segmented--icon">${[['yes','✓','Yes'],['maybe','?','Maybe'],['no','✕','No']].map(([k,g,l])=>`<button class="kluvs-segmented__option ${s.rsvp===k?k:''}" data-rsvp="${k}" aria-label="${l}" aria-pressed="${s.rsvp===k}">${g}</button>`).join('')}</div></div>
+            <button class="r" data-roster><span class="kluvs-avatar-stack a24">${groups(s).flatMap(g=>g[1]).slice(0,4).map(i=>ava(PEOPLE[i][0],PEOPLE[i][1])).join('')}</span><span class="ct">${tally(s)}</span>${ic('chevron_right','s20')}</button></div>
+          <div class="att-list">${people(s)}</div></div>
+        <div class="main-col ${s.compose?'composing':''}">
+          <div class="tabs">${[['board','Board'],['notes','My Notes']].map(([k,l])=>`<button class="tab ${s.tab===k?'on':''}" data-t="${k}">${l}</button>`).join('')}</div>
+          ${s.tab==='notes'?`<div class="priv">${ic('lock','s16')}Only you can see your notes.</div><textarea class="notefield" data-note aria-label="My notes">${esc(s.note)}</textarea>`:`
+          <button class="trigger ${s.text?'draft':''}" data-open><div class="kluvs-avatar kluvs-avatar--primary a24">IG</div><span>${esc(s.text)||'Share a thought about this discussion…'}</span></button>
+          ${s.compose?`<div class="inline"><div class="in"><div class="kluvs-avatar kluvs-avatar--primary a24">IG</div>${field(s)}</div>${count(s)}<div class="bar">${toggle(s)}<span class="lbl">Contains spoilers</span>${actions(s)}</div></div>`:''}
+          <div class="ready"><span>Done the reading? Let the club know.</span><button class="kluvs-btn-pill ${s.ready?'kluvs-btn-pill--on':''}" data-ready aria-pressed="${s.ready}">${s.ready?ic('check','s16')+'Ready':"I'm ready"}</button></div>
+          <div class="feed">${s.feed.map(entry).join('')}</div>`}
+        </div>
+      </div>
+    </div></section>`,
+  overlay:s=>(s.compose&&s.tab==='board'?`<div class="scrim compose-ui" data-close></div><div class="sheet compose-ui" role="dialog" aria-label="New post"><div class="h"><span class="kluvs-eyebrow">New post</span><button class="iconbtn" data-close aria-label="Close">${ic('close','s20')}</button></div><div class="b">${field(s)}${count(s)}<div class="kluvs-switch-row"><div class="kluvs-switch-row__text">Contains spoilers<small>Hidden until each reader taps to reveal</small></div>${toggle(s)}</div></div><div class="f">${actions(s)}</div></div>`:'')
+    +(s.roster?`<div class="scrim" data-unroster></div><div class="sheet roster" role="dialog" aria-label="Attendance"><div class="h"><span class="kluvs-eyebrow">Attendance · ${total(s)}</span><button class="iconbtn" data-unroster data-esc aria-label="Close">${ic('close','s20')}</button></div><div class="b">${people(s)}</div></div>`:''),
+  click(s,t){
+    const on=a=>t.closest(`[data-${a}]`);let el;
+    if(el=on('t')){s.tab=el.dataset.t;s.compose=false;}
+    else if(on('open'))s.compose=true;
+    else if(on('close'))s.compose=false;
+    else if(on('send')){if(!ok(s))return false;s.feed.unshift({p:0,t:'Just now',x:s.text.trim(),sp:s.flag,open:true});Object.assign(s,{text:'',flag:false,compose:false});}
+    else if(on('flag'))s.flag=!s.flag;
+    else if(el=on('rsvp'))s.rsvp=s.rsvp===el.dataset.rsvp?null:el.dataset.rsvp;
+    else if(on('ready')){s.ready=!s.ready;s.ready?s.feed.unshift({r:0,t:'Just now'}):s.feed=s.feed.filter(e=>e.r!==0);}
+    else if(el=on('reveal'))s.feed[el.dataset.reveal].open=true;
+    else if(on('roster'))s.roster=true;
+    else if(on('unroster'))s.roster=false;
+    else return false;
+  },
+  /* both forms of the composer hold the same draft, so a resize never loses it */
+  input(win,t){
+    const s=win.state;
+    if('note' in t.dataset){s.note=t.value;return;}
+    s.text=t.value;
+    win.querySelectorAll('[data-post]').forEach(x=>{if(x!==t)x.value=t.value;});
+    win.querySelectorAll('.count').forEach(x=>x.textContent=`${s.text.length.toLocaleString()} / 2,000`);
+    win.querySelectorAll('[data-send]').forEach(x=>x.disabled=!ok(s));
+  }
+});
+</script>
+</body></html>
