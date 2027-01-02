@@ -1,0 +1,255 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Settings at every width — mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<link rel="stylesheet" href="adaptive-shell.css"/>
+<style>
+  .ic.s18{width:18px;height:18px}.ic.s20{width:20px;height:20px}
+  .win .text,.win .save{height:40px;padding:0 12px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--fg2);white-space:nowrap}
+  .win .save,.win .text.accent{color:var(--kluvs-primary)}
+  .win .text.danger{color:var(--kluvs-danger)}
+  .win .save:disabled{color:var(--off);cursor:default}
+  .win .btn.sm{height:32px;padding:0 12px;border-radius:var(--kluvs-radius-pill);color:var(--fg)}
+
+  /* ── bars ── */
+  .list-bar{justify-content:flex-start}
+  .win .list-bar{padding-left:4px}
+  .detail .top{position:sticky;top:0;z-index:3;background:var(--bg)}
+  .detail .top .kluvs-eyebrow{padding-left:0}
+
+  /* ── settings list (docs/settings-list.md) ── */
+  .set{box-sizing:border-box;width:100%;max-width:680px;margin:0 auto;padding:8px 20px 32px}
+  .sec+.sec{margin-top:24px}
+  .sec>.kluvs-eyebrow{display:block;padding:0 4px 8px;color:var(--muted)}
+  .sec>.note{margin:8px 4px 0;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .lead{margin:0 4px 20px;font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .group{border-radius:var(--kluvs-radius-card);background:var(--card);overflow:hidden}
+  .win[data-surface="light"] .group{border:1px solid var(--div);box-shadow:var(--kluvs-shadow-card)}
+  .win .it{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 16px}
+  .it+.it::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--div)}
+  .win button.it:hover,.win .it[data-sw]:hover{background:var(--div)}
+  .win .it[data-sw]{cursor:pointer}
+  .it .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .it .t{font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-label-tracking);overflow-wrap:anywhere}
+  .it .c,.it .val{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-caption-tracking);color:var(--muted)}
+  .it .val{white-space:nowrap}
+  .it>.ic{color:var(--muted)}
+  .it .kluvs-avatar{width:40px;height:40px;font-size:16px}
+  .it .name{font:500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif)}
+  .it .mk{width:20px;height:20px;flex-shrink:0;object-fit:contain}
+  .it .ic.discord{color:var(--kluvs-discord)}.it .ic.apple{color:var(--fg)}
+  .win .seg{display:flex;height:34px;border:1px solid var(--div);border-radius:var(--kluvs-radius-pill);overflow:hidden}
+  .win .seg button{padding:0 14px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--fg2)}
+  .win .seg button+button{border-left:1px solid var(--div)}
+  .win .seg .on{background:var(--kluvs-primary);color:var(--kluvs-on-primary)}
+  .win .kluvs-switch{border-radius:14px;background:var(--kluvs-switch-track-off)}
+  .win .kluvs-switch[aria-checked="true"]{background:var(--kluvs-switch-track-on)}
+  .win .btn.out{display:flex;gap:8px;width:100%;margin-top:32px;color:var(--fg)}
+  .ver{margin-top:16px;padding-right:4px;text-align:right;font:400 var(--kluvs-mono-size)/var(--kluvs-mono-line) var(--kluvs-font-mono);color:var(--muted)}
+  .del{display:flex;justify-content:center;padding-top:32px}
+
+  /* ── Edit Profile ── */
+  .prev{position:sticky;top:56px;z-index:2;padding:8px 20px 16px;background:var(--bg);border-bottom:1px solid var(--div)}
+  .fit{max-width:380px;margin:0 auto;overflow:hidden;border-radius:var(--kluvs-radius-card)}
+  .fit .kluvs-member-card{transform-origin:0 0}
+  .form{max-width:680px;margin:0 auto;padding:20px 20px 0;display:flex;flex-direction:column;gap:20px}
+  .photo{display:flex;align-items:center;gap:16px}
+  .photo .kluvs-avatar{width:64px;height:64px;font-size:25px}
+  .photo .btn{color:var(--fg)}
+  .field{position:relative}
+  .field .box{display:flex;align-items:center;height:48px;padding:0 16px;border:1px solid var(--div);border-radius:var(--kluvs-radius-input);background:var(--card);font:400 var(--kluvs-body-m-size)/1 var(--kluvs-font-sans)}
+  .field .box:focus-within{border:2px solid var(--kluvs-primary);padding:0 15px}
+  .field .lbl{position:absolute;top:-8px;left:12px;padding:0 4px;background:linear-gradient(var(--under,var(--bg)) 50%,var(--card) 50%);font:500 12px/16px var(--kluvs-font-sans);color:var(--muted)}
+  .field:focus-within .lbl{color:var(--kluvs-primary)}
+  .field input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font:inherit}
+  .field .pre{color:var(--muted)}
+  .field .help{margin:6px 16px 0;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .plates{max-width:680px;margin:0 auto;padding:24px 0 32px}
+  .plates .h{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px 12px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans)}
+  .plates .h .kluvs-eyebrow{color:var(--muted)}
+  .car{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px calc(50% - 110px);scrollbar-width:none}
+  .win .car button{flex:0 0 220px;border-radius:var(--kluvs-radius-card);scroll-snap-align:center;opacity:.55}
+  .win .car .on{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--lv)}
+  .car img{display:block;width:100%;aspect-ratio:380/276;object-fit:cover;border-radius:var(--kluvs-radius-card)}
+
+  /* ── sheet, dialog, snackbar ── */
+  .scrim{position:absolute;inset:0;z-index:10;background:var(--kluvs-overlay-dark)}
+  .win[data-surface="light"] .scrim{background:var(--kluvs-overlay-light)}
+  .sheet,.dlg{position:absolute;z-index:11;background:var(--bar);border:1px solid var(--div);--under:var(--bar)}
+  .sheet{left:0;right:0;bottom:0;border-width:1px 0 0;border-radius:var(--kluvs-radius-modal) var(--kluvs-radius-modal) 0 0}
+  .sheet::before{content:"";display:block;width:32px;height:4px;margin:10px auto 0;border-radius:2px;background:var(--div)}
+  .dlg{left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,100% - 64px);border-radius:var(--kluvs-radius-modal)}
+  .mh{padding:16px 24px;border-bottom:1px solid var(--div);color:var(--fg2)}
+  .mb{padding:24px;display:flex;flex-direction:column;gap:20px;font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .mb .field{color:var(--fg)}
+  .mf{display:flex;justify-content:space-between;padding:8px 12px;border-top:1px solid var(--div)}
+  .snk{position:absolute;z-index:9;left:16px;right:16px;bottom:104px;display:flex;justify-content:center;pointer-events:none}
+  .win[data-surface="light"] .kluvs-snackbar{--kluvs-snackbar-page:var(--bg);color:var(--fg)}
+
+  @container win (min-width:600px){
+    .list [data-home]{display:none!important}
+    .win .list-bar{padding-left:24px}
+    .snk{bottom:24px}
+    .sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:400px;border-width:1px;border-radius:var(--kluvs-radius-modal)}
+    .sheet::before{display:none}
+  }
+  @container win (min-width:840px){
+    .app[data-view] .list{flex-basis:360px}
+    .detail .top{padding-left:20px;border-bottom:1px solid var(--div)}
+    .top .back,.list .chev{display:none!important}
+    .list .set{padding:20px 16px 32px}
+    .win .list-bar{padding-left:20px}
+    .detail .set{padding-top:24px}
+    .prev{padding-top:20px}
+    .win .it.on{background:var(--kluvs-primary-subtle);box-shadow:inset 3px 0 0 var(--kluvs-primary)}
+  }
+  /* ── by pane width ── */
+  @container pane (min-width:480px){
+    .car{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));overflow:visible;padding:4px 20px}
+    .win .car button{opacity:1}
+  }
+  @container pane (min-width:720px){
+    .ep{display:grid;grid-template-columns:minmax(0,380px) minmax(280px,1fr);gap:0 40px;max-width:960px;margin:0 auto;padding:32px 32px 48px}
+    .prev{grid-row:1/3;align-self:start;top:88px;width:100%;padding:0;border:0}
+    .form{width:100%;padding:8px 0 0}
+    .plates{width:100%;padding-bottom:0}
+    .plates .h{padding:0 0 12px}
+    .car{padding:4px}
+  }
+</style></head>
+<body><div class="page">
+
+<div class="page-head">
+  <h1>Settings at every width · mock v1</h1>
+  <p>Settings is a list with pages behind it, so from 840 the two sit side by side. Edit your name, pick a plate, then try to leave without saving; flip the theme; unlink a sign-in method.</p>
+</div>
+
+<div id="live-slot"></div>
+
+<div class="row">
+  <div><div class="label">A · Under 600 · phone (390)</div><div class="win" style="width:390px;height:900px"></div></div>
+  <div><div class="label">A2 · Edit Profile on a phone</div><div class="win" data-view="club" data-page="profile" style="width:390px;height:900px"></div></div>
+</div>
+<div class="row">
+  <div><div class="label">B · 600–839 · unfolded phone (700)</div><div class="win" style="width:700px;height:900px"></div></div>
+  <div><div class="label">B2 · Edit Profile, unfolded</div><div class="win" data-view="club" data-page="profile" style="width:700px;height:900px"></div></div>
+</div>
+<div><div class="label">C · 840–1199 · tablet or small laptop (1024)</div><div class="win" data-page="account" style="width:1024px;height:860px"></div></div>
+<div><div class="label">D · 1200 and up · desktop (1440)</div><div class="win" data-page="profile" style="width:1440px;height:860px"></div></div>
+<div><div class="label">D2 · Notifications on web (1200)</div><div class="win" data-page="push" data-web style="width:1200px;height:560px"></div></div>
+
+<ul class="notes">
+  <li><b>A gear at the bottom of the rail and sidebar</b> opens Settings from 600, where it has no back arrow. Under 600 there is no gear: Settings is reached from the Me menu, Me stays highlighted, and back goes to Me. Folding switches between the two and keeps the page and any edits. The Me menu keeps its Settings entry at every width.</li>
+  <li><b>Side by side from 840.</b> The list takes 360 instead of the usual 300, because the theme control doesn't fit in 300. Edit Profile, the first row, is open when you arrive; the open row is marked like the open club.</li>
+  <li><b>Under 840 a page covers the list,</b> with back, as the mobile spec has it. Chevrons go away when the page is already beside the list.</li>
+  <li><b>Edit Profile follows its pane.</b> Card on top, with the plates in a carousel under 480 and all in view from 480. From 720 the card gets its own column and stays put while you edit.</li>
+  <li><b>Leaving with unsaved changes asks first,</b> and that now includes picking another row or another place in the navigation (not wired up here). Resizing or folding never asks and keeps what you typed.</li>
+  <li><b>Rows stop at 640 wide,</b> centered, so a label and its control stay close together.</li>
+  <li><b>Sheets follow the window,</b> as in Discussion: Change Password is a sheet under 600 and a dialog from 600. Confirmations are always dialogs.</li>
+  <li><b>Notifications stays on web,</b> since the switches belong to the account, with the line "These go to your phone." on top. Web only.</li>
+  <li><b>Web's sidebar footer moves here:</b> theme, help, sign out and version are in this list, one click away through the gear, and Connect Discord is the Discord row in Account.</li>
+</ul>
+</div>
+
+<script src="adaptive-shell.js"></script>
+<script>
+const PLATES=[['book-tree','Book tree'],['lighthouse','Lighthouse'],['biplane','Biplane'],['windmill','Windmill'],['paper-ship','Paper ship'],['hive-library','Hive library']];
+const PUSH=[['Reminders',"A day and an hour before discussions you're going to"],['New discussions','When one is scheduled in your clubs'],['New book','When a club starts reading its next book'],['New members','When someone joins a club you run']];
+const SIGN=[['Email','ivan@example.com','Add a password to sign in with your email'],['Google','ivan@example.com','Not linked'],['Discord','@ivan','Also connects you to the Kluvs bot'],['Apple','ivan@example.com','Not linked']];
+const TITLE={profile:'Edit Profile',account:'Account',push:'Notifications'};
+const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const initials=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+const pushVal=s=>{const n=s.sw.filter(Boolean).length;return n===4?'All on':n?n+' on':'Off'};
+const dirty=s=>JSON.stringify(s.me)!==JSON.stringify(s.saved);
+const sec=(h,rows,note)=>`<div class="sec">${h?`<span class="kluvs-eyebrow" role="heading" aria-level="2">${h}</span>`:''}<div class="group">${rows}</div>${note?`<p class="note">${note}</p>`:''}</div>`;
+const ext=(t,c)=>`<button class="it"><span class="tx"><span class="t">${t}</span>${c?`<span class="c">${c}</span>`:''}</span>${ic('external_link','s16')}</button>`;
+const mark=(n,i)=>i===0?ic('email','s20'):i===1?'<img class="mk" src="../assets/brands/brand_google.svg" alt=""/>':`<span class="ic s20 ${n.toLowerCase()}" style="--i:url(../assets/brands/brand_${n.toLowerCase()}.svg)"></span>`;
+
+const PAGES={
+  profile:s=>`<div class="ep"><div class="prev"><div class="fit"><div class="kluvs-member-card kluvs-member-card--landscape">
+      <svg class="kluvs-member-card__plate" viewBox="0 0 1170 850" preserveAspectRatio="xMidYMid slice"><image width="1170" height="850"/></svg>
+      <div class="kluvs-member-card__label"><div class="kluvs-member-card__id"><div class="kluvs-member-card__photo kluvs-avatar kluvs-avatar--primary"></div><div class="kluvs-member-card__names"><div class="kluvs-member-card__name"></div><div class="kluvs-member-card__handle"></div></div></div>
+        <div class="kluvs-member-card__now"><div class="kluvs-book-cover kluvs-book-cover--sm kluvs-no-cover"></div><div><span class="kluvs-eyebrow">Now reading</span><div class="kluvs-member-card__title">Piranesi</div><div class="kluvs-member-card__author">Susanna Clarke</div></div></div>
+        <img class="kluvs-member-card__mark" src="../assets/kluvs-mark.svg" alt=""/></div></div></div></div>
+    <div class="form">
+      <div class="photo"><div class="kluvs-avatar kluvs-avatar--primary" data-ini></div><button class="btn">Change Photo</button></div>
+      <label class="field"><span class="lbl">Name</span><span class="box"><input data-f="n" value="${esc(s.me.n)}"/></span></label>
+      <label class="field"><span class="lbl">Handle</span><span class="box"><span class="pre">@</span><input data-f="h" value="${esc(s.me.h)}"/></span><div class="help">How people find and mention you.</div></label>
+    </div>
+    <div class="plates"><div class="h"><span class="kluvs-eyebrow">Plate</span><span data-pn></span></div>
+      <div class="car" role="radiogroup" aria-label="Plate">${PLATES.map(([f,n])=>`<button role="radio" aria-label="${n}" data-plate="${f}"><img src="../assets/illustrations/plate-${f}.png" alt=""/></button>`).join('')}</div></div></div>`,
+  account:s=>`<div class="set">${sec('Sign-in methods',SIGN.map(([n,on,off],i)=>{const l=s.link[i],last=s.link.filter(Boolean).length===1;
+      return `<div class="it">${mark(n,i)}<span class="tx"><span class="t">${n}</span><span class="c">${l?on:off}</span></span>${!l?`<button class="btn sm" data-link="${i}">${i?'Link':'Add'}</button>`:i&&!last?`<button class="text" data-unlink="${i}">Unlink</button>`:''}</div>`}).join(''),"Sign in with any of these. The last one can't be unlinked.")}
+    ${sec('','<button class="it" data-open="password"><span class="tx"><span class="t">Change Password</span></span></button>')}
+    <div class="del"><button class="text danger" data-open="delete">Delete Account</button></div></div>`,
+  push:s=>{const r=i=>`<div class="it" data-sw="${i}"><span class="tx"><span class="t">${PUSH[i][0]}</span><span class="c">${PUSH[i][1]}</span></span><button class="kluvs-switch" role="switch" aria-label="${PUSH[i][0]}" aria-checked="${s.sw[i]}"></button></div>`;
+    return `<div class="set">${s.web?'<p class="lead">These go to your phone.</p>':''}${sec('Discussions',r(0)+r(1))}${sec('Clubs',r(2)+r(3),"These apply to every club you're in.")}</div>`}
+};
+const dialog=(t,b,a,cls,act)=>`<div class="scrim" data-cancel></div><div class="dlg" role="dialog" aria-label="${t}"><div class="mh"><span class="kluvs-eyebrow">${t}</span></div><div class="mb">${b}</div><div class="mf"><button class="text" data-cancel data-esc>Cancel</button><button class="text ${cls}" data-do="${act}">${a}</button></div></div>`;
+const MODALS={
+  password:()=>`<div class="scrim" data-cancel></div><div class="sheet" role="dialog" aria-label="Change Password"><div class="mh"><span class="kluvs-eyebrow">Change Password</span></div><div class="mb">${['New password','Confirm password'].map(l=>`<label class="field"><span class="lbl">${l}</span><span class="box"><input type="password" autocomplete="off"/></span></label>`).join('')}</div><div class="mf"><button class="text" data-cancel data-esc>Cancel</button><button class="text accent" data-do="password">Update</button></div></div>`,
+  signout:()=>dialog('Sign Out','Are you sure you want to sign out?','Sign Out','accent','close'),
+  delete:()=>dialog('Delete Account',"This will permanently delete your account. This action is immediate and cannot be undone. If you're the sole admin of a club, ownership will automatically transfer to another member — or the club will be deleted if you're its only member.",'Delete Account','danger','close'),
+  discard:()=>dialog('Discard changes?','Your profile will stay as it was.','Discard','danger','discard'),
+  unlink:s=>{const n=SIGN[s.un][0];return dialog(`Unlink ${n}?`,`You won't be able to sign in with ${n} any more.${n==='Discord'?" The Kluvs bot won't know you either.":''}`,'Unlink','danger','unlink')}
+};
+
+const center=(car,f,how)=>{const b=car.querySelector(`[data-plate="${f}"]`);if(getComputedStyle(car).display==='flex')car.scrollTo({left:b.offsetLeft-(car.clientWidth-b.offsetWidth)/2,behavior:how})};
+/* typing and picking a plate update the page in place, so focus and scroll stay put */
+const sync=win=>{const s=win.state,q=x=>win.querySelector(x),m=s.me;if(!q('.ep'))return;
+  q('.kluvs-member-card__name').textContent=m.n;q('.kluvs-member-card__handle').textContent='@'+m.h;
+  q('.kluvs-member-card__photo').textContent=q('[data-ini]').textContent=initials(m.n);
+  q('image').setAttribute('href',`../assets/illustrations/plate-${m.p}.png`);q('[data-pn]').textContent=PLATES.find(p=>p[0]===m.p)[1];
+  win.querySelectorAll('[data-plate]').forEach(b=>{const on=b.dataset.plate===m.p;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+  q('.save').disabled=!dirty(s)||!m.n.trim()||!m.h.trim();};
+const snack=(s,t)=>{s.snack=t;clearTimeout(s.timer);s.timer=setTimeout(()=>{s.snack='';s.win.querySelector('.snk')?.remove()},4000)};
+const move=(s,to)=>{if(to.page&&to.page!==s.page)s.win.querySelector('.detail').scrollTop=0;Object.assign(s,to)};
+const leave=(s,to)=>{if(dirty(s)&&s.page==='profile'){s.next=to;s.modal='discard'}else move(s,to)};
+
+adaptive({
+  active:'Settings',panes:'list and page',
+  init:win=>{const me={n:'Ivan Garza',h:'ivan',p:'windmill'};return{win,web:'web' in win.dataset,view:win.dataset.view||'list',page:win.dataset.page||'profile',me,saved:{...me},sw:[true,true,true,true],link:[true,true,true,false],theme:'System',modal:'',snack:''}},
+  list:s=>{const row=(p,body,end)=>`<button class="it ${s.page===p?'on':''}" data-page="${p}">${body}${end}<span class="ic s18 chev" style="--i:url(../assets/icons/ic_chevron_right.svg)"></span></button>`;
+    return `<section class="list"><div class="list-bar"><button class="iconbtn" data-home aria-label="Back to Me">${ic('back')}</button><span class="kluvs-eyebrow">Settings</span></div><div class="set">
+      ${sec('',row('profile',`${ava(initials(s.saved.n),'primary')}<span class="tx"><span class="name">${esc(s.saved.n)}</span><span class="c">@${esc(s.saved.h)}</span></span>`,'<span class="val">Edit</span>'))}
+      ${sec('Account',row('account',`<span class="tx"><span class="t">ivan@example.com</span><span class="c">${SIGN.filter((_,i)=>s.link[i]).map(x=>x[0]).join(', ').replace(/, ([^,]*)$/,' and $1')}</span></span>`,''))}
+      ${sec('Notifications',row('push','<span class="tx"><span class="t">Push notifications</span></span>',`<span class="val" data-pv>${pushVal(s)}</span>`))}
+      ${sec('Appearance',`<div class="it"><span class="tx"><span class="t">Theme</span></span><div class="seg">${['Dark','System','Light'].map(t=>`<button class="${s.theme===t?'on':''}" aria-pressed="${s.theme===t}" data-theme="${t}">${t}</button>`).join('')}</div></div>`)}
+      ${sec('About',ext('Help &amp; FAQ')+'<button class="it"><span class="tx"><span class="t">Credits</span></span></button>')}
+      ${sec('Legal',ext('Privacy Policy')+ext('Terms of Use')+ext('Data Deletion','How we delete your data, and how to ask'))}
+      <button class="btn out" data-open="signout">${ic('sign_out','s18')}Sign Out</button><div class="ver">Version: 0.5.0</div></div></section>`},
+  pane:s=>`<section class="detail"><div class="top"><button class="iconbtn back" data-back aria-label="Back to Settings">${ic('back')}</button><span class="kluvs-eyebrow">${TITLE[s.page]}</span>${s.page==='profile'?'<button class="save" data-save data-submit disabled>Save</button>':''}</div>${PAGES[s.page](s)}</section>`,
+  overlay:s=>(s.snack?`<div class="snk"><div class="kluvs-snackbar" role="status"><span class="kluvs-snackbar__spine">${ic('check')}</span><span class="kluvs-snackbar__message">${s.snack}</span></div></div>`:'')+(s.modal?MODALS[s.modal](s):''),
+  after:win=>{sync(win);const s=win.state,fit=win.querySelector('.fit'),car=win.querySelector('.car');
+    if(s.modal)win.querySelector('.sheet input,[data-esc]').focus({preventScroll:true});
+    if(!fit)return;
+    new ResizeObserver(()=>{const k=Math.min(1,fit.clientWidth/380);if(!k)return;fit.firstElementChild.style.transform=`scale(${k})`;fit.style.height=276*k+'px'}).observe(fit);
+    new ResizeObserver(()=>center(car,s.me.p,'instant')).observe(car);
+    /* in the carousel, the plate that settles in the middle is the chosen one */
+    car.addEventListener('scroll',()=>{if(getComputedStyle(car).display!=='flex')return;const m=car.scrollLeft+car.clientWidth/2,d=b=>Math.abs(b.offsetLeft+b.offsetWidth/2-m),b=[...car.children].reduce((a,x)=>d(x)<d(a)?x:a);
+      if(b.dataset.plate!==s.me.p){s.me.p=b.dataset.plate;sync(win)}});
+  },
+  input(win,t){if(t.dataset.f){win.state.me[t.dataset.f]=t.value;sync(win)}},
+  click(s,t){
+    const h=k=>t.closest(`[data-${k}]`),d=(k,a=k)=>h(k).dataset[a];
+    if(h('cancel')){s.modal='';return}
+    if(h('do')){const a=d('do');s.modal='';
+      if(a==='discard'){s.me={...s.saved};move(s,s.next)}
+      if(a==='unlink')s.link[s.un]=false;
+      if(a==='password')snack(s,'Password updated');
+      return}
+    if(h('save')){if(h('save').disabled)return false;s.saved={...s.me};s.view='list';snack(s,'Profile updated');return}
+    if(h('back')){leave(s,{view:'list'});return}
+    if(h('home')){if(!dirty(s))return false;leave(s,{});return}
+    if(t.closest('button[data-page]')){const p=t.closest('button[data-page]').dataset.page;if(p===s.page){s.view='club';return}leave(s,{page:p,view:'club'});return}
+    if(t.closest('button[data-theme]')){s.theme=t.closest('button[data-theme]').dataset.theme;s.win.dataset.surface=s.theme==='Light'?'light':'dark';return}
+    if(h('plate')){const f=d('plate'),car=t.closest('.car');if(getComputedStyle(car).display==='flex')center(car,f,'smooth');else{s.me.p=f;sync(s.win)}return false}
+    if(h('sw')){const i=+d('sw');s.sw[i]=!s.sw[i];h('sw').querySelector('.kluvs-switch').setAttribute('aria-checked',s.sw[i]);s.win.querySelector('[data-pv]').textContent=pushVal(s);return false}
+    if(h('link')){s.link[+d('link')]=true;return}
+    if(h('unlink')){s.un=+d('unlink');s.modal='unlink';return}
+    if(h('open')){s.modal=d('open');return}
+    return false;
+  }
+});
+</script>
+</body></html>
