@@ -58,12 +58,13 @@ shelf,bookshelf,novel,reader,bookworm,tbr,library,discussion,group,friends,notes
 
 ## What's new
 
-Release 0.4.0:
+Release 0.5.0:
 
 ```
-• Get notified when someone posts in a discussion you're going to, and tap to jump right in. Turn it on or off in Settings.
-• Notifications that arrive while the app is open now stay in Notification Center.
-• Dates and times now follow your phone's region and clock settings.
+• Book search is rebuilt. Keep scrolling for more results, and tap any book to open it or pick it for your club.
+• Book pages are refreshed, and long author bios now tuck behind Read more.
+• Picked the wrong book? You can now change it. Readers carry over, and the old session and its discussions are removed.
+• Club admins can now start, edit, and delete sessions, just like owners.
 ```
 
 ## Assets
