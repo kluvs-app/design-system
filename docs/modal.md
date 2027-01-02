@@ -138,6 +138,19 @@ Cancel is always on the left; primary action is always on the right. The footer 
 
 ---
 
+## Sheet or dialog
+
+The window's width decides, on every platform (`docs/layout.md` § Sheets and dialogs):
+
+| | Windows under 600 | From 600 |
+|---|---|---|
+| Forms, pickers and read-only lists | Bottom sheet | Centered dialog, at the container's max width |
+| Hard confirmations | Centered dialog | Centered dialog |
+
+Wherever this doc says "bottom sheet" for a form, it means this pair. A form open while the window resizes changes shape and keeps what was typed.
+
+---
+
 ## Behavior rules
 
 | Rule | Detail |
@@ -161,7 +174,7 @@ The `BaseModal` compound component should expose: `BaseModal`, `BaseModal.Header
 
 ### Mobile (Android + iOS)
 
-Mobile uses a **platform-native pattern split** based on action weight. The floating centered modal is reserved exclusively for hard confirmations.
+In windows under 600, mobile uses a **platform-native pattern split** based on action weight, and the floating centered modal is reserved for hard confirmations. From 600, forms use the centered dialog too (§ Sheet or dialog).
 
 | Modal type | Mobile pattern | Rationale |
 |---|---|---|
@@ -212,9 +225,9 @@ The generic rule above ("forms → sheet, hard confirms → dialog") applied to 
 | Create/edit discussion | Bottom sheet | Title, location, date — multi-field. |
 | Delete discussion | Dialog | Confirm-only. |
 | Discussion note ("My Notes") | No modal: an autosaving field on the Discussion screen (`docs/inputs.md` § Autosave status) | Long, private, edited often; a screen-level field beats opening and saving a sheet each time. |
-| Write/edit a post | Bottom sheet on mobile; inline on web (`docs/posts.md` § Composer) | Short form (text + spoiler flag). On web, inline keeps the posts in view. |
+| Write/edit a post | Bottom sheet in windows under 600; inline from 600 (`docs/posts.md` § Composer) | Short form (text + spoiler flag). Inline keeps the posts in view. |
 | Delete a post | Dialog | Confirm-only. |
-| See who's attending | Bottom sheet on mobile; dialog on web (`docs/attendance.md`) | Read-only list that can get long; scrolls inside itself. |
+| See who's attending | Bottom sheet (`docs/attendance.md` § 2) | Read-only list that can get long; scrolls inside itself. |
 | Start/edit reading session | Bottom sheet | Book + due date, multi-field. |
 | End session | Dialog | Decisive, no fields. |
 | Update reading progress | Bottom sheet (Page/Percent toggle) for precise entry, paired with the inline stepper from `docs/navigation.md` §6 for quick bumps | Two different weights of the same action. |

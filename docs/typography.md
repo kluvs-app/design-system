@@ -66,7 +66,7 @@ The canonical role → family map. Clients use this; they do not look at each ot
 
 | Role | Family |
 |---|---|
-| Screen / page title (Clubs, Me, Join, Statistics heading) | Headline S (L for the profile name and stat numbers) |
+| Screen / page title (Clubs, Me, Join, Statistics heading), club and discussion names, profile name and stat numbers | Headline S; steps up in wide panes, below |
 | Hero identity of one featured thing (book detail title, auth masthead) | Headline S + `feature` |
 | Empty-state headline; featured item on Overview / Up Next | Title L + `feature` |
 | Card or list title (club in a list, active session, author section) | Title M |
@@ -82,26 +82,25 @@ The canonical role → family map. Clients use this; they do not look at each ot
 | Credits, version, trigger pill text | Fine print |
 | Share codes, ISBNs, dates in a tabular column | Mono |
 | Marketing hero (landing, Discord page) | Headline L on narrow widths, Display S (+ `feature`, allowed here only) from `sm` up |
-| Desktop club masthead | Headline L |
 | Marketing section headings and FAQ headings | Headline M (S on narrow widths) |
 | Sub-section titles under a page title (FAQ categories) | Title L |
-| Page title on web | Headline S, stepping up to Headline M at `lg`; mobile stays Headline S |
 | Secondary handle / role line under a name (sidebar, menus) | Caption |
 
-### Web differences from the table above
+### Wide panes
 
-Web may use a different existing rung than the table where listed here. No new sizes — every entry is a rung from this scale. Width-based entries use the `lg` breakpoint; other widths (tablet, foldables) reuse them or add their own entries.
+On every platform, these roles step up once their pane is wide enough (`docs/layout.md` § Inside a pane). No new sizes: every entry is a rung from this scale.
 
-**Depends on width:**
-
-| Role | Narrow | `lg` and up |
+| Role | Under 640 | From 640 |
 |---|---|---|
-| Page title | Headline S | Headline M (Clubs, Books, club name: Headline L) |
-| Book card author / year | Fine print | Caption |
+| Club, discussion and profile names, stat numbers | Headline S | Headline L |
+| Other page titles | Headline S | Headline M ("My Shelf": Headline L from 860) |
+| Active session's book title | Title L + `feature` | Headline M + `feature` |
 | Discussion card title | Title M | Title L |
-| Empty-state headline (italic) | Headline S | Headline M |
+| Empty-state headline (italic) | Title L | Headline S (Headline M from 860) |
 
-**All web widths:**
+### Web differences
+
+At any width, web may use a different existing rung than the table where listed here.
 
 | Role | Web uses | Table says |
 |---|---|---|
@@ -156,7 +155,7 @@ Rules for migrating existing UI (any platform) onto the families. The goal is th
 
 **Weight:** the family sets it. Do not add `font-semibold`/`font-bold` on top — Bold (700) is Display-only; Medium covers all emphasis elsewhere.
 
-**Responsive:** the scale is the same on every breakpoint; a layout may switch *rungs* (e.g. Title M → Title L at `lg`, Headline S → Headline M for web page titles) but never invents intermediate sizes.
+**Responsive:** the scale is the same on every breakpoint; a layout may switch *rungs* (§ Wide panes) but never invents intermediate sizes.
 
 **Not typography — leave alone:**
 - Avatar initials — sized per Avatar spec (`docs/avatars.md`: 8/10/12/35/45px).

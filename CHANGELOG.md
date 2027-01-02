@@ -15,6 +15,16 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — adapt
 
 ## [Unreleased]
 
+### Added — layout for every window width
+
+- `docs/layout.md` and the `layout` tokens: one set of rules for phones, foldables, tablets and web, chosen by the window's width and never by the platform. Two panes from 840, in windows at least 480 high. New `content-max` and pane widths in `screen.*`.
+- `docs/navigation.md` § 5: the main navigation is a bottom bar, a rail from 600 or a sidebar from 1200 (`component.rail`, `component.sidebar`), with the same three places in the same order (Me, Clubs, Books). Settings has its own item at the bottom of the rail and sidebar.
+- `docs/navigation.md` § 1 and § 6: the chrome bar isn't shown on screens with the main navigation; beside a detail, a list's FAB becomes a + in its header.
+- `docs/screens/discussion.md`, `docs/screens/settings.md`, `docs/attendance.md`, `docs/posts.md`, `docs/modal.md`, `docs/states.md` and `docs/typography.md`: layout rules that were split into "mobile" and "web at `lg`" are now by window or pane width, on every platform. Forms are sheets in windows under 600 and dialogs from 600. `screen.discussion.web-columns` is renamed `columns`.
+- `docs/screens/settings.md`: Settings covers web too, with the list and its page side by side from 840.
+- `ic_settings_outlined`, for the unselected Settings item.
+- `preview/screens-*-adaptive.html`: Clubs, Discussion, Books, Me and Settings at every width.
+
 ### Added — Member Card
 
 - `docs/member-card.md`, `component.member-card`, `.kluvs-member-card` and `preview/components-member-card.html`: a member's profile as their plate with a label on it, portrait in the app and landscape in Discord. `preview/screens-member-card.html` shows it in place.

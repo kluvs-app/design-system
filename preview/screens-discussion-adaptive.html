@@ -96,7 +96,7 @@
   }
 
   /* ── by pane width ── */
-  @container win (min-width:840px){ .top{padding-left:12px} .mast,.cols{padding-left:24px;padding-right:24px} .main-col .tabs{margin-left:-24px;margin-right:-24px} }
+  @container win (min-width:840px) and (min-height:480px){ .top{padding-left:12px} .mast,.cols{padding-left:24px;padding-right:24px} .main-col .tabs{margin-left:-24px;margin-right:-24px} }
   @container pane (min-width:640px){
     .top{padding-left:20px;padding-right:20px}
     .mast{margin:0 32px 24px;padding:0 0 24px;border-bottom:1px solid var(--div)}
@@ -136,6 +136,8 @@
 <div><div class="label">B · 600–839 · unfolded phone (700) · the same post, unfolded</div><div class="win" data-compose style="width:700px;height:844px"></div></div>
 <div><div class="label">C · 840–1199 · tablet or small laptop (1024)</div><div class="win" style="width:1024px;height:768px"></div></div>
 <div><div class="label">D · 1200 and up · desktop (1440)</div><div class="win" style="width:1440px;height:960px"></div></div>
+<div><div class="label">E · Phone on its side (850 × 390)</div><div class="win" style="width:850px;height:390px"></div></div>
+<div><div class="label">E · Phone on its side, writing a post</div><div class="win" data-compose data-show style="width:850px;height:390px"></div></div>
 
 <ul class="notes">
   <li><b>The discussion takes the club's place.</b> From 840 the club list stays beside it with its club selected, and back returns to the club.</li>
@@ -143,6 +145,7 @@
   <li><b>The header follows the pane too.</b> From 640 the title grows and the date, place and book share a row.</li>
   <li><b>Composer and roster follow the window.</b> Under 600 they are bottom sheets. From 600 the composer opens in place and the roster is a dialog. This replaces the mobile / web split in the docs.</li>
   <li><b>Folding while writing</b> keeps the text and the spoiler switch, and the composer stays open in its other form.</li>
+  <li><b>Windows under 480 high show one pane,</b> whatever their width: a phone on its side gets the whole screen for one thing.</li>
 </ul>
 </div>
 
@@ -219,5 +222,7 @@ adaptive({
     win.querySelectorAll('[data-send]').forEach(x=>x.disabled=!ok(s));
   }
 });
+/* this frame scrolls to the field, as focusing it does */
+document.querySelectorAll('[data-show]').forEach(w=>{const d=w.querySelector('.detail'),f=w.querySelector('.inline');d.scrollTop+=f.getBoundingClientRect().bottom-d.getBoundingClientRect().bottom+16;});
 </script>
 </body></html>
