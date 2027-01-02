@@ -13,7 +13,7 @@ const cover='<div class="kluvs-book-cover kluvs-no-cover"></div>';
 
 const navigation=(light,active)=>`<nav class="navi" aria-label="Main">
     <div class="brand"><img class="mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/><img class="lockup" src="../assets/kluvs-lockup-${light?'dark':'light'}.svg" alt="Kluvs"/></div>
-    ${[['club','Clubs'],['book','Books'],['profile','Me'],['settings','Settings']].map(([i,l])=>{
+    ${[['profile','Me'],['club','Clubs'],['book','Books'],['settings','Settings']].map(([i,l])=>{
       /* Settings is in the rail and sidebar only; in the bottom bar it belongs to Me */
       const on=l===active,sub=l==='Me'&&active==='Settings';
       return `<div class="item ${on||sub?'on':''} ${sub?'sub':''} ${l==='Settings'?'gear':''}"><span class="pill">${ic(on||sub?i:i+'_outlined')}${sub?ic(i+'_outlined','un'):''}</span>${l}</div>`;}).join('')}

@@ -31,12 +31,13 @@ A **static design system** for Kluvs — a dark-themed book-club mobile app. No 
 | `docs/members.md` | Member rows and Role Eyebrow identification. |
 | `docs/member-card.md` | Member Card — a member's plate and label, in the app and in Discord. |
 | `docs/modal.md` | Modal anatomy spec — three-zone layout and platform notes. |
-| `docs/navigation.md` | App shell navigation — TopBar, Tabs, and BottomNav. |
+| `docs/layout.md` | Layout by window width — breakpoints, panes, content widths, resizing and folding. |
+| `docs/navigation.md` | App shell navigation — TopBar, Tabs, and the main navigation (bottom bar, rail, sidebar). |
 | `docs/states.md` | Functional states — Loading, Error, Empty State, and Progress. |
 | `docs/switch.md` | On/off setting switch — sizes, color roles per state, row layout. |
 | `docs/settings-list.md` | Settings List — grouped rows, trailing marks and controls, tap targets, and the Settings Notice. |
 | `docs/screens/` | Screen-level composition specs (layout, per-platform and per-phase arrangement, states). Link to component docs; restate no values. Today: `discussion.md`, `join.md`, `settings.md`. |
-| `docs/attendance.md` | Attendance — card, roster sheet/dialog, web column limits. |
+| `docs/attendance.md` | Attendance — card, roster sheet/dialog, column limits. |
 | `docs/posts.md` | Board feed — Post, Spoiler cover, Ready entry, Composer, feed order. |
 | `docs/spinner-kluvs.md` | Spinner integration guide — web, Android, and iOS with snippets. |
 | `preview/` | Standalone HTML cards, one per token group. Browser-viewable; useful as visual reference. |
@@ -99,6 +100,7 @@ These are confirmed design system decisions that have not yet been applied to `k
 - **Edit Profile and Settings order (2026-12-29)** — Mobile: Edit Profile is a full page, not a sheet: the member's card stays on top as a live preview, over photo, name, handle and a plate carousel, with one Save in the top bar (`docs/screens/settings.md` § Edit Profile page). The profile row gains a chevron, and Account moves up to second, right under it. Needs the member's plate from the API. Web: no Settings page yet; follow-up.
 - **Member Card (2026-12-29)** — Mobile: tapping a row in a club's members list opens the Member Card (`docs/member-card.md`), portrait, over the list. Bot: `/profile` posts the member's own card as a landscape image. Both need the member's chosen plate, and the app a clubmate's current book, neither of which the API returns yet; the backend checks who may choose an exclusive plate. Web: not specified yet.
 - **Frontend color roles (2026-11-20)** — accent/status roles still read Tailwind statics; `bg-raised` doesn't map to the DS `bar` role in light (modal, top bar, bottom nav).
+- **Layout by window width (2027-01-02)** — Mobile and web: the layout follows the window's width on every platform (`docs/layout.md`), with breakpoints at 600, 840 and 1200, list and detail side by side from 840, and panes that adapt to their own width. Mobile: today one pane and a bottom bar at every width; needs the rail and sidebar with the Settings item (`docs/navigation.md` § 5), two panes on Clubs, Books and Settings, forms as dialogs and the composer inline from 600, and state kept through folding, rotating and resizing. iOS is iPhone-only and portrait-only. Web: today switches once, at 1024; needs the same breakpoints, the rail, the sidebar footer and top bar emptied into a new Settings page, and club actions in one overflow menu.
 
 ## Working with this system
 

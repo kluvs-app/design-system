@@ -15,7 +15,8 @@ Load these files in order — stop when you have enough context for the task:
 4a. `docs/` — per-component integration guides. Read the relevant guide when implementing that component:
   - `docs/spinner-kluvs.md` — loading state (web, Android, iOS copy-paste snippets)
   - `docs/modal.md` — dialog/modal/sheet anatomy, tokens, behavior rules, and platform notes; includes an applied sheet-vs-dialog decision table for the Clubs/Books/Me action set
-  - `docs/navigation.md` — top bar contextual modes (root vs. detail), bottom nav destination rules, FAB usage, and screen-level shortcuts that skip a modal entirely (inline edit, OS image picker, OS share sheet)
+  - `docs/layout.md` — layout by window width on every platform: breakpoints, one or two panes, content widths, resizing and folding — read before laying out any screen
+  - `docs/navigation.md` — top bar contextual modes (root vs. detail), main navigation (bottom bar, rail, sidebar) and its destination rules, FAB usage, and screen-level shortcuts that skip a modal entirely (inline edit, OS image picker, OS share sheet)
   - `docs/typography.md` — the family/rung/modifier typography model — read before implementing any text style, not just when "typography" is explicitly the task
   - `docs/colors.md` — the semantic color-role layer (`card`, `bar`, `divider`, `content`, etc.), mapped to raw dark/light tokens per platform — read before implementing any surface/text color, not just when "colors" is explicitly the task
   - `docs/states.md` — functional states: Loading, Error, Empty State (illustrations), Progress, Snackbar (Success/Danger variants), Form Error and Pull to Refresh
@@ -27,8 +28,8 @@ Load these files in order — stop when you have enough context for the task:
   - `docs/settings-list.md` — Settings' grouped rows (trailing marks, controls, tap targets) and the Settings Notice
   - `docs/icons.md` — the icon registry (every `ic_<name>` and its Material Symbols source), naming, fill rule, brand marks, and the export script — read before adding or drawing any icon
   - `docs/screens/` — screen-level composition (which parts go where, per platform and phase); read the screen's doc before building that screen. Today: `discussion.md`, `join.md`, `settings.md`
-  - `docs/attendance.md` — attendance card, roster (sheet/dialog), and the web attendance column
-  - `docs/posts.md` — Board feed parts: Post, Spoiler cover, Ready entry, Composer (sheet on mobile, inline on web)
+  - `docs/attendance.md` — attendance card, roster (sheet/dialog), and the attendance column
+  - `docs/posts.md` — Board feed parts: Post, Spoiler cover, Ready entry, Composer (sheet in narrow windows, inline from 600)
   - `docs/avatars.md` — Avatar and Avatar Stack sizes and the 12-hue palette rules
   - `docs/book-cover.md` — Book Cover sizes, the no-cover woodcut fallback, and the Corner
   - `docs/notifications.md` — push notification wording: title and body per type, fallbacks, the no-times rule, recipients, and the Android channel name

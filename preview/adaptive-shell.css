@@ -17,7 +17,7 @@ html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#
 /* ── a window: everything inside follows its width, never the platform ── */
 .win{--bg:var(--kluvs-warm-dark-base);--bar:var(--kluvs-warm-dark-bar);--nav:var(--kluvs-warm-dark-nav);--card:var(--kluvs-warm-dark-card);--div:var(--kluvs-warm-dark-card-2);
   --fg:var(--kluvs-content-dark-primary);--fg2:var(--kluvs-content-dark-secondary);--muted:var(--kluvs-warm-fg-tertiary);--lv:var(--kluvs-warm-fg-primary);--off:var(--kluvs-warm-fg-disabled);
-  container:win/inline-size;box-sizing:border-box;position:relative;overflow:hidden;border-radius:20px;outline:1px solid #D9D2C7;background:var(--bg);color:var(--fg)}
+  container:win/size;box-sizing:border-box;position:relative;overflow:hidden;border-radius:20px;outline:1px solid #D9D2C7;background:var(--bg);color:var(--fg)}
 .win[data-surface="light"]{--bg:var(--kluvs-surface-light);--bar:var(--kluvs-surface-light-bar);--nav:var(--kluvs-surface-light-deep);--card:var(--kluvs-surface-light-raised);--div:var(--kluvs-divider-light);
   --fg:var(--kluvs-content-light-primary);--fg2:var(--kluvs-content-light-secondary);--muted:var(--kluvs-content-light-tertiary);--lv:var(--kluvs-warm-dark-base);--off:var(--kluvs-content-light-disabled)}
 .win *{box-sizing:border-box}
@@ -53,6 +53,10 @@ html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#
   .navi .sub .ic{display:none}
   .navi .sub .un{display:inline-block}
 }
+@container win (min-width:600px) and (max-height:479.98px){
+  .navi{gap:4px}
+  .navi .brand{margin-bottom:4px}
+}
 @container win (min-width:1200px){
   .navi{width:220px;align-items:stretch;gap:4px;padding:0 12px 16px}
   .navi .brand{height:64px;margin:0 0 8px;padding:20px 8px 0;border-bottom:1px solid var(--div)}
@@ -84,7 +88,7 @@ html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#
   .list-title{padding-left:24px}
   .win .fab{right:24px;bottom:24px}
 }
-@container win (min-width:840px){
+@container win (min-width:840px) and (min-height:480px){
   .app[data-view] .list,.app[data-view] .detail{display:block}
   .app[data-view] .list{flex:0 0 300px;border-right:1px solid var(--div)}
   .list-title,.list-join,.club .chev{display:none!important}

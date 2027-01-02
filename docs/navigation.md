@@ -14,6 +14,8 @@ Fixed application header carrying identity and global navigation, not page-speci
 - **Content:** Brand wordmark "KLUVS" (Garamond, Bold, 20px), leading back affordance when
   drilled into a page, trailing avatar/overflow menu for global actions (edit profile,
   appearance, sign out).
+- **Not in the app itself:** screens with the main navigation (§ 5) don't show it, at any width. The
+  rail and sidebar carry the brand, and the global actions are in Settings.
 
 ### Editorial page header (`TopAppBar`)
 
@@ -54,9 +56,11 @@ is a `TopAppBar` header row:
 - **Trailing:** an overflow `ActionMenu` with Edit and Delete, only for members allowed to use
   them (club owners and admins). No overflow for everyone else.
 
-**Web at `lg` and up:** the detail screen replaces the content pane next to the list it came
-from; the list stays visible with its parent still selected, which shows where the user is. The
-same header row sits at the top of the pane, with nothing above it: no breadcrumb.
+**In windows from 840** (`docs/layout.md` § Panes), the detail screen replaces the pane next to
+the list it came from; the list stays visible with its parent still selected, which shows where the
+user is. The same header row sits at the top of the pane, with nothing above it: no breadcrumb. The
+back arrow stays when it leads to something that isn't on screen (a Discussion, back to its club)
+and goes when it would lead to the list beside it (a club).
 
 ---
 
@@ -94,28 +98,53 @@ Secondary context header (e.g. Club Name).
 
 ---
 
-## 5. Bottom Nav
+## 5. Main navigation
 
-Primary mobile-first navigation anchor.
-- **Height:** 80px (`component.bars.bottom-nav-height`).
-- **Selected State:** Copper-tinted pill (`primary-soft`) behind the icon + copper label.
-- **Idle State:** Muted grey icon and label.
+The app's top-level places. The window's width picks the form (`docs/layout.md`), on every platform:
+
+| Window | Form | Brand |
+|---|---|---|
+| Under 600 | **Bottom bar**, 80 high (`component.bars.bottom-nav-height`) | None |
+| 600 to 1199 | **Rail** on the leading edge, 80 wide (`component.rail`) | The mark, at the top |
+| 1200 and up | **Sidebar** on the leading edge, 220 wide (`component.sidebar`) | The lockup, at the top |
+
+- **Bar and rail items:** the icon in a pill, with its label under it. Selected: a copper-tinted pill (`primary-soft`), and the icon and label in `accent`.
+- **Sidebar items:** the icon and label on one row. Selected: the whole row takes the tint instead of a pill.
+- **Short windows** (under 480 high): the rail's items close up (`component.rail.item-gap-short`), so all four fit on a phone on its side.
+- **Idle:** icon and label in `contentMuted`, with the outlined icon; selected uses the filled one (`docs/icons.md` § Fill).
+- **Surface:** the bottom bar uses the `nav` color; the rail and sidebar use the `bar` role, with a hairline `divider` on their inner edge.
 
 ### Destination set
 
-Bottom nav holds only true top-level, always-reachable destinations — not every feature area. A destination earns a tab when a user would expect to jump to it directly from anywhere in the app, not just from within a flow that leads to it.
+The main navigation holds only true top-level, always-reachable places, not every feature area. A place earns a spot when a user would expect to jump to it directly from anywhere in the app, not just from within a flow that leads to it. The same three, in the same order, at every width:
 
-- **Clubs** — the club list / switcher.
-- **Books** — the personal shelf. Book detail and search are pushed destinations reached *from* this tab, not tabs themselves.
-- **Me** — profile and account.
+1. **Me:** profile and reading.
+2. **Clubs:** the club list / switcher.
+3. **Books:** the personal shelf. Book detail and search are reached *from* here; they aren't places of their own.
 
-Grow the tab count deliberately, not by default — a screen that's only ever reached through one flow (e.g. Book Search, reached from Books) stays a pushed destination, never its own tab.
+Grow the count deliberately, not by default. A screen that's only ever reached through one flow (e.g. Book Search, reached from Books) never gets its own spot.
+
+### Settings
+
+Settings is a shortcut that shows when there's room, not a fourth place. In the rail and sidebar it sits alone at the bottom, apart from the three (`ic_settings`, `ic_settings_outlined`).
+
+| | Under 600 | From 600 |
+|---|---|---|
+| Ways in | Me's overflow menu | The Settings item, and Me's overflow menu |
+| Selected in the navigation | Me | Settings |
+| Back arrow on the settings list | Yes, to Me | None |
+
+Resizing or folding while in Settings switches between the two columns and keeps the page and anything typed.
+
+Nothing else goes at the bottom: theme, help, sign out and the version are in Settings (`docs/screens/settings.md`).
 
 ---
 
 ## 6. Floating Action Button (FAB)
 
 Primary creation actions on a list-root screen (e.g. "New Club") use a FAB, not a top-bar icon. The top bar's trailing slot is reserved for a screen-level utility (search, filter) — conflating "create" with "utility" in the same slot reads ambiguous. One FAB per screen, bottom-right, `radius.lg` (16px), copper fill, white icon.
+
+**When the list sits beside its detail** (windows from 840), the FAB gives way to an `ic_add` icon button in the list's own header, so it doesn't float over the detail. On Clubs it opens an `ActionMenu`: "New club" and "Join with code".
 
 ---
 

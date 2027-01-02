@@ -13,6 +13,7 @@ An optional heading, a card holding the rows, and an optional note under the car
 | Heading | Eyebrow, `contentMuted`, inset 4 from the card's edge, 8 above the card | `component.settings-list.heading-gap` |
 | Card | Standard card (`docs/cards.md`): `card` role, card radius; on light, a `divider` border and the card shadow | |
 | Note | Caption, `contentMuted`, inset 4, 8 below the card. Explains a rule that covers the whole group ("These apply to every club you're in.") | `component.settings-list.note-gap` |
+| Width | Fills its pane up to 640, then stays centered | `screen.settings.content-max` |
 | Between groups | 24 | `component.settings-list.group-gap` |
 
 A group with a single row is fine (a heading over one card). A group without a heading is for the first group of a page (the profile row on Settings) or one that hangs off the group above it (Change Password under the sign-in methods).
@@ -53,6 +54,7 @@ Each row ends in **one** of these. The mark tells the reader where the row goes 
 
 ## States
 
+- **Open** (the list sits beside its page, `docs/screens/settings.md`): the row whose page is showing takes the `primary-subtle` fill and a 3px `accent` bar on its leading edge. Rows that open a page drop their chevron there, and keep their value.
 - **Disabled:** label and caption drop to `disabled`; a Switch shows its own disabled state and keeps its value.
 - **Pressed (mobile):** the platform's own feedback (ripple on Android, highlight on iOS), clipped to the row.
 - **Hover (web):** the row fills with `cardAlt`; the dividers next to it hide.

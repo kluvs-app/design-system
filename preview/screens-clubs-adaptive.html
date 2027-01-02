@@ -58,7 +58,7 @@
     .reading{grid-column:2}
     .prog{margin-top:24px}
   }
-  @container win (min-width:840px){ .top .back{display:none!important} .top{padding-left:32px!important} .mast{padding-left:32px} .sect{padding-left:32px;padding-right:32px} }
+  @container win (min-width:840px) and (min-height:480px){ .top .back{display:none!important} .top{padding-left:32px!important} .mast{padding-left:32px} .sect{padding-left:32px;padding-right:32px} }
   @container pane (min-width:640px){ .mast{padding-left:0} }
   @container pane (min-width:860px){
     .top{padding-left:56px!important;padding-right:44px}
@@ -86,14 +86,16 @@
 </div>
 <div><div class="label">C · 840–1199 · tablet or small laptop (1024)</div><div class="win" data-view="club" style="width:1024px;height:768px"></div></div>
 <div><div class="label">D · 1200 and up · desktop (1440)</div><div class="win" data-view="club" style="width:1440px;height:1000px"></div></div>
+<div><div class="label">E · Phone on its side (850 × 390)</div><div class="win" style="width:850px;height:390px"></div></div>
 
 <ul class="notes">
   <li><b>Window width picks the shell.</b> Bottom bar under 600, rail from 600, full sidebar from 1200. List and club sit side by side from 840.</li>
   <li><b>Pane width picks the club's layout.</b> Under 640 the club uses tabs; from 640 it shows everything on one page. So a club alone on an unfolded phone can have more room than one beside a list on a small tablet.</li>
-  <li><b>Same three places everywhere,</b> in the order Clubs, Books, Me. Web's sidebar today starts with Me and also holds theme, Discord, help and sign out; here those move to Settings.</li>
+  <li><b>Same three places everywhere,</b> in the order Me, Clubs, Books. Web's sidebar today also holds theme, Discord, help and sign out; here those move to Settings.</li>
   <li><b>Club actions are in one overflow menu</b> at every width. Web's Share and Edit club buttons move into it.</li>
   <li><b>New club:</b> the FAB when the list is alone, the + in the list's header when it sits beside a club. That + opens a menu with New club and Join with code.</li>
   <li><b>Back arrow</b> only when the list is hidden.</li>
+  <li><b>Windows under 480 high show one pane,</b> whatever their width: a phone on its side gets the whole screen for one thing.</li>
 </ul>
 </div>
 

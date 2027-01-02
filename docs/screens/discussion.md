@@ -1,15 +1,15 @@
 # Discussion screen
 
-One discussion of a club's reading session: when and where it is, who's coming, the members' Board, and the member's private notes. This doc covers **composition only**: which parts go where, on each platform and in each phase. Every part's own look lives in its component doc, linked below; values live in `tokens.json`.
+One discussion of a club's reading session: when and where it is, who's coming, the members' Board, and the member's private notes. This doc covers **composition only**: which parts go where, at each width and in each phase. Widths are the pane's own (`docs/layout.md` § Inside a pane) unless it says window. Every part's own look lives in its component doc, linked below; values live in `tokens.json`.
 
-Mocks: `preview/screens-discussion.html` (mobile), `preview/screens-discussion-web.html` (web), `preview/screens-discussion-states.html` (states).
+Mocks: `preview/screens-discussion-adaptive.html` (every width), `preview/screens-discussion.html` (mobile), `preview/screens-discussion-web.html` (web), `preview/screens-discussion-states.html` (states).
 
 ## Entry and navigation
 
-- Opened from any list of discussions (the club's overview and timeline, the active session, "Up next" on Me, the web club page and profile). It has its own address.
+- Opened from any list of discussions (the club's overview and timeline, the active session, "Up next" on Me). It has its own address.
 - The top bar follows `docs/navigation.md` § Detail screens: back arrow, an Eyebrow ("Discussion", or "Past Discussion" once it has happened), and an overflow menu with Edit and Delete for club owners and admins only. Edit opens the existing discussion sheet; Delete asks in a dialog (`docs/modal.md`).
 
-## Layout, top to bottom (mobile, and web below `lg`)
+## Layout, top to bottom (panes under 640)
 
 1. **Header:** the discussion title (Headline S), then one row each, with a leading icon (`screen.discussion.meta-icon`) in `contentMuted`:
    - date and time (`ic_schedule`; "Held on …" with `ic_check` once past)
@@ -23,12 +23,12 @@ Mocks: `preview/screens-discussion.html` (mobile), `preview/screens-discussion-w
 
 Gutters and the gaps between header, attendance and tabs are `spacing.5`; the gap between the tab strip and its content is `spacing.4`.
 
-## Web at `lg` and up
+## Wider panes and windows
 
-- The screen replaces the content pane beside the club list (`docs/navigation.md` § Detail screens).
-- **Masthead:** the same header, with the title in Headline L and the date, location and book on one row while they fit, wrapping when they don't. A divider closes the masthead.
-- **Two columns below it** (`screen.discussion.web-columns`): the tabs and their content on the left; the attendance web column on the right (`docs/attendance.md` § 3), sticky.
-- **Composer** opens inline (`docs/posts.md` § 4).
+- **Windows from 840:** the screen replaces the club's pane, beside the club list (`docs/navigation.md` § Detail screens).
+- **Panes from 640, masthead:** the same header, with the title in Headline L and the date, location and book on one row while they fit, wrapping when they don't. A divider closes the masthead.
+- **Panes from 720, two columns below it** (`screen.discussion.columns`): the tabs and their content on the left; the attendance column on the right (`docs/attendance.md` § 3), sticky. Under 720 the attendance card stays above the tabs.
+- **Windows from 600:** the composer opens in place instead of in a sheet (`docs/posts.md` § 4).
 
 ## Phases
 

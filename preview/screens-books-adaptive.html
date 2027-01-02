@@ -56,13 +56,13 @@
   .dr+.dr{border-top:1px solid var(--div)}
   .dr span:first-child{width:90px;color:var(--fg2)}
   @container pane (min-width:640px){ .hd{grid-template-columns:148px 1fr;gap:24px} }
-  @container win (min-width:840px){
+  @container win (min-width:840px) and (min-height:480px){
     .app[data-view] .shelf{display:block}
     .app[data-view] .detail{flex:0 0 420px;border-left:1px solid var(--div)}
     .top .back{display:none!important} .top .shut{display:flex!important}
     .top{padding-left:24px} .one{padding-left:24px;padding-right:24px}
   }
-  @container win (min-width:1200px){
+  @container win (min-width:1200px) and (min-height:480px){
     .app[data-view] .detail{flex-basis:480px}
     .top{padding-left:32px;padding-right:12px} .one{padding-left:32px;padding-right:32px}
   }

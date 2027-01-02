@@ -46,7 +46,7 @@ Ready entries have no overflow menu. They aren't edited or deleted directly; the
 
 ## 4. Composer
 
-Where a member writes a post. The same parts on every platform, arranged for each.
+Where a member writes a post. The same parts everywhere, arranged by the window's width (`docs/layout.md` § Sheets and dialogs).
 
 | Part | Rule |
 |---|---|
@@ -55,13 +55,15 @@ Where a member writes a post. The same parts on every platform, arranged for eac
 | Spoiler flag | A `Switch` (`docs/switch.md`) labelled "Contains spoilers"; off by default |
 | Actions | Close (Text button) and Post (Primary). Post is disabled while the field is empty or over the limit |
 
-**Mobile: bottom sheet.** Tapping the trigger opens a sheet (`docs/modal.md`) titled "New Post" ("Edit Post" when editing, with "Save" in place of "Post"). The field sits on top, then the Switch row with its supporting text ("Hidden until each reader taps to reveal"), and Close / Post in the footer.
+**Windows under 600: bottom sheet.** Tapping the trigger opens a sheet (`docs/modal.md`) titled "New Post" ("Edit Post" when editing, with "Save" in place of "Post"). The field sits on top, then the Switch row with its supporting text ("Hidden until each reader taps to reveal"), and Close / Post in the footer.
 
-**Web: inline.** Clicking the trigger opens it in place, so the posts stay in view. One block with a 2px copper focus outline holds the avatar and field; under the text, a line with the shortcut hint on the left and the counter on the right; then a bar with the Switch on the left and Close / Post on the right. Editing a post opens the same block in place of that post.
+**Windows from 600: inline.** The trigger opens it in place, so the posts stay in view. One block with a 2px copper focus outline holds the avatar and field; under the text, a line with the shortcut hint on the left (web only) and the counter on the right; then a bar with the Switch on the left and Close / Post on the right. Editing a post opens the same block in place of that post.
+
+**Resizing while it's open** switches between the two and keeps the text and the spoiler switch.
 
 **Keyboard (web):** ⌘ + Enter (Ctrl + Enter on Windows and Linux) posts, shown as a Fine print hint with key caps while the field has focus. Esc closes.
 
-**Drafts:** closing a new post never asks first; there is no discard dialog. Closing it (mobile: swipe, back, a tap on the scrim, or Close; web: Esc or Close) keeps the text and the spoiler switch as a draft, in memory only. Reopening the composer restores both. The draft is cleared when the post succeeds or when the reader leaves the Discussion screen. To drop a draft, the reader clears the text.
+**Drafts:** closing a new post never asks first; there is no discard dialog. Closing it (the sheet: swipe, back, a tap on the scrim, or Close; inline: back, Esc or Close) keeps the text and the spoiler switch as a draft, in memory only. Reopening the composer restores both. The draft is cleared when the post succeeds or when the reader leaves the Discussion screen. To drop a draft, the reader clears the text.
 
 **Closing an edit:** closing without saving just closes, with no confirmation and no draft kept; the post stays as it was.
 
