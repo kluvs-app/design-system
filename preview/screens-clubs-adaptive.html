@@ -1,0 +1,277 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Clubs at every width — mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#1A1A1A;-webkit-font-smoothing:antialiased}
+  .page{box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:20px;width:1504px}
+  .page-head h1{font:500 24px/30px var(--kluvs-font-serif);margin:0 0 4px}
+  .page-head p{margin:0;font-size:13px;color:#666;max-width:900px;line-height:1.5}
+  .label{font-size:11px;font-weight:600;color:#666;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+  .row{display:flex;gap:32px;align-items:flex-start}
+  .controls{display:flex;align-items:center;gap:16px;font-size:13px;color:#444}
+  .controls input{width:520px;accent-color:var(--kluvs-primary)}
+  .controls output{font-weight:500;color:#1A1A1A;min-width:360px}
+  .controls button{height:32px;padding:0 14px;border:1px solid #CFC6B8;border-radius:16px;background:#FFF;font:500 13px/1 var(--kluvs-font-sans);cursor:pointer}
+  .notes{font-size:12px;line-height:1.55;color:#444;margin:0;padding-left:18px;columns:2;column-gap:40px;max-width:1440px}
+  .notes li{margin-bottom:8px;break-inside:avoid}
+  .notes b{color:#1A1A1A}
+
+  /* ── a window: everything inside follows its width, never the platform ── */
+  .win{--bg:var(--kluvs-warm-dark-base);--bar:var(--kluvs-warm-dark-bar);--nav:var(--kluvs-warm-dark-nav);--card:var(--kluvs-warm-dark-card);--div:var(--kluvs-warm-dark-card-2);
+    --fg:var(--kluvs-content-dark-primary);--fg2:var(--kluvs-content-dark-secondary);--muted:var(--kluvs-warm-fg-tertiary);--lv:var(--kluvs-warm-fg-primary);--off:var(--kluvs-warm-fg-disabled);
+    container:win/inline-size;box-sizing:border-box;position:relative;overflow:hidden;border-radius:20px;outline:1px solid #D9D2C7;background:var(--bg);color:var(--fg)}
+  .win[data-surface="light"]{--bg:var(--kluvs-surface-light);--bar:var(--kluvs-surface-light-bar);--nav:var(--kluvs-surface-light-deep);--card:var(--kluvs-surface-light-raised);--div:var(--kluvs-divider-light);
+    --fg:var(--kluvs-content-light-primary);--fg2:var(--kluvs-content-light-secondary);--muted:var(--kluvs-content-light-tertiary);--lv:var(--kluvs-warm-dark-base);--off:var(--kluvs-content-light-disabled)}
+  .win *{box-sizing:border-box}
+  .win button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+  .win button:focus-visible{outline:2px solid var(--kluvs-primary);outline-offset:-2px}
+  .app{height:100%;display:flex;flex-direction:column-reverse}
+  .panes{flex:1;min-width:0;min-height:0;display:flex}
+  .list,.detail{flex:1;min-width:0;height:100%;overflow-y:auto;scrollbar-width:none}
+  .app[data-view="list"] .detail,.app[data-view="club"] .list{display:none}
+
+  .ic{display:inline-block;flex-shrink:0;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+  .ic.s16{width:16px;height:16px}
+  .iconbtn{width:48px;height:48px;display:flex!important;align-items:center;justify-content:center;flex-shrink:0;border-radius:8px!important;color:var(--lv)!important}
+  .win .btn{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;height:40px;padding:0 24px;border-radius:var(--kluvs-radius-btn);border:1px solid var(--div);color:var(--fg2);font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+
+  /* ── navigation: bar, rail, sidebar. Same three places, same order ── */
+  .navi{flex-shrink:0;display:flex;height:80px;background:var(--nav);justify-content:space-around;padding-top:12px}
+  .navi .brand{display:none}
+  .navi .item{display:flex;flex-direction:column;align-items:center;gap:4px;height:52px;font:500 12px/16px var(--kluvs-font-sans);color:var(--muted)}
+  .navi .pill{width:64px;height:32px;border-radius:9999px;display:flex;align-items:center;justify-content:center}
+  .navi .on{color:var(--kluvs-primary)}
+  .navi .on .pill{background:var(--kluvs-primary-subtle)}
+  @container win (min-width:600px){
+    .app{flex-direction:row}
+    .navi{flex-direction:column;justify-content:flex-start;align-items:center;gap:16px;width:80px;height:auto;padding:16px 0;background:var(--bar);border-right:1px solid var(--div)}
+    .navi .brand{display:block;height:32px;margin-bottom:12px}
+    .navi .brand .lockup{display:none}
+    .navi .brand img{height:32px;display:block}
+  }
+  @container win (min-width:1200px){
+    .navi{width:220px;align-items:stretch;gap:4px;padding:0 12px}
+    .navi .brand{height:64px;margin:0 0 8px;padding:20px 8px 0;border-bottom:1px solid var(--div)}
+    .navi .brand .mark{display:none}
+    .navi .brand .lockup{display:block;height:24px}
+    .navi .item{flex-direction:row;gap:12px;height:44px;padding:0 12px;border-radius:8px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans)}
+    .navi .item.on{background:var(--kluvs-primary-subtle)}
+    .navi .pill,.navi .on .pill{width:24px;background:none}
+  }
+
+  /* ── list ── */
+  .list{position:relative;display:flex;flex-direction:column}
+  .list-bar{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px}
+  .list-bar .kluvs-eyebrow,.top .kluvs-eyebrow{color:var(--muted)}
+  .list-title{margin:0;padding:8px 16px 20px;font:500 var(--kluvs-headline-s-size)/var(--kluvs-headline-s-line) var(--kluvs-font-serif)}
+  .list-add{display:none!important}
+  .win .club{display:flex;align-items:center;gap:12px;width:100%;padding:16px;border-bottom:1px solid var(--div)}
+  .win .club:hover{background:var(--card)}
+  .club .kluvs-book-cover{width:40px;height:60px}
+  .club .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .club .l1{display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .club .n{font:500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .club .b{font:italic 500 var(--kluvs-title-s-size)/var(--kluvs-title-s-line) var(--kluvs-font-serif);color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .club .m{font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-fine-print-tracking);color:var(--muted)}
+  .club .chev{color:var(--muted)}
+  .win .fab{position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:var(--kluvs-radius-lg);background:var(--kluvs-primary);color:var(--kluvs-on-primary);display:flex;align-items:center;justify-content:center}
+  @container win (min-width:600px){
+    .list-bar,.win .club{padding-left:24px;padding-right:24px}
+    .list-title{padding-left:24px}
+    .win .fab{right:24px;bottom:24px}
+  }
+  @container win (min-width:840px){
+    .app[data-view] .list,.app[data-view] .detail{display:block}
+    .app[data-view] .list{flex:0 0 300px;border-right:1px solid var(--div)}
+    .list-title,.list-join,.club .chev{display:none!important}
+    .list-bar{padding-right:8px;border-bottom:1px solid var(--div)}
+    .list-add{display:flex!important}
+    .win .fab{display:none}
+    .win .club{padding:14px 20px 14px 17px;border-left:3px solid transparent}
+    .win .club.on{border-left-color:var(--kluvs-primary);background:var(--kluvs-primary-subtle)}
+    .top .back{display:none!important}
+    .top{padding-left:24px!important}
+  }
+
+  /* ── one club: laid out by the pane's own width, not the window's ── */
+  .detail{container:pane/inline-size}
+  .body{max-width:1300px;margin:0 auto}
+  .top{display:flex;align-items:center;height:56px;padding:0 4px}
+  .top .kluvs-eyebrow{flex:1}
+  .mast{padding:0 20px 16px}
+  .mast h2{margin:0 0 10px;font:500 var(--kluvs-headline-s-size)/var(--kluvs-headline-s-line) var(--kluvs-font-serif)}
+  .meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;color:var(--fg2)}
+  .tabs{display:flex;height:48px;border-bottom:1px solid var(--div)}
+  .win .tab{flex:1;text-align:center;position:relative;font:500 13px/48px var(--kluvs-font-sans);color:var(--muted)}
+  .win .tab.on{color:var(--kluvs-primary)}
+  .tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--kluvs-primary)}
+  .sect{display:none;padding:20px}
+  .detail[data-tab="overview"] .s-over,.detail[data-tab="discussions"] .s-disc,.detail[data-tab="members"] .s-memb{display:block}
+
+  .book{display:grid;grid-template-columns:80px 1fr;gap:16px}
+  .book .kluvs-book-cover{width:80px;height:120px}
+  .book .kluvs-eyebrow{color:var(--kluvs-primary)}
+  .book h3{margin:4px 0 2px;font:italic 500 var(--kluvs-title-l-size)/var(--kluvs-title-l-line) var(--kluvs-font-serif)}
+  .book .author{font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .book .head{display:flex;justify-content:space-between;align-items:flex-start}
+  .book .head .iconbtn{margin:-14px -12px 0 0}
+  .reading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .reading .who{display:flex;align-items:center;gap:8px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .reading .kluvs-avatar{width:24px;height:24px;font-size:10px}
+  .prog{margin-top:16px}
+  .prog .t{display:flex;justify-content:space-between;margin-bottom:8px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .prog .kluvs-progress-track{background:var(--div)}
+  .next{margin-top:20px;padding:20px 0;border:solid var(--div);border-width:1px 0;display:flex;justify-content:space-between;gap:16px}
+  .next .kluvs-eyebrow{color:var(--kluvs-primary);margin-bottom:4px}
+  .next .d{font:500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif)}
+  .next .p{font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);color:var(--fg2)}
+
+  .sh{display:flex;align-items:center;justify-content:space-between;height:40px;margin-bottom:16px}
+  .sh .kluvs-eyebrow{color:var(--fg2)}
+  .ev{display:grid;grid-template-columns:54px 16px 1fr;gap:12px;padding-bottom:24px;position:relative}
+  .ev .date{text-align:right;font:400 var(--kluvs-mono-size)/var(--kluvs-mono-line) var(--kluvs-font-mono);color:var(--fg2)}
+  .ev .date small{display:block;font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);color:var(--muted)}
+  .ev .dot{width:8px;height:8px;border-radius:50%;margin:6px auto 0;border:1px solid var(--muted);background:var(--bg);position:relative;z-index:1}
+  .ev:not(:last-child)::before{content:"";position:absolute;left:73.5px;top:10px;bottom:-10px;width:1px;background:var(--div)}
+  .ev.past .dot{background:var(--off);border-color:var(--off)}
+  .ev.past .tt{color:var(--muted)}
+  .ev.up .dot{width:12px;height:12px;margin-top:4px;background:var(--kluvs-primary);border-color:var(--kluvs-primary)}
+  .ev.up .date,.ev .kluvs-eyebrow{color:var(--kluvs-primary)}
+  .ev .tt{font:italic 500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif)}
+  .ev .pl{margin-top:4px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted)}
+  .mrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--div)}
+  .mrow:last-child{border-bottom:0}
+  .mrow .kluvs-avatar{width:40px;height:40px;font-size:16px}
+  .mrow .nm{flex:1;min-width:0;font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);white-space:nowrap}
+  .mrow .nm small{display:block;font:400 var(--kluvs-fine-print-size)/var(--kluvs-fine-print-line) var(--kluvs-font-sans);color:var(--muted)}
+
+  /* pane 640 and up: no tabs, everything on one page */
+  @container pane (min-width:640px){
+    .tabs,.next{display:none}
+    .mast{margin:0 32px;padding:0 0 24px;border-bottom:1px solid var(--div)}
+    .top{padding-left:20px!important;padding-right:20px}
+    .mast h2{font-size:var(--kluvs-headline-l-size);line-height:var(--kluvs-headline-l-line)}
+    .sections{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;padding:32px}
+    .detail .sect{display:block!important;padding:0}
+    .s-over{grid-column:1/-1;padding-bottom:32px!important;border-bottom:1px solid var(--div)}
+    .book{grid-template-columns:128px 1fr;gap:0 28px;grid-template-rows:1fr auto}
+    .book .kluvs-book-cover{width:128px;height:192px;grid-row:1/3}
+    .book h3{font-size:var(--kluvs-headline-m-size);line-height:var(--kluvs-headline-m-line)}
+    .reading{grid-column:2}
+    .prog{margin-top:24px}
+  }
+  @container win (min-width:840px){ .top{padding-left:32px!important} .mast{padding-left:32px} .sect{padding-left:32px;padding-right:32px} }
+  @container pane (min-width:640px){ .mast{padding-left:0} }
+  @container pane (min-width:860px){
+    .top{padding-left:56px!important;padding-right:44px}
+    .mast{margin:0 56px}
+    .sections{padding:40px 56px 64px;gap:40px 56px;grid-template-columns:1.4fr 1fr}
+    .s-over{padding-bottom:40px!important}
+  }
+</style></head>
+<body><div class="page">
+
+<div class="page-head">
+  <h1>Clubs at every width · mock v1</h1>
+  <p>One layout for Android, iOS and web, chosen by the window's width. Every frame below is the same markup; only the width changes. Club rows, tabs, back and the live frame all work.</p>
+</div>
+
+<div>
+  <div class="label">Live · drag the width</div>
+  <div class="controls">
+    <input id="w" type="range" min="360" max="1440" value="1024" aria-label="Window width"/>
+    <output id="out"></output>
+    <button id="surface">Light / dark</button>
+  </div>
+</div>
+<div class="win" id="live" style="width:1024px;height:760px"></div>
+
+<div class="row">
+  <div><div class="label">A · Under 600 · phone (390) · list</div><div class="win" data-view="list" style="width:390px;height:844px"></div></div>
+  <div><div class="label">A · Under 600 · phone (390) · club</div><div class="win" data-view="club" style="width:390px;height:844px"></div></div>
+</div>
+<div class="row">
+  <div><div class="label">B · 600–839 · unfolded phone (700) · list</div><div class="win" data-view="list" style="width:700px;height:780px"></div></div>
+  <div><div class="label">B · 600–839 · unfolded phone (700) · club</div><div class="win" data-view="club" style="width:700px;height:780px"></div></div>
+</div>
+<div><div class="label">C · 840–1199 · tablet or small laptop (1024)</div><div class="win" data-view="club" style="width:1024px;height:768px"></div></div>
+<div><div class="label">D · 1200 and up · desktop (1440)</div><div class="win" data-view="club" style="width:1440px;height:1000px"></div></div>
+
+<ul class="notes">
+  <li><b>Window width picks the shell.</b> Bottom bar under 600, rail from 600, full sidebar from 1200. List and club sit side by side from 840.</li>
+  <li><b>Pane width picks the club's layout.</b> Under 640 the club uses tabs; from 640 it shows everything on one page. So a club alone on an unfolded phone can have more room than one beside a list on a small tablet.</li>
+  <li><b>Same three places everywhere,</b> in the order Clubs, Books, Me. Web's sidebar today starts with Me and also holds theme, Discord, help and sign out; here those move to Settings.</li>
+  <li><b>Club actions are in one overflow menu</b> at every width. Web's Share and Edit club buttons move into it.</li>
+  <li><b>New club:</b> the FAB when the list is alone, the + in the list's header when it sits beside a club.</li>
+  <li><b>Back arrow</b> only when the list is hidden.</li>
+</ul>
+</div>
+
+<script>
+const CLUBS=[
+  {n:'Book Lovers',role:'owner',b:'The Remains of the Day',a:'Kazuo Ishiguro',c:8,y:2024,next:'Jan 14'},
+  {n:'Sci-Fi Sundays',role:'admin',b:'Piranesi',a:'Susanna Clarke',c:5,y:2025,next:'Jan 24'},
+  {n:'Babel Book Bar',role:'member',b:'Babel',a:'R. F. Kuang',c:12,y:2023,next:'Jan 30'}];
+const PEOPLE=[['IG','primary','Ivan Garza (you)','@ivan'],['MR','hue-3','Maya Ruiz','@maya'],['DO','hue-6','Daniel Ortiz','@dani'],['PS','hue-9','Priya Shah','@priya'],['SK','hue-5','Sam Kim','@sam']];
+const EVENTS=[['past','Dec 17','Thu','Prologue','Café Lumière · 7:00 PM'],['up','Jan 14','Thu','Days One to Three','Café Lumière, upstairs · 7:00 PM'],['','Jan 28','Thu','Day Four to the End','Location to be decided · 7:00 PM']];
+const ic=(n,c='')=>`<span class="ic ${c}" style="--i:url(../assets/icons/ic_${n}.svg)"></span>`;
+const ava=(i,h)=>`<div class="kluvs-avatar kluvs-avatar--${h}">${i}</div>`;
+const role=r=>`<span class="kluvs-role-eyebrow kluvs-role-eyebrow--${r}">${r==='member'?'':'<span class="kluvs-role-eyebrow__dot"></span>'}${r}</span>`;
+const cover='<div class="kluvs-book-cover kluvs-no-cover"></div>';
+
+function draw(win){
+  const s=win.state, c=CLUBS[s.club], light=win.dataset.surface==='light';
+  win.innerHTML=`<div class="app" data-view="${s.view}">
+  <nav class="navi" aria-label="Main">
+    <div class="brand"><img class="mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/><img class="lockup" src="../assets/kluvs-lockup-${light?'dark':'light'}.svg" alt="Kluvs"/></div>
+    ${[['club','Clubs'],['book_outlined','Books'],['profile_outlined','Me']].map(([i,l],k)=>`<div class="item ${k?'':'on'}"><span class="pill">${ic(i)}</span>${l}</div>`).join('')}
+  </nav>
+  <div class="panes">
+    <section class="list">
+      <div class="list-bar"><span class="kluvs-eyebrow">Your clubs</span><button class="btn list-join">Join with code</button><button class="iconbtn list-add" aria-label="New club">${ic('add')}</button></div>
+      <h2 class="list-title">Clubs</h2>
+      ${CLUBS.map((k,i)=>`<button class="club ${i===s.club?'on':''}" data-club="${i}">${cover}<span class="main"><span class="l1"><span class="n">${k.n}</span>${role(k.role)}</span><span class="b">${k.b}</span><span class="m">${k.c} members · Next ${k.next}</span></span><span class="chev">${ic('chevron_right')}</span></button>`).join('')}
+      <button class="fab" aria-label="New club">${ic('add')}</button>
+    </section>
+    <section class="detail" data-tab="${s.tab}"><div class="body">
+      <div class="top"><button class="iconbtn back" aria-label="Back">${ic('back')}</button><span class="kluvs-eyebrow">Club</span><button class="iconbtn" aria-label="Club options">${ic('more')}</button></div>
+      <div class="mast"><h2>${c.n}</h2><div class="meta">${role(c.role)}<span class="kluvs-eyebrow">Founded ${c.y}</span><span class="kluvs-eyebrow">${c.c} members</span></div></div>
+      <div class="tabs">${['overview','discussions','members'].map(t=>`<button class="tab ${t===s.tab?'on':''}" data-t="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+      <div class="sections">
+        <div class="sect s-over">
+          <div class="book">${cover}
+            <div><div class="head"><div><div class="kluvs-eyebrow">Active session</div><h3>${c.b}</h3><div class="author">${c.a}</div></div><button class="iconbtn" aria-label="Session options">${ic('more')}</button></div></div>
+            <div class="reading"><div class="who"><div class="kluvs-avatar-stack">${PEOPLE.slice(0,4).map(p=>ava(p[0],p[1])).join('')}</div>4 of ${c.c} reading</div><button class="btn">Opt out</button></div>
+          </div>
+          <div class="prog"><div class="t"><span>1 of 3 discussions</span><span>45% read</span></div><div class="kluvs-progress-track"><div class="kluvs-progress-fill" style="width:45%"></div></div></div>
+          <div class="next"><div><div class="kluvs-eyebrow">Up next</div><div class="d">Days One to Three</div><div class="p">Café Lumière, upstairs</div></div><div class="p">${c.next}</div></div>
+        </div>
+        <div class="sect s-disc"><div class="sh"><span class="kluvs-eyebrow">Discussions</span><button class="btn">Add</button></div>
+          ${EVENTS.map(e=>`<div class="ev ${e[0]}"><div class="date">${e[1]}<small>${e[2]}</small></div><div><div class="dot"></div></div><div>${e[0]==='up'?'<div class="kluvs-eyebrow">Up next</div>':''}<div class="tt">${e[3]}</div><div class="pl">${e[4]}</div></div></div>`).join('')}</div>
+        <div class="sect s-memb"><div class="sh"><span class="kluvs-eyebrow">Members · ${c.c}</span><button class="btn">Invite</button></div>
+          ${PEOPLE.map((p,i)=>`<div class="mrow">${ava(p[0],p[1])}<div class="nm">${p[2]}<small>${p[3]}</small></div>${i<2?role(i?'admin':'owner'):''}</div>`).join('')}</div>
+      </div>
+    </div></section>
+  </div></div>`;
+}
+document.querySelectorAll('.win').forEach(win=>{
+  win.state={view:win.dataset.view||'club',tab:'overview',club:0};
+  win.addEventListener('click',e=>{
+    const club=e.target.closest('[data-club]'),tab=e.target.closest('[data-t]');
+    if(club)Object.assign(win.state,{club:+club.dataset.club,view:'club',tab:'overview'});
+    else if(tab)win.state.tab=tab.dataset.t;
+    else if(e.target.closest('.back'))win.state.view='list';
+    else return;
+    draw(win);
+  });
+  draw(win);
+});
+const live=document.getElementById('live'),w=document.getElementById('w'),out=document.getElementById('out');
+const size=()=>{const v=+w.value;live.style.width=v+'px';
+  const [range,nav]=v<600?['Under 600','bottom bar, one pane']:v<840?['600–839','rail, one pane']:v<1200?['840–1199','rail, list and club']:['1200 and up','sidebar, list and club'];
+  out.textContent=`${v}px · ${range} · ${nav}`;};
+w.oninput=size;size();
+document.getElementById('surface').onclick=()=>document.querySelectorAll('.win').forEach(x=>{x.dataset.surface=x.dataset.surface==='light'?'dark':'light';draw(x);});
+</script>
+</body></html>
