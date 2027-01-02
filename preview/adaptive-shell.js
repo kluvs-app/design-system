@@ -1,6 +1,6 @@
 /* Shared by the adaptive screen mocks (screens-*-adaptive.html): sample data, the app shell, and the
-   live window with its width slider. Each page calls adaptive({ init, pane, list, overlay, click, input, active, panes }):
-   list replaces the club list, active is the selected place, panes names the 840+ layout for the slider. */
+   live window with its width slider. Each page calls adaptive({ init, pane, list, overlay, after, click, input, active, panes }):
+   list replaces the club list, active is the selected place, panes names the 840+ layout for the slider, after runs on each redraw. */
 const CLUBS=[
   {n:'Book Lovers',role:'owner',b:'The Remains of the Day',a:'Kazuo Ishiguro',c:8,y:2024,next:'Jan 14'},
   {n:'Sci-Fi Sundays',role:'admin',b:'Piranesi',a:'Susanna Clarke',c:5,y:2025,next:'Jan 24'},
@@ -13,7 +13,10 @@ const cover='<div class="kluvs-book-cover kluvs-no-cover"></div>';
 
 const navigation=(light,active)=>`<nav class="navi" aria-label="Main">
     <div class="brand"><img class="mark" src="../assets/kluvs-mark.svg" alt="Kluvs"/><img class="lockup" src="../assets/kluvs-lockup-${light?'dark':'light'}.svg" alt="Kluvs"/></div>
-    ${[['club','Clubs'],['book','Books'],['profile','Me']].map(([i,l])=>`<div class="item ${l===active?'on':''}"><span class="pill">${ic(l===active?i:i+'_outlined')}</span>${l}</div>`).join('')}
+    ${[['club','Clubs'],['book','Books'],['profile','Me'],['settings','Settings']].map(([i,l])=>{
+      /* Settings is in the rail and sidebar only; in the bottom bar it belongs to Me */
+      const on=l===active,sub=l==='Me'&&active==='Settings';
+      return `<div class="item ${on||sub?'on':''} ${sub?'sub':''} ${l==='Settings'?'gear':''}"><span class="pill">${ic(on||sub?i:i+'_outlined')}${sub?ic(i+'_outlined','un'):''}</span>${l}</div>`;}).join('')}
   </nav>`;
 const clubList=s=>`<section class="list">
       <div class="list-bar"><span class="kluvs-eyebrow">Your clubs</span><button class="btn list-join">Join with code</button><button class="iconbtn list-add" aria-label="Add a club" aria-expanded="${!!s.menu}">${ic('add')}</button>
@@ -23,14 +26,15 @@ const clubList=s=>`<section class="list">
       <button class="fab" aria-label="New club">${ic('add')}</button>
     </section>`;
 
-function adaptive({init,pane,list=clubList,overlay=()=>'',click,input=()=>{},active='Clubs',panes='list and detail'}){
+function adaptive({init,pane,list=clubList,overlay=()=>'',after=()=>{},click,input=()=>{},active='Clubs',panes='list and detail'}){
   document.getElementById('live-slot').innerHTML=`<div class="label">Live · drag the width</div>
   <div class="controls" style="margin-bottom:20px"><input id="w" type="range" min="360" max="1440" value="1024" aria-label="Window width"/><output id="out"></output><button id="surface">Light / dark</button></div>
   <div class="win" id="live" style="height:760px"></div>`;
   const draw=win=>{
-    const s=win.state,keep=['.detail','.shelf'].map(q=>[q,win.querySelector(q)?.scrollTop||0]);
+    const s=win.state,keep=['.list','.detail','.shelf'].map(q=>[q,win.querySelector(q)?.scrollTop||0]);
     win.innerHTML=`<div class="app" data-view="${s.view}">${navigation(win.dataset.surface==='light',active)}<div class="panes">${list(s)}${pane(s,CLUBS[s.club])}</div></div>${overlay(s,CLUBS[s.club])}`;
     keep.forEach(([q,y])=>{const e=win.querySelector(q);if(e)e.scrollTop=y;});
+    after(win);
   };
   const wins=document.querySelectorAll('.win');
   wins.forEach(win=>{

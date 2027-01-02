@@ -44,6 +44,8 @@ Columns: the Kluvs name; the Material Symbols name it is exported from; its fill
 | `ic_like_outlined` | `favorite` | outlined | | Book not liked |
 | `ic_shelf` | `bookmark` | filled | | Book on a shelf, "Your shelf" |
 | `ic_shelf_outlined` | `bookmark` | outlined | | Book not on a shelf |
+| `ic_settings` | `settings` | filled | | Settings (selected in the rail and sidebar) |
+| `ic_settings_outlined` | `settings` | outlined | | Settings in the rail and sidebar (unselected) |
 
 ### Actions
 
@@ -58,7 +60,6 @@ Columns: the Kluvs name; the Material Symbols name it is exported from; its fill
 | `ic_link` | `link` | filled | | Copy or follow a link |
 | `ic_camera` | `photo_camera` | filled | | Change avatar |
 | `ic_sign_out` | `logout` | filled | | Sign out |
-| `ic_settings` | `settings` | filled | | Settings |
 
 ### Navigation
 
