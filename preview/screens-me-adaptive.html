@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Me at every width — mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<link rel="stylesheet" href="adaptive-shell.css"/>
+<style>
+  .one{max-width:1200px;margin:0 auto;padding:0 16px 32px}
+  .top{padding-left:16px}
+  .id{display:flex;align-items:center;gap:16px;padding-bottom:20px}
+  .id .kluvs-avatar{width:64px;height:64px;font-size:25px}
+  .id h2{margin:0;font:500 var(--kluvs-headline-s-size)/var(--kluvs-headline-s-line) var(--kluvs-font-serif)}
+  .id div div{font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0;border-top:1px solid var(--div)}
+  .stats>div+div{padding-left:16px;border-left:1px solid var(--div)}
+  .stats b{display:block;margin-bottom:6px;font:500 var(--kluvs-headline-s-size)/var(--kluvs-headline-s-line) var(--kluvs-font-serif)}
+  .stats .kluvs-eyebrow{color:var(--fg2)}
+  .win .up{display:grid;grid-template-columns:1fr auto;gap:6px 16px;width:100%;padding:24px 0;border:solid var(--div);border-width:1px 0}
+  .up .kluvs-eyebrow,.up .d{color:var(--kluvs-primary)}
+  .up .d{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans)}
+  .up .t{grid-column:1/-1;font:italic 500 var(--kluvs-title-l-size)/var(--kluvs-title-l-line) var(--kluvs-font-serif)}
+  .up .w{grid-column:1/-1;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .sh{display:flex;justify-content:space-between;align-items:baseline;padding:24px 0 20px;color:var(--muted)}
+  .sh span:last-child:not(:first-child){font:italic 500 var(--kluvs-title-s-size)/var(--kluvs-title-s-line) var(--kluvs-font-serif)}
+  .rd{display:flex;gap:16px;margin-bottom:28px}
+  .rd .kluvs-book-cover{width:56px;height:84px}
+  .rd>div:last-child{flex:1;min-width:0}
+  .rd .l{display:flex;justify-content:space-between;gap:12px}
+  .rd .l .kluvs-eyebrow{color:var(--fg2);padding-top:6px;text-align:right}
+  .rd .t{font:italic 500 var(--kluvs-title-l-size)/var(--kluvs-title-l-line) var(--kluvs-font-serif)}
+  .rd .a{font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .rd .p{display:flex;justify-content:space-between;align-items:center;margin:10px 0 8px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .rd .kluvs-progress-track{background:var(--div)}
+  .side{display:none}
+  .win .cc{display:block;width:100%;margin-bottom:12px;padding:16px;border-radius:var(--kluvs-radius-card);background:var(--card)}
+  .cc .l{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .cc .n{font:500 var(--kluvs-title-m-size)/var(--kluvs-title-m-line) var(--kluvs-font-serif)}
+  .cc .w{display:flex;align-items:center;gap:8px;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .cc .kluvs-avatar{width:24px;height:24px;font-size:10px}
+  @container pane (min-width:640px){
+    .top{padding-left:32px;padding-right:20px}
+    .one{padding:0 32px 48px}
+    .id{gap:24px;padding:8px 0 28px}
+    .id .kluvs-avatar{width:88px;height:88px;font-size:35px}
+    .id h2{font-size:var(--kluvs-headline-l-size);line-height:var(--kluvs-headline-l-line)}
+    .stats{padding:24px 0 28px}
+    .stats>div+div{padding-left:28px}
+    .stats b{font-size:var(--kluvs-headline-l-size);line-height:var(--kluvs-headline-l-line)}
+    .win .up{grid-template-columns:140px 1fr;padding:32px 0}
+    .up .d{grid-row:2;grid-column:1}
+    .up .t{grid-row:1/3;grid-column:2;font-size:var(--kluvs-headline-m-size);line-height:var(--kluvs-headline-m-line)}
+    .up .w{grid-column:2}
+    .sh{padding-top:32px}
+  }
+  @container pane (min-width:720px){
+    .two{display:grid;grid-template-columns:1.55fr 1fr;gap:40px}
+    .side{display:block}
+  }
+  @container pane (min-width:860px){
+    .top{padding-left:56px;padding-right:44px;max-width:1200px;margin:0 auto}
+    .one{padding:0 56px 64px}
+    .two{gap:56px}
+  }
+</style></head>
+<body><div class="page">
+
+<div class="page-head">
+  <h1>Me at every width · mock v1</h1>
+  <p>The same shell with a single pane: Me has nothing to list beside it, so it just uses the room it gets. The colored covers are stand-ins for real ones.</p>
+</div>
+
+<div id="live-slot"></div>
+
+<div class="row">
+  <div><div class="label">A · Under 600 · phone (390)</div><div class="win" style="width:390px;height:900px"></div></div>
+  <div><div class="label">B · 600–839 · unfolded phone (700)</div><div class="win" style="width:700px;height:900px"></div></div>
+</div>
+<div><div class="label">C · 840–1199 · tablet or small laptop (1024)</div><div class="win" style="width:1024px;height:900px"></div></div>
+<div><div class="label">D · 1200 and up · desktop (1440)</div><div class="win" style="width:1440px;height:1000px"></div></div>
+
+<ul class="notes">
+  <li><b>One pane at every width.</b> The content stops growing at 1200 and stays centered.</li>
+  <li><b>Your Clubs appears from a pane width of 720,</b> beside On Your Shelf, as on web today. Below that it's left out, since Clubs is one tap away.</li>
+  <li><b>The header grows from 640:</b> larger photo, name and numbers, and Up Next puts its date in a column of its own.</li>
+  <li><b>One overflow menu</b> with Reading Log and Settings, as on mobile. Web's Edit Profile and Delete Account move into Settings.</li>
+</ul>
+</div>
+
+<script src="adaptive-shell.js"></script>
+<script>
+const READING=[['The Remains of the Day','Kazuo Ishiguro','Book Lovers','Thu, Jan 14',45,'#3E4A3C'],['Piranesi','Susanna Clarke','Sci-Fi Sundays','Sun, Jan 24',80,'#6B3A2A'],['Babel','R. F. Kuang','Babel Book Bar','Sat, Jan 30',12,'#2F3B46']];
+adaptive({
+  active:'Me',panes:'one pane',
+  init:()=>({view:'club',menuMe:false}),
+  list:()=>'',
+  pane:s=>`<section class="detail"><div class="top" style="position:relative"><span class="kluvs-eyebrow">Me</span><button class="iconbtn" data-more aria-label="Profile menu" aria-expanded="${s.menuMe}">${ic('more')}</button>${s.menuMe?'<div class="menu"><button class="kluvs-eyebrow">Reading log</button><button class="kluvs-eyebrow">Settings</button></div>':''}</div>
+    <div class="one">
+      <div class="id">${ava('IG','primary')}<div><h2>Ivan Garza</h2><div>@ivan</div></div></div>
+      <div class="stats"><div><b>3</b><span class="kluvs-eyebrow">Clubs</span></div><div><b>14</b><span class="kluvs-eyebrow">Books read</span></div><div><b>2024</b><span class="kluvs-eyebrow">Since</span></div></div>
+      <button class="up"><span class="kluvs-eyebrow">Up next</span><span class="d">Thu, Jan 14</span><span class="t">Days One to Three</span><span class="w">Book Lovers · Café Lumière, upstairs</span></button>
+      <div class="two"><div><div class="sh"><span class="kluvs-eyebrow">On your shelf</span><span>3 books in progress</span></div>
+        ${READING.map(b=>`<div class="rd"><div class="kluvs-book-cover fake" style="--c:${b[5]}"><span>${b[0]}</span></div><div><div class="l"><div><div class="t">${b[0]}</div><div class="a">${b[1]}</div></div><span class="kluvs-eyebrow">${b[2]}</span></div><div class="p"><span>Next · ${b[3]}</span><span>${b[4]}% read</span></div><div class="kluvs-progress-track"><div class="kluvs-progress-fill" style="width:${b[4]}%"></div></div></div></div>`).join('')}</div>
+      <div class="side"><div class="sh"><span class="kluvs-eyebrow">Your clubs</span></div>
+        ${CLUBS.map((c,i)=>`<button class="cc"><div class="l"><span class="n">${c.n}</span>${role(c.role)}</div><div class="w"><span class="kluvs-avatar-stack">${PEOPLE.slice(0,4).map(p=>ava(p[0],p[1])).join('')}</span>${c.c} members</div></button>`).join('')}</div></div>
+    </div></section>`,
+  click(s,t){const was=s.menuMe;s.menuMe=!!t.closest('[data-more]')&&!was;if(!s.menuMe&&!was)return false;}
+});
+</script>
+</body></html>

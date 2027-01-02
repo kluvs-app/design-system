@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Books at every width — mock v1</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<link rel="stylesheet" href="adaptive-shell.css"/>
+<style>
+  .ic.s20{width:20px;height:20px}
+  /* ── the shelf: fills the window until a book opens beside it ── */
+  .shelf{flex:1;min-width:0;height:100%;overflow-y:auto;scrollbar-width:none;container:shelf/inline-size}
+  .app[data-view="club"] .shelf{display:none}
+  .bar{display:flex;align-items:center;gap:8px;height:56px;padding:0 4px 0 16px;color:var(--muted)}
+  .bar .kluvs-eyebrow{flex:1}
+  .bar input{flex:1;min-width:0;height:40px;padding:0 16px;border:2px solid var(--kluvs-primary);border-radius:var(--kluvs-radius-input);outline:0;background:var(--card);color:var(--fg);font:400 var(--kluvs-body-m-size)/1 var(--kluvs-font-sans)}
+  .bar input::placeholder{color:var(--muted)}
+  .shelf h2{margin:0;padding:4px 16px 20px;font:500 var(--kluvs-headline-s-size)/var(--kluvs-headline-s-line) var(--kluvs-font-serif)}
+  .sec{margin-bottom:24px}
+  .sec-h{display:flex;gap:8px;padding:0 16px 12px;color:var(--muted)}
+  .sec-h span:last-child{font:400 var(--kluvs-fine-print-size)/var(--kluvs-eyebrow-line) var(--kluvs-font-sans)}
+  .books{display:flex;gap:12px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+  .books.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 12px;padding-bottom:24px}
+  .win .bk{flex:0 0 120px;min-width:0;border-radius:4px;display:flex;flex-direction:column;justify-content:flex-start}
+  .bk>*{width:100%}
+  .bk .kluvs-book-cover{width:100%;height:auto;aspect-ratio:2/3;margin-bottom:8px}
+  .bk:hover .kluvs-book-cover{opacity:.8}
+  .bk.on .kluvs-book-cover{outline:2px solid var(--kluvs-primary);outline-offset:2px}
+  .bk .t{font:500 var(--kluvs-title-s-size)/var(--kluvs-title-s-line) var(--kluvs-font-serif);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .bk .a{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .none{padding:48px 24px;text-align:center;font:italic 500 var(--kluvs-title-l-size)/var(--kluvs-title-l-line) var(--kluvs-font-serif);color:var(--fg2)}
+  @container shelf (min-width:480px){
+    .bar{padding:0 12px 0 24px} .shelf h2{padding:4px 24px 24px} .sec-h{padding:0 24px 14px} .sec{margin-bottom:36px}
+    .books,.books.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:24px 16px;padding:0 24px;overflow:visible}
+  }
+  @container shelf (min-width:860px){
+    .bar{padding:0 28px 0 40px} .sec-h{padding:0 40px 14px} .sec{margin-bottom:44px}
+    .shelf h2{padding:4px 40px 28px;font-size:var(--kluvs-headline-l-size);line-height:var(--kluvs-headline-l-line)}
+    .books,.books.found{padding:0 40px}
+  }
+
+  /* ── one book ── */
+  .one{max-width:720px;margin:0 auto;padding:4px 20px 32px}
+  .top .shut{display:none!important}
+  .hd{display:grid;grid-template-columns:120px 1fr;gap:16px;margin-bottom:20px}
+  .hd .kluvs-book-cover{width:100%;height:auto;aspect-ratio:2/3}
+  .hd h3{margin:0 0 6px;font:italic 500 var(--kluvs-headline-s-size)/var(--kluvs-headline-s-line) var(--kluvs-font-serif);text-wrap:balance}
+  .hd .m{font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .chips span{padding:6px 12px;border:1px solid var(--div);border-radius:16px;font:500 var(--kluvs-label-size)/var(--kluvs-label-line) var(--kluvs-font-sans);color:var(--fg2)}
+  .acts{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+  .win .like{width:36px;height:36px;border:1px solid var(--div);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--fg2)}
+  .win .like[aria-pressed="true"]{border-color:var(--kluvs-primary);color:var(--kluvs-primary)}
+  .win .drop{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 16px;border:1px solid var(--div);border-radius:18px;font:500 var(--kluvs-label-size)/1 var(--kluvs-font-sans);color:var(--fg)}
+  .one section{padding:20px 0;border-top:1px solid var(--div)}
+  .one section>.kluvs-eyebrow{margin-bottom:12px;color:var(--muted)}
+  .one p{margin:0;font:400 var(--kluvs-body-m-size)/var(--kluvs-body-m-line) var(--kluvs-font-sans);letter-spacing:var(--kluvs-body-m-tracking)}
+  .dr{display:flex;gap:24px;padding:12px 0;font:400 var(--kluvs-caption-size)/var(--kluvs-caption-line) var(--kluvs-font-sans)}
+  .dr+.dr{border-top:1px solid var(--div)}
+  .dr span:first-child{width:90px;color:var(--fg2)}
+  @container pane (min-width:640px){ .hd{grid-template-columns:148px 1fr;gap:24px} }
+  @container win (min-width:840px){
+    .app[data-view] .shelf{display:block}
+    .app[data-view] .detail{flex:0 0 420px;border-left:1px solid var(--div)}
+    .top .back{display:none!important} .top .shut{display:flex!important}
+    .top{padding-left:24px} .one{padding-left:24px;padding-right:24px}
+  }
+  @container win (min-width:1200px){
+    .app[data-view] .detail{flex-basis:480px}
+    .top{padding-left:32px;padding-right:12px} .one{padding-left:32px;padding-right:32px}
+  }
+</style></head>
+<body><div class="page">
+
+<div class="page-head">
+  <h1>Books at every width · mock v1</h1>
+  <p>The same shell, with the shelf in place of the club list. Open and close books, search by title or author, like a book. The colored covers are stand-ins for real ones.</p>
+</div>
+
+<div id="live-slot"></div>
+
+<div class="row">
+  <div><div class="label">A · Under 600 · phone (390) · shelf</div><div class="win" data-view="list" style="width:390px;height:844px"></div></div>
+  <div><div class="label">A · Under 600 · phone (390) · a book</div><div class="win" data-view="club" style="width:390px;height:844px"></div></div>
+</div>
+<div class="row">
+  <div><div class="label">B · 600–839 · unfolded phone (700) · shelf</div><div class="win" data-view="list" style="width:700px;height:844px"></div></div>
+  <div><div class="label">B · 600–839 · unfolded phone (700) · a book</div><div class="win" data-view="club" style="width:700px;height:844px"></div></div>
+</div>
+<div><div class="label">C · 840–1199 · tablet or small laptop (1024) · a book open</div><div class="win" data-view="club" style="width:1024px;height:768px"></div></div>
+<div><div class="label">D · 1200 and up · desktop (1440) · nothing open</div><div class="win" data-view="list" style="width:1440px;height:900px"></div></div>
+<div><div class="label">D · 1200 and up · desktop (1440) · a book open</div><div class="win" data-view="club" style="width:1440px;height:900px"></div></div>
+
+<ul class="notes">
+  <li><b>The shelf fills the window until you pick a book.</b> Unlike Clubs, nothing is selected at first. From 840 a book opens beside the shelf and × closes it; under 840 it covers the shelf and back returns.</li>
+  <li><b>No scrim.</b> The shelf stays usable next to an open book, so you can go from one to the next. Web's drawer dims and blocks it today.</li>
+  <li><b>Shelves follow their pane.</b> Under 480 each one is a row that scrolls sideways, as on mobile; from 480 it wraps into a grid with as many columns as fit, as on web.</li>
+  <li><b>The book pane</b> is 420 wide, 480 from 1200. On its own it stops growing at 720, so the text stays readable.</li>
+  <li><b>Same header everywhere:</b> "Books" over "My Shelf", with search opening in the bar.</li>
+</ul>
+</div>
+
+<script src="adaptive-shell.js"></script>
+<script>
+const CORNER=`<svg class="kluvs-cover-corner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Read with Kluvs"><polygon points="0,0 100,0 100,100" fill="#D16D30"/><g transform="translate(68.853,31.147) rotate(-135) scale(0.11200) translate(-197.206,-176.010)" fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="round"><polygon fill="none" points="11,68.51 110.6,11 197.21,61 283.81,11 383.41,68.51 383.41,183.52 296.81,233.52 296.81,333.52 197.21,391.02 97.6,333.52 97.6,233.52 11,183.52"/><polygon stroke="none" points="191.58,79.26 191.58,172.76 110.6,219.51 29.63,172.76 29.63,79.26 110.6,32.51"/><polygon stroke="none" points="364.78,79.26 364.78,172.76 283.81,219.51 202.83,172.76 202.83,79.26 283.81,32.51"/><polygon stroke="none" points="278.18,229.26 278.18,322.76 197.21,369.51 116.23,322.76 116.23,229.26 197.21,182.51"/></g></svg>`;
+const SHELVES=[['reading','Currently reading'],['read','Read'],['want','Want to read'],['stopped','Not finished']];
+/* title, author, year, shelf, stand-in color (none: the no-cover woodcut), read with Kluvs, pages */
+const BOOKS=[
+  ['The Remains of the Day','Kazuo Ishiguro',1989,'reading','#3E4A3C',1,258],['Piranesi','Susanna Clarke',2020,'reading','#6B3A2A',1,272],['Babel','R. F. Kuang',2022,'reading','#2F3B46',1,560],
+  ['Project Hail Mary','Andy Weir',2021,'read','#7A5A24',1,476],['The Hobbit','J.R.R. Tolkien',1937,'read','#44573F',0,310],['Circe','Madeline Miller',2018,'read','#8A4B2E',1,393],['Station Eleven','Emily St. John Mandel',2014,'read','#33424F',1,333],['Giovanni\'s Room','James Baldwin',1956,'read',null,0,159],['The Dispossessed','Ursula K. Le Guin',1974,'read','#5B2F33',0,387],['Never Let Me Go','Kazuo Ishiguro',2005,'read','#4D4A3A',1,288],['Kindred','Octavia E. Butler',1979,'read','#704022',0,264],['Stoner','John Williams',1965,'read','#3A3430',0,278],
+  ['The Fifth Season','N.K. Jemisin',2015,'want','#5A3324',0,468],['Pachinko','Min Jin Lee',2017,'want','#2E4A4A',0,490],['Klara and the Sun','Kazuo Ishiguro',2021,'want','#8C3B2B',0,303],['Dune','Frank Herbert',1965,'want','#96672E',0,612],['The Overstory','Richard Powers',2018,'want',null,0,502],
+  ['Infinite Jest','David Foster Wallace',1996,'stopped','#3C4B63',0,1079]];
+const ABOUT='A book from your shelf. In the app this is the publisher\'s description, usually a paragraph or two long, and it sets how wide this pane needs to be to read comfortably.';
+const jacket=b=>`<div class="kluvs-book-cover ${b[4]?'fake':'kluvs-no-cover'}" ${b[4]?`style="--c:${b[4]}"`:''}>${b[4]?`<span>${b[0]}</span>`:''}${b[5]?CORNER:''}</div>`;
+const card=(s,i)=>{const b=BOOKS[i];return `<button class="bk ${s.view==='club'&&s.book===i?'on':''}" data-book="${i}">${jacket(b)}<div class="t">${b[0]}</div><div class="a">${b[1]} · ${b[2]}</div></button>`;};
+const hits=q=>BOOKS.map((b,i)=>i).filter(i=>(BOOKS[i][0]+' '+BOOKS[i][1]).toLowerCase().includes(q.toLowerCase()));
+const results=s=>{const h=s.q?hits(s.q):[];return h.length?`<div class="books found">${h.map(i=>card(s,i)).join('')}</div>`:`<div class="none">${s.q?'No matches.':'Start typing.'}</div>`;};
+
+adaptive({
+  active:'Books',panes:'shelf, with a book beside it',
+  init:win=>({view:win.dataset.view||'club',book:0,liked:new Set([0]),q:null}),
+  list:s=>`<section class="shelf">
+      ${s.q===null?`<div class="bar"><span class="kluvs-eyebrow">Books</span><button class="iconbtn" data-search aria-label="Search">${ic('search')}</button></div><h2>My Shelf</h2>
+      ${SHELVES.map(([k,l])=>{const ids=BOOKS.map((b,i)=>i).filter(i=>BOOKS[i][3]===k);return `<div class="sec"><div class="sec-h"><span class="kluvs-eyebrow">${l}</span><span>${ids.length}</span></div><div class="books">${ids.map(i=>card(s,i)).join('')}</div></div>`;}).join('')}`
+      :`<div class="bar" style="padding-left:12px;margin-bottom:16px"><input data-q value="${s.q.replace(/"/g,'&quot;')}" placeholder="Search by title or author…" aria-label="Search for a book"/><button class="iconbtn" data-unsearch data-esc aria-label="Close search">${ic('close','s20')}</button></div><div data-results>${results(s)}</div>`}
+    </section>`,
+  pane(s){
+    if(s.view!=='club')return '';
+    const b=BOOKS[s.book],liked=s.liked.has(s.book),more=BOOKS.map((x,i)=>i).filter(i=>i!==s.book&&BOOKS[i][1]===b[1]);
+    return `<section class="detail"><div class="top"><button class="iconbtn back" aria-label="Back">${ic('back')}</button><span class="kluvs-eyebrow">Book</span><button class="iconbtn shut" aria-label="Close">${ic('close','s20')}</button></div>
+      <div class="one"><div class="hd">${jacket(b)}<div><h3>${b[0]}</h3><div class="m">${b[1]} · ${b[2]}</div></div></div>
+      <div class="chips"><span>Fiction</span><span>Literary</span><span>Book club</span></div>
+      <div class="acts"><button class="like" data-like aria-pressed="${liked}" aria-label="Like">${ic(liked?'like':'like_outlined','s16')}</button><button class="drop">${SHELVES.find(x=>x[0]===b[3])[1]}${ic('chevron_down','s16')}</button></div>
+      <section><div class="kluvs-eyebrow">About</div><p>${ABOUT}</p></section>
+      <section><div class="kluvs-eyebrow">Details</div><div class="dr"><span>Pages</span><span>${b[6]}</span></div><div class="dr"><span>Published</span><span>${b[2]}</span></div></section>
+      ${more.length?`<section><div class="kluvs-eyebrow">More by ${b[1]}</div><div class="books" style="display:flex;gap:12px;padding:0;overflow-x:auto">${more.map(i=>card(s,i)).join('')}</div></section>`:''}</div></section>`;
+  },
+  click(s,t){
+    const b=t.closest('[data-book]');
+    if(b){s.book=+b.dataset.book;s.view='club';}
+    else if(t.closest('.back,.shut'))s.view='list';
+    else if(t.closest('[data-like]'))s.liked.has(s.book)?s.liked.delete(s.book):s.liked.add(s.book);
+    else if(t.closest('[data-search]'))s.q='';
+    else if(t.closest('[data-unsearch]'))s.q=null;
+    else return false;
+  },
+  input(win,t){if('q' in t.dataset){win.state.q=t.value;win.querySelector('[data-results]').innerHTML=results(win.state);}}
+});
+</script>
+</body></html>
