@@ -109,3 +109,7 @@ html,body{margin:0;background:#FFFFFF;font-family:var(--kluvs-font-sans);color:#
 .menu{position:absolute;right:12px;top:48px;z-index:5;min-width:160px;padding:6px 0;border:1px solid var(--div);border-radius:8px;background:var(--bar);box-shadow:var(--kluvs-shadow-pop)}
 .win .menu button{display:block;width:100%;padding:10px 16px;color:var(--fg)}
 .win .menu button:hover{background:var(--card)}
+
+/* ── stand-in covers: flat color and the title, only so a shelf looks like a shelf ── */
+.fake{background:var(--c)!important;border:0!important;align-items:flex-end!important;justify-content:flex-start!important;container-type:inline-size}
+.fake span{padding:0 9cqi 10cqi;font:500 13cqi/1.15 var(--kluvs-font-serif);color:#F2EDE5;overflow-wrap:anywhere}
